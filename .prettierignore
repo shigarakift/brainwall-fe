@@ -1,0 +1,6 @@
+dist
+dist-ssr
+node_modules
+pnpm-lock.yaml
+supabase/migrations
+supabase/.temp
