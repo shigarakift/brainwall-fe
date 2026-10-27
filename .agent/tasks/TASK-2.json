@@ -1,0 +1,46 @@
+{
+  "id": "TASK-2",
+  "title": "Inisialisasi proyek Vite + React + TypeScript dengan pnpm dan Node 24",
+  "category": "setup",
+  "description": "Buat kerangka SPA di root repositori dengan toolchain terkunci sesuai TECH_SPEC §2.4 dan §2.5: Node.js 24 LTS, pnpm via Corepack, Vite, React 18+, TypeScript strict.",
+  "acceptanceCriteria": [
+    "`pnpm dev` menjalankan aplikasi di http://localhost:5173 dan `pnpm build` sukses tanpa error",
+    "`.nvmrc` berisi `24`, `package.json` memuat `engines.node` dan `packageManager` (pnpm) terkunci",
+    "Alias import `@/` menunjuk ke `src/` di Vite dan tsconfig",
+    "Dependensi runtime utama terpasang: react-router-dom, @tanstack/react-query, zod, @supabase/supabase-js, motion, lucide-react, papaparse, qrcode.react, browser-image-compression"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat proyek Vite template react-ts",
+      "details": "Di root repo jalankan `pnpm create vite . --template react-ts`. Hapus file contoh (App.css, logo). Pastikan struktur `src/` mengikuti TECH_SPEC §5.1 (folder diisi pada task lain).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Kunci toolchain",
+      "details": "Buat `.nvmrc` berisi `24`. Di package.json set `engines` (node >=24 <25) dan `packageManager` pnpm dengan versi tetap; jalankan `corepack enable`. Larang npm/yarn dengan skrip `preinstall` `npx only-allow pnpm`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Pasang dependensi runtime",
+      "details": "`pnpm add react-router-dom @tanstack/react-query zod @supabase/supabase-js motion lucide-react papaparse qrcode.react browser-image-compression` dan `pnpm add -D @types/papaparse`. Jangan pasang pustaka ikon lain (DESIGN §2.8) dan jangan pasang GSAP/Lenis.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Atur tsconfig strict dan alias",
+      "details": "Aktifkan `strict`, `noUncheckedIndexedAccess`; tambahkan `paths: {\"@/*\": [\"src/*\"]}` di tsconfig dan `resolve.alias` di vite.config.ts. Tambahkan `<title>Brainwall</title>` dan `lang=\"id\"` di index.html (kata EduPlay dilarang).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Tailwind 3.4 dipakai (bukan 4) sesuai KEP-16; dipasang pada task tokens.",
+    "Next.js tidak dipakai: TECH_SPEC KEP-02/OQ-01 default Vite SPA."
+  ]
+}

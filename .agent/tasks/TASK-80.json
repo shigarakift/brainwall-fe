@@ -1,0 +1,40 @@
+{
+  "id": "TASK-80",
+  "title": "Komponen Modal/BottomSheet dan Toast",
+  "category": "ui-ux",
+  "description": "Dialog terpusat di >= 600px dan bottom sheet di < 600px dengan focus trap, serta toast ber-role (DESIGN §5.2.D).",
+  "acceptanceCriteria": [
+    "Modal max-width 560px radius 24px; < 600px menjadi bottom sheet radius `24px 24px 0 0`; `role=dialog`, `aria-modal=true`, Escape menutup, fokus kembali ke pemicu",
+    "Focus trap menjaga Tab tetap di dalam dialog; animasi mount/unmount dengan Motion (240ms/350ms, ease-out)",
+    "Toast di z-toast (1000) dengan `role=alert` untuk error/feedback dan `role=status` untuk sukses; provider dan hook `useToast`",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis Modal.tsx",
+      "details": "Gunakan elemen `<dialog>` atau portal dengan focus trap manual; ukuran responsif via `useMediaQuery`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis Toast.tsx",
+      "details": "Provider + antrean; pasangan warna status; durasi otomatis 5 detik, error menunggu ditutup.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Uji Tab/Escape, pengembalian fokus, dan reduced motion di Playwright.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Gunakan Motion hanya untuk mount/unmount; hover dan fokus memakai CSS murni (DESIGN §8)."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "TASK-62",
+  "title": "Fungsi purge_retention dan purge_rate_limits",
+  "category": "security",
+  "description": "Retensi 90 hari otomatis untuk data pribadi dan pembersihan idempotency_keys serta rate_limits (FR-SEC-06, OD-04).",
+  "acceptanceCriteria": [
+    "`purge_retention` menghapus sessions dengan `opened_at` lebih dari 90 hari (cascade ke semua tabel turunan) dan idempotency_keys kedaluwarsa",
+    "`purge_rate_limits` menghapus jendela lebih tua dari 10 menit",
+    "Kedua fungsi idempoten; sesi 91 hari terhapus, sesi 89 hari tetap"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis purge_retention",
+      "details": "`DELETE FROM public.sessions WHERE opened_at < now() - interval '90 days'` lalu hapus idempotency_keys dengan expires_at < now().",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis purge_rate_limits",
+      "details": "Hapus baris dengan window_start lebih tua dari 10 menit.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Lengkapi `retention.sql`: skenario 91 hari vs 89 hari, seluruh tabel turunan (termasuk audit_logs) kosong.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-55"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Ringkasan agregat KPI wajib diekspor sebelum purge menghapus data (TECH_SPEC §8.2)."
+  ]
+}

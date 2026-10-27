@@ -1,0 +1,46 @@
+{
+  "id": "TASK-45",
+  "title": "RPC-08 submit_answer: idempotensi, rate limit, dan guard",
+  "category": "api-endpoint",
+  "description": "Bagian pertama submit_answer: cek idempotency_key, rate limit token 60/menit, verifikasi token/attempt, status sesi dan grace, serta pemeriksaan soal aktif (FR-SCO-01, FR-SEC-04, FR-SEC-09).",
+  "acceptanceCriteria": [
+    "Pemanggilan ulang dengan `(participant_id, key)` yang sama mengembalikan respons tersimpan tanpa memproses ulang",
+    "Token spam > 60 request per menit → `RATE_LIMIT_EXCEEDED` hanya untuk token itu; peserta lain tidak terganggu",
+    "Sesi `ended`/lewat grace → `SESSION_ENDED`; attempt sudah selesai → `ATTEMPT_ALREADY_SUBMITTED`; attempt bukan milik peserta → `ATTEMPT_NOT_FOUND`",
+    "`p_item_id` bukan soal aktif → `ITEM_OUT_OF_ORDER`; `p_choice_id` tidak ada di opsi → `VALIDATION_ERROR`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis kerangka submit_answer",
+      "details": "Argumen `(p_token, p_attempt_id, p_item_id, p_choice_id, p_idempotency_key uuid, p_integrity_events jsonb DEFAULT '[]')`. Langkah 1: cari `(participant_id, key)` di idempotency_keys.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Rate limit dan guard",
+      "details": "`hit_rate_limit('answer', participant_id, 60)`; verifikasi token, kepemilikan attempt, status in_progress, `submit_allowed` dari effective_status.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Periksa soal aktif dan opsi",
+      "details": "Bandingkan `p_item_id` dengan item aktif di `attempts.state`; pastikan `p_choice_id` ada di opsi snapshot.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "`idempotency.sql` (tiga kali retry = satu skor, FR-SCO-01), `rate_limit.sql` (isolasi token, FR-SEC-04), `state_machine.sql` (FR-SEC-09).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-43",
+    "TASK-29"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Respons idempotensi disimpan dengan TTL 24 jam (`expires_at`)."
+  ]
+}

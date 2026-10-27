@@ -1,0 +1,33 @@
+{
+  "id": "TASK-67",
+  "title": "supabase/analytics/kpi.sql untuk KPI-02, 03, 04, 05, 12",
+  "category": "integration",
+  "description": "Kumpulan query manual pembuktian KPI dari analytics_events (TECH_SPEC §8.2).",
+  "acceptanceCriteria": [
+    "KPI-02: median selisih ts_server pasangan `student_landing` dan `attempt_started` dengan `dev` dan session_id sama",
+    "KPI-03: median `elapsed_ms` `teacher_flow_completed` dipisah via_import true/false",
+    "KPI-04: P75 `value_ms` web_vital_lcp; KPI-05: P95 `p95_ms` frame_sample; KPI-12: attempt_finished / student_joined per sesi",
+    "Berkas bukan migrasi dan tidak dijalankan otomatis"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis query KPI",
+      "details": "Gunakan `percentile_cont` untuk median/P75/P95; kelompokkan per sesi bila relevan.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Uji dengan data seed",
+      "details": "Isi beberapa analytics_events contoh di database lokal dan jalankan query; periksa hasil masuk akal.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-60"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Ekspor ringkasan agregat ke QA_PILOT_REPORT.md sebelum purge 90 hari."
+  ]
+}

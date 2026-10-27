@@ -1,0 +1,46 @@
+{
+  "id": "TASK-20",
+  "title": "Migrasi 5a: RLS dan grants untuk profiles, activities, assets, sessions",
+  "category": "security",
+  "description": "Terapkan deny-by-default dan kebijakan kepemilikan guru pada tabel yang boleh diakses langsung (TECH_SPEC §3.6; FR-AUTH-02, FR-AUTH-03, FR-SEC-01).",
+  "acceptanceCriteria": [
+    "RLS aktif dan `anon` tidak punya akses ke semua tabel public (`REVOKE ALL ON ALL TABLES ... FROM anon`)",
+    "Update `profiles.role` dari klien authenticated ditolak dengan kode `42501`; hanya kolom `nama` boleh diubah",
+    "Guru A yang query `activities` atau `sessions` milik Guru B mendapat 0 baris; INSERT activities mensyaratkan role guru; tidak ada DELETE pada activities",
+    "`sessions` hanya SELECT untuk pemilik, tanpa INSERT/UPDATE langsung; `assets` mengikuti kepemilikan aktivitas"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi rls_grants",
+      "details": "`supabase migration new rls_grants`. `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` untuk semua tabel public; `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Kebijakan profiles",
+      "details": "`REVOKE UPDATE ON public.profiles FROM authenticated; GRANT UPDATE (nama) ON public.profiles TO authenticated;` plus policy SELECT dan UPDATE `id = auth.uid()`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Kebijakan activities, assets, sessions",
+      "details": "activities: SELECT/INSERT/UPDATE `teacher_id = auth.uid()`, INSERT `WITH CHECK` role guru; tanpa policy DELETE. assets: CRUD jika aktivitas milik `auth.uid()`. sessions: SELECT `teacher_id = auth.uid()` saja.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "Buat `supabase/tests/rls_profiles.sql` (FR-AUTH-02, harapkan 42501) dan `supabase/tests/rls_ownership.sql` (FR-AUTH-03: dua guru, 0 baris lintas guru; anon ditolak). Jalankan `supabase test db`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-19"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Gunakan `set local role` dan `request.jwt.claims` untuk mensimulasikan authenticated di pgTAP.",
+    "Pemilik: Nama C; migrasi disetujui Nama C dan Nama A (TECH_SPEC §10.3)."
+  ]
+}

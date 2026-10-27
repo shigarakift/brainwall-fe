@@ -1,0 +1,38 @@
+{
+  "id": "TASK-143",
+  "title": "Whack-a-Mole: nyawa, skor lokal, soal, dan log ketukan",
+  "category": "functional",
+  "description": "Aturan permainan sisi klien yang konsisten dengan penilaian server: ketuk benar +100, salah -1 nyawa (FR-GAME-04).",
+  "acceptanceCriteria": [
+    "Soal aktif tampil; ketukan benar menambah 100 dan maju ke soal berikutnya; ketukan salah mengurangi satu nyawa; game selesai bila semua soal benar, waktu ronde habis, atau nyawa 0",
+    "Log `taps: [{item_id, choice_id, spawn_t, hit_t}]` dicatat dengan waktu relatif (`performance.now()`) dan indikator nyawa (ikon + angka) tampil",
+    "Pengaturan default nyawa 3, mole 1500 ms, spawn 900 ms, ronde 60 detik, dan nilai sesi menimpa template; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis reducer aturan",
+      "details": "`src/games/whackamole/reducer.ts` untuk skor, nyawa, indeks soal, kondisi selesai.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis log ketukan",
+      "details": "Rekam `spawn_t` dan `hit_t` per mole yang diketuk.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Reducer: nyawa habis, soal selesai, waktu habis.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-142"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Penanda `is_correct` ikut payload karena umpan balik 50 fps (KEP-17)."
+  ]
+}

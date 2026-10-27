@@ -1,0 +1,40 @@
+{
+  "id": "TASK-163",
+  "title": "Instrumentasi KPI-06: skrip pengukuran beban 40 peserta dari satu IP",
+  "category": "integration",
+  "description": "Skrip `scripts/load/join40.mjs` yang mensimulasikan 40 klien serentak (join, start, submit) untuk membuktikan KPI-06 dan NFR-03 (alat ukur, bukan tes fitur).",
+  "acceptanceCriteria": [
+    "Skrip menjalankan 40 klien serentak dari satu mesin: join_session, start_attempt, submit_answer, dan melaporkan P95 latensi serta jumlah error 429/5xx",
+    "Target >= 40 peserta tanpa error 429/5xx dan P95 join_session dan submit_answer <= 800 ms; hasil dicetak sebagai JSON ringkas",
+    "Skrip menolak berjalan terhadap production dan membaca URL/anon key dari variabel lingkungan"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis join40.mjs",
+      "details": "Node `fetch` ke `/rest/v1/rpc/*` dengan header `apikey`; 40 perangkat memakai `device_id` berbeda dan nickname sama untuk menguji sufiks.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hitung metrik",
+      "details": "Kumpulkan durasi tiap panggilan dan hitung P50/P95 dan jumlah status 429/5xx.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Jalankan terhadap lokal/staging",
+      "details": "Catat hasil Minggu 2 dan Minggu 5 untuk QA_PILOT_REPORT.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-46",
+    "TASK-50",
+    "TASK-65"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Dijalankan terhadap staging pada Minggu 2 dan 5 (TECH_SPEC §9.1)."
+  ]
+}

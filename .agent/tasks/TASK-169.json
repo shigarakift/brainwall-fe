@@ -1,0 +1,32 @@
+{
+  "id": "TASK-169",
+  "title": "Lembar persetujuan pemrosesan data uji coba (UU PDP)",
+  "category": "documentation",
+  "description": "Finalisasi draf Lampiran C TECH_SPEC menjadi berkas siap cetak 1 halaman (PRD §12.1).",
+  "acceptanceCriteria": [
+    "Berkas `docs/LEMBAR_PERSETUJUAN_PILOT.md` memuat tujuan, data yang diproses, siapa yang melihat, peran Pengendali/Pemroses, penyimpanan dan lokasi, hak, dan opsi inisial",
+    "Placeholder kurung siku (sekolah, kelas, guru, tanggal, lokasi server, kontak) ditandai jelas untuk diisi manual",
+    "Dokumen menyatakan bukan nasihat hukum dan lokasi data mengikuti keputusan OQ-10"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Salin dan rapikan Lampiran C",
+      "details": "Pindahkan isi dari TECH_SPEC Lampiran C ke `docs/`; pastikan panjang target 1 halaman.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Sesuaikan dengan keputusan OQ-10",
+      "details": "Isi lokasi server sesuai region Supabase yang terpilih; minta guru/sekolah meninjau.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Harus ditandatangani sebelum uji di kelas nyata (PRD §15)."
+  ]
+}

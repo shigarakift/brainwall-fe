@@ -1,0 +1,40 @@
+{
+  "id": "TASK-78",
+  "title": "Komponen Checkbox, Radio, Switch, Chip, dan Badge",
+  "category": "ui-ux",
+  "description": "Kontrol kecil dengan area sentuh 44x44px dan state terpilih berikon (DESIGN §5.1, §10).",
+  "acceptanceCriteria": [
+    "Checkbox dan Radio visual 24px dengan area sentuh 44x44px; Switch 52x32px dengan `role=switch`",
+    "Chip filter memakai `aria-pressed` dan ikon Check saat terpilih; Badge memakai pasangan token `-surface` dan `-text` untuk status success/warning/error dan kategori",
+    "Status tidak hanya bergantung pada warna (ikon + teks)",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis Checkbox, Radio, Switch",
+      "details": "Elemen asli `<input>` yang di-style token; fokus 3px outline.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis Chip dan Badge",
+      "details": "Chip sebagai `<button aria-pressed>`; Badge pil dengan varian status.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Uji keyboard (Space/Enter) dan kontras dengan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Palet kategori mata pelajaran tidak dipakai di MVP (OQ-04)."
+  ]
+}

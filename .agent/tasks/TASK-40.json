@@ -1,0 +1,40 @@
+{
+  "id": "TASK-40",
+  "title": "RPC-02 set_session_status dan transisi state machine",
+  "category": "api-endpoint",
+  "description": "Transisi open ↔ closed dan ke ended; ended memfinalisasi semua attempt in_progress sebagai auto_submitted (FR-SES-04).",
+  "acceptanceCriteria": [
+    "open→closed mengisi closed_at; closed→open mengosongkan closed_at hanya bila belum ended; open/closed→ended mengisi ended_at",
+    "Transisi dari `ended` ke status apa pun → `INVALID_TRANSITION`; bukan pemilik → `FORBIDDEN`",
+    "Saat `ended`, semua attempt `in_progress` difinalisasi `auto_submitted` (Kuis: jumlah poin tercatat; game lain: skor 0)",
+    "Peserta yang bermain saat sesi `closed` masih dapat submit sampai closed_at + 10 menit; setelahnya `SESSION_ENDED`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi set_session_status",
+      "details": "Argumen `(p_session_id uuid, p_status text)`; periksa pemilik dan tabel transisi dari TECH_SPEC §4.3 RPC-02; kembalikan status baru.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Finalisasi attempt saat ended",
+      "details": "Loop attempt in_progress pada sesi dan panggil `finalize_attempt(…, 'auto_submitted')`; catat integrity bila perlu.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Lengkapi `state_machine.sql`: semua transisi legal dan ilegal, grace 10 menit (FR-SES-04), ended → auto_submitted (OQ-03).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-39",
+    "TASK-31"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "`OQ-08` default: sesi yang ditutup manual tidak otomatis menjadi ended."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "TASK-112",
+  "title": "Parser impor: deteksi pemisah, BOM, NFC, dan batas 100 baris",
+  "category": "functional",
+  "description": "Satu parser untuk teks tempel dan berkas (FR-IMP-02, FR-IMP-03, FR-IMP-06).",
+  "acceptanceCriteria": [
+    "Mendeteksi pemisah `;`, `,`, atau tab otomatis dan menangani UTF-8 dengan/tanpa BOM; karakter aksen/tanda baca tidak rusak",
+    "Berkas > 256 KB atau > 100 baris data ditolak sebelum parsing penuh dengan pesan 'Maksimal 100 baris per impor (file Anda memiliki 125 baris)'",
+    "Teks tempel dari Excel menghasilkan struktur identik dengan unggah berkas yang sama"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis parseCsvText",
+      "details": "`src/features/import/parser.ts` memakai Papa Parse dengan kandidat delimiter `[';', ',', '\\t']`; hapus BOM; normalisasi `normalize('NFC')`; trim sel.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis pemeriksaan batas",
+      "details": "Periksa ukuran (256 KB) dan jumlah baris sebelum memetakan.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "`parser.test.ts`: tiga pemisah, BOM, aksen, 125 baris ditolak, paste vs file identik.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-111"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Tidak ada penulisan database pada tahap ini (FR-IMP-05)."
+  ]
+}

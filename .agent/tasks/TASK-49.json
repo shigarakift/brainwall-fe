@@ -1,0 +1,40 @@
+{
+  "id": "TASK-49",
+  "title": "RPC-03 get_session_results untuk guru",
+  "category": "api-endpoint",
+  "description": "Tabel hasil lengkap per sesi untuk guru pemilik, termasuk nama asli, skor persen, badge verifikasi, bobot integritas, dan status (FR-SCO-04, FR-SCO-08, FR-SES-07).",
+  "acceptanceCriteria": [
+    "Hanya guru pemilik; selain itu `FORBIDDEN`/`UNAUTHORIZED`",
+    "Baris memuat participant_id, attempt_id, nama_asli, nickname, skor_mentah, max_score, score_percent, accuracy_percent, duration_ms, verification_level, penalty_weight_total, status, finished_at, capability_flags, dan penanda `perlu_ditinjau` bila ada event reaksi_tak_wajar",
+    "Respons juga memuat metadata sesi (kode, game_type, status efektif, integrity_level, jumlah peserta) dan hanya data sesi tersebut (tidak tercampur sesi lain)",
+    "Attempt yang diarsipkan tidak muncul"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi get_session_results",
+      "details": "Verifikasi pemilik; JOIN sessions, participants, participant_identities, attempts (attempt terbaik per peserta atau seluruh attempt resmi), agregasi bobot dan flag.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah metadata sesi",
+      "details": "Sertakan `session{kode, game_type, status, integrity_level, opened_at}` dan hitungan.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `rpc_session.sql`: isolasi sesi 8A/8B (FR-SES-07), guru lain ditolak, nama_asli hanya di respons ini.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-47",
+    "TASK-21"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Pagination 10/25/50 dilakukan di klien; ukuran kecil (~200 baris)."
+  ]
+}

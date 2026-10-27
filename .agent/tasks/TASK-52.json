@@ -1,0 +1,39 @@
+{
+  "id": "TASK-52",
+  "title": "RPC-09 submit_attempt: dispatch penilaian game non-Kuis",
+  "category": "api-endpoint",
+  "description": "Hubungkan submit_attempt ke fungsi skor Matching, Group Sort, dan Whack-a-Mole, catat event flag server, dan simpan frame_sample (FR-GAME-02 s/d FR-GAME-04, KPI-05).",
+  "acceptanceCriteria": [
+    "Payload divalidasi per game dan dinilai di server; `verification_level = verified_partial`; skor, score_percent, accuracy_percent, duration_ms tersimpan",
+    "Event `reaksi_tak_wajar` dari fungsi skor ditulis ke integrity_events dengan bobot dari tabel; attempt tetap tersimpan dan terlihat badge Perlu Ditinjau (FR-GAME-04)",
+    "Payload Whack-a-Mole dengan `frame_sample {p95_ms, frames}` menulis event analytics `frame_sample`",
+    "Payload yang tidak sesuai skema game → `VALIDATION_ERROR`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah dispatch di submit_attempt",
+      "details": "`CASE game_type` memanggil `score_matching`, `score_groupsort`, `score_whack`; teruskan hasil ke `finalize_attempt`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis event flag dan frame_sample",
+      "details": "INSERT integrity_events untuk flag server dan analytics_events `frame_sample` bila ada.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `rpc_attempt.sql`: submit tiap game memberi skor sesuai AC (570 Matching, kasus Group Sort, kasus Whack reaksi tak wajar), payload salah → VALIDATION_ERROR.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-51"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Idempotensi dan guard sama dengan inti submit_attempt."
+  ]
+}

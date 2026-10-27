@@ -1,0 +1,42 @@
+{
+  "id": "TASK-96",
+  "title": "Dashboard Aktivitas Saya dengan lima kondisi layar",
+  "category": "functional",
+  "description": "Daftar aktivitas guru (non-hapus) dengan aksi Buka Sesi, Edit, Duplikasi sesuai tabel kondisi PRD §13.",
+  "acceptanceCriteria": [
+    "Kosong: ilustrasi + CTA 'Buat Aktivitas Pertama' dan 'Impor dari CSV'; loading: skeleton kartu 3 baris; draft diberi badge kuning 'Belum Siap Dimainkan'; aktif: kartu dengan tombol Buka Sesi, Edit, Duplikasi; error: banner + 'Coba Lagi'",
+    "Query hanya `deleted_at IS NULL` terurut `updated_at DESC` memakai `.range()`; RLS memastikan hanya milik guru",
+    "Tombol Buka Sesi dinonaktifkan untuk draft dengan penjelasan",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ActivitiesPage",
+      "details": "`src/features/activities/ActivitiesPage.tsx` dengan TanStack Query `supabase.from('activities').select(...).is('deleted_at', null).order('updated_at',{ascending:false}).range(...)`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis ActivityCard",
+      "details": "Kartu interaktif dengan judul, jenis konten, jumlah item, status, tanggal; aksi dalam menu atau tombol.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/creator.spec.ts` bagian dashboard: kosong, daftar, draft badge; jalankan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-86",
+    "TASK-83",
+    "TASK-78",
+    "TASK-70"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Aksi Duplikasi dan Hapus ditambahkan oleh task terpisah."
+  ]
+}

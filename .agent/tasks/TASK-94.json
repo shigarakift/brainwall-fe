@@ -1,0 +1,40 @@
+{
+  "id": "TASK-94",
+  "title": "Komponen TimerChip dengan tiga kondisi waktu",
+  "category": "ui-ux",
+  "description": "Chip timer Inter tabular dengan perubahan kondisi di bawah 10 dan 5 detik (DESIGN §5.3.3).",
+  "acceptanceCriteria": [
+    "Tinggi 40px pill, Inter 16px tabular-nums, ikon Clock 18px; normal (> 10 dtk) primary-subtle; peringatan (< 10 dtk) warning-surface + AlertTriangle; kritis (< 5 dtk) error-surface",
+    "Kedipan kritis (opacity 1 → 0.65) otomatis statis bila `prefers-reduced-motion: reduce`",
+    "Dapat dijeda (prop `paused`) dan memberi label aksesibel `Sisa waktu N detik` tanpa mengumumkan setiap detik",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis TimerChip.tsx",
+      "details": "Prop `remainingSeconds`, `paused`; kondisi diturunkan dari nilai; format `mm:ss`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tangani reduced motion",
+      "details": "Gunakan media query CSS untuk menonaktifkan animasi kedip.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Uji tiga kondisi dan mode reduced motion di Playwright.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-79"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Timer di klien hanya tampilan; waktu otoritatif dari server (KEP-05)."
+  ]
+}

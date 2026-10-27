@@ -1,0 +1,39 @@
+{
+  "id": "TASK-164",
+  "title": "Lighthouse CI untuk halaman gabung (LCP KPI-04)",
+  "category": "setup",
+  "description": "Konfigurasi pemeriksaan performa mobile untuk `/join` dengan throttling 4G.",
+  "acceptanceCriteria": [
+    "`lighthouserc.json` mengukur `/join` pada profil mobile throttled dan menegaskan LCP <= 3000 ms (P75 diukur tambahan lewat event web_vital_lcp saat pilot)",
+    "Dapat dijalankan manual lewat workflow_dispatch dan lokal dengan `pnpm lhci`",
+    "Laporan diunggah sebagai artifact"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Pasang dan konfigurasi LHCI",
+      "details": "`pnpm add -D @lhci/cli`; atur `collect.url` ke `pnpm preview`, `settings.preset` mobile.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah job CI manual",
+      "details": "Job `lighthouse` di ci.yml pada `workflow_dispatch`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Jalankan dan catat",
+      "details": "Catat hasil awal dan ukuran bundle awal.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-122",
+    "TASK-9"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Pengukuran akhir di perangkat fisik Minggu 5."
+  ]
+}

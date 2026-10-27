@@ -1,0 +1,46 @@
+{
+  "id": "TASK-42",
+  "title": "RPC-05 join_session: nickname unik, token peserta, dan identitas privat",
+  "category": "api-endpoint",
+  "description": "Bagian kedua join_session: advisory lock per sesi untuk sufiks nickname, INSERT participants + participant_identities, token 256-bit satu kali, dan event student_joined (FR-ID-01, FR-ID-02, FR-AUTH-04).",
+  "acceptanceCriteria": [
+    "Nickname kembar dalam sesi menjadi `Dimas #2`, `Dimas #3`, dst. (maks 24 karakter, tidak peka huruf besar/kecil) tanpa error pada 40 join berurutan dengan nickname sama",
+    "Respons memuat `participant_id`, `participant_token` (43 karakter, hanya sekali), `nickname` final, dan `session{id,kode,game_type,integrity_level,pengaturan_publik}`",
+    "Hanya hash SHA-256 token disimpan; `participant_identities.consent_accepted_at = now()`; pemanggil authenticated mengisi `participants.user_id`",
+    "Event `student_joined` dicatat server; `nama_asli` tidak masuk analytics_events"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Ambil advisory lock dan pilih nickname",
+      "details": "`pg_advisory_xact_lock(hashtext(session_id::text))`; coba nickname dasar, lalu `base || ' #' || n` dengan pemotongan agar total <= 24 karakter.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "INSERT peserta dan identitas",
+      "details": "Buat token via `new_token()`, simpan `hash_token`, INSERT participants (capability_flags) lalu participant_identities.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Catat event dan susun respons",
+      "details": "INSERT `student_joined` ke analytics_events; kembalikan envelope ok sesuai contoh TECH_SPEC §4.3.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Lengkapi tes pgTAP",
+      "details": "Tambah ke `rpc_join.sql`: Dimas/Dimas #2 (FR-ID-01), 40 join berurutan sukses dengan token unik (FR-AUTH-04), consent_accepted_at tercatat, anon tidak dapat SELECT participants/identities (FR-ID-02).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-41",
+    "TASK-24"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Konkurensi sebenarnya (40 klien serentak) diukur lewat skrip beban pada task instrumentasi KPI-06."
+  ]
+}

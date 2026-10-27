@@ -1,0 +1,40 @@
+{
+  "id": "TASK-152",
+  "title": "Kartu ringkasan analitik: rata-rata, soal tersulit, ketuntasan",
+  "category": "ui-ux",
+  "description": "Tiga kartu ringkasan di atas tabel hasil (DESIGN §7.4).",
+  "acceptanceCriteria": [
+    "Grid 3 kolom di desktop dan 1 kolom di mobile: Rata-Rata Skor Kelas (angka display Inter tabular + badge), Soal Paling Sulit (nomor dan cuplikan + persen benar terendah), Tingkat Ketuntasan ('X dari Y siswa tuntas', ambang 75%)",
+    "Ambang 75% adalah konstanta konfigurasi frontend (OQ-05); attempt arsip dikecualikan",
+    "Bila analisis soal belum tersedia kartu Soal Paling Sulit menampilkan pesan netral; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis AnalyticsSummaryCards",
+      "details": "`src/components/results/AnalyticsSummaryCards.tsx` memakai Card dan token display.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hitung agregat",
+      "details": "Rata-rata dari `score_percent`, tuntas = `score_percent >= KKM` dengan KKM dari `src/lib/config.ts`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Hitungan rata-rata dan ketuntasan untuk beberapa distribusi.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-150",
+    "TASK-79",
+    "TASK-56"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Data soal tersulit berasal dari RPC-16 (Should)."
+  ]
+}

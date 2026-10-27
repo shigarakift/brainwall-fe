@@ -1,0 +1,37 @@
+{
+  "id": "TASK-89",
+  "title": "Halaman profil dan keluar",
+  "category": "functional",
+  "description": "Profil menampilkan nama, peran, email, mengubah nama (kolom nama saja), dan tombol Keluar.",
+  "acceptanceCriteria": [
+    "Nama dapat diubah dan tersimpan; perubahan role tidak tersedia di UI dan ditolak server (42501)",
+    "Tombol Keluar memanggil `signOut`, membersihkan cache query, dan mengarahkan ke `/login`",
+    "Lima kondisi layar; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ProfilePage",
+      "details": "Baca `profiles` milik sendiri via TanStack Query; form nama dengan `UPDATE profiles SET nama`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis aksi keluar",
+      "details": "`signOut()` lalu `queryClient.clear()` dan navigate.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Tambah ke `e2e/auth.spec.ts`: ubah nama, keluar.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-87",
+    "TASK-83"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

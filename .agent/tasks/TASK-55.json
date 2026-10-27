@@ -1,0 +1,32 @@
+{
+  "id": "TASK-55",
+  "title": "RPC-15 delete_session_data (hapus permanen sesi)",
+  "category": "api-endpoint",
+  "description": "Guru pemilik dapat menghapus permanen sesi beserta seluruh data peserta kapan saja (FR-SEC-06, hak subjek data).",
+  "acceptanceCriteria": [
+    "Hanya guru pemilik; bukan pemilik → `FORBIDDEN`",
+    "Setelah pemanggilan, baris sessions, participants, participant_identities, attempts, attempt_answers, integrity_events, audit_logs, dan analytics_events terkait hilang (cascade)",
+    "Aktivitas sumber tidak ikut terhapus"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi delete_session_data",
+      "details": "Argumen `(p_session_id uuid)`; verifikasi pemilik; `DELETE FROM public.sessions WHERE id = ...`; kembalikan jumlah peserta yang terhapus.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/retention.sql` bagian manual: seluruh tabel turunan kosong setelah hapus; aktivitas tetap ada.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Konfirmasi dua langkah ada di UI; server tidak meminta konfirmasi tambahan."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "TASK-46",
+  "title": "RPC-08 submit_answer: penilaian, penyimpanan, dan finalisasi",
+  "category": "api-endpoint",
+  "description": "Bagian kedua submit_answer: nilai terhadap snapshot dengan waktu server, simpan attempt_answers, proses event integritas, majukan state, dan finalisasi di soal terakhir (FR-GAME-01, FR-SCO-02).",
+  "acceptanceCriteria": [
+    "Jawaban benar dengan sisa waktu 10 dari 20 detik memberi 125 poin; terlambat tetap diterima bernilai 100 (bonus 0); salah 0",
+    "Respons `{is_correct, poin, correct_choice_id, finished, next, summary}`; `correct_choice_id` hanya dikirim setelah soal dijawab",
+    "Soal terakhir memfinalisasi attempt (`submitted`, skor_mentah, score_percent, accuracy_percent, duration_ms server) dan mengisi `summary`; event `attempt_finished` dicatat",
+    "`p_integrity_events` diproses lewat `process_integrity_events`; respons disimpan di idempotency_keys"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Nilai jawaban",
+      "details": "Hitung `elapsed = clock_timestamp() - server_started_at`; panggil `quiz_points`; UPDATE attempt_answers (is_correct, poin, server_answered_at, duration_ms).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Majukan state atau finalisasi",
+      "details": "Perbarui indeks aktif dan buat baris attempt_answers soal berikutnya dengan `server_started_at`; bila terakhir panggil `finalize_attempt` dan susun `summary` (benar, salah, rata-rata waktu).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Proses integritas dan idempotensi",
+      "details": "Panggil `process_integrity_events` dengan level sesi; simpan respons ke idempotency_keys dan kembalikan envelope.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "Lengkapi `score_quiz.sql`: kasus 125 poin via RPC, jawaban terlambat, finalisasi 10 soal 80.00; pastikan respons soal belum dijawab tidak memuat kunci.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-45",
+    "TASK-31"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Konkurensi: gunakan `SELECT ... FOR UPDATE` pada baris attempt agar klik ganda tidak menghasilkan skor ganda."
+  ]
+}

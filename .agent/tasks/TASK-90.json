@@ -1,0 +1,38 @@
+{
+  "id": "TASK-90",
+  "title": "Reset password lewat tautan email (Should)",
+  "category": "functional",
+  "description": "Permintaan tautan pemulihan dan pengaturan password baru minimal 8 karakter (FR-AUTH-05).",
+  "acceptanceCriteria": [
+    "Form permintaan memanggil `resetPasswordForEmail` dan menampilkan pesan netral tanpa membocorkan email terdaftar",
+    "Rute `/reset-password` menerima sesi pemulihan dan memperbarui password (>= 8 karakter); setelah itu dapat login dengan password baru",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis form permintaan",
+      "details": "Di LoginPage tambah tautan 'Lupa password' menuju form email.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis ResetPasswordPage",
+      "details": "Tangani event `PASSWORD_RECOVERY`; panggil `updateUser({ password })`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Uji alur dengan Inbucket/Mailpit lokal Supabase.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-87"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Prioritas Should; batas laju email Free tier (OQ-09, TR-14)."
+  ]
+}

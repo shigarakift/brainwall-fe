@@ -1,0 +1,47 @@
+{
+  "id": "TASK-86",
+  "title": "Routing, code-splitting, dan halaman 404",
+  "category": "functional",
+  "description": "Susun rute TECH_SPEC §6.1 dengan React Router, React.lazy per rute, QueryClientProvider, dan ToastProvider.",
+  "acceptanceCriteria": [
+    "Rute terdefinisi: /, /join, /join/:code, /play/:sessionId, /login, /register, /reset-password, /activities, /riwayat, /creator/new, /creator/:activityId, /results/:sessionId, /templates, /profile, dan 404",
+    "Seluruh rute selain halaman gabung dimuat lazy; entry chunk tetap <= 180 KB gzip (`pnpm check:bundle`)",
+    "Refresh pada URL dalam berfungsi di Vercel preview berkat rewrite SPA"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis router",
+      "details": "`src/routes/index.tsx` dengan `createBrowserRouter`, AppLayout, guard guru untuk /activities, /creator/*, /results/*.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Pasang provider",
+      "details": "Di `main.tsx`: QueryClientProvider (staleTime wajar), AuthProvider, ToastProvider, RouterProvider.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis placeholder lazy",
+      "details": "Buat halaman placeholder per rute untuk menjaga struktur; task fitur menggantinya.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Verifikasi",
+      "details": "`pnpm build && pnpm check:bundle`; buka rute dalam via `pnpm preview`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-84",
+    "TASK-85",
+    "TASK-10"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Sintaks `:param` (bukan `[param]` ala Next.js) sesuai Δ TECH_SPEC §6.1.",
+    "`/results/:sessionId` per sesi, bukan per aktivitas (OQ-05)."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "TASK-60",
+  "title": "Migrasi 8: GRANT EXECUTE RPC gelombang 2",
+  "category": "security",
+  "description": "Berikan EXECUTE eksplisit untuk RPC-13 s/d 19 dan perbarui tes grants.",
+  "acceptanceCriteria": [
+    "RPC-13, 14, 15, 16, 17, 18 hanya untuk `authenticated` dan RPC-19 untuk `authenticated`; anon ditolak",
+    "`rpc_grants.sql` mencakup seluruh 19 RPC dan lulus",
+    "`supabase test db` seluruhnya hijau"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah GRANT gelombang 2",
+      "details": "Tambahkan GRANT di akhir migrasi fn_api_wave2 sesuai TECH_SPEC §4.2.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Perluas tes grants",
+      "details": "Perbarui `rpc_grants.sql` dengan seluruh RPC gelombang 2.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Jalankan seluruh suite",
+      "details": "`supabase db reset && supabase test db`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-52",
+    "TASK-53",
+    "TASK-54",
+    "TASK-55",
+    "TASK-56",
+    "TASK-57",
+    "TASK-58",
+    "TASK-59"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Kontrak Gelombang 2 dikunci setelah task ini (target 2026-10-30); OQ-03 dan OQ-11 harus terjawab atau defaultnya disetujui."
+  ]
+}

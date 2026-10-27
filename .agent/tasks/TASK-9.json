@@ -1,0 +1,45 @@
+{
+  "id": "TASK-9",
+  "title": "Workflow GitHub Actions ci.yml untuk setiap PR",
+  "category": "setup",
+  "description": "Otomatiskan gerbang kualitas TECH_SPEC §2.5 pada setiap pull request.",
+  "acceptanceCriteria": [
+    "Workflow berjalan pada pull_request dan push ke main dengan urutan: install, lint, typecheck, vitest, build, check:bundle, check:secrets, check:styles, supabase start + supabase test db, pnpm audit",
+    "`pnpm audit` gagal pada severity high",
+    "Playwright smoke test berjalan pada PR; suite penuh hanya dipicu manual (workflow_dispatch)",
+    "Workflow memakai Node 24 dan pnpm via Corepack, dan tidak membutuhkan secret"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis job build-and-test",
+      "details": "Buat `.github/workflows/ci.yml`: checkout, `actions/setup-node` dengan `node-version-file: .nvmrc`, `corepack enable`, `pnpm install --frozen-lockfile`, lalu langkah lint, typecheck, test, build, `pnpm check:bundle`, `pnpm check:secrets`, `pnpm check:styles`, `pnpm audit --audit-level high`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah job database",
+      "details": "Job terpisah: `supabase/setup-cli`, `supabase start`, `supabase test db`. Langkah ini lulus kosong sampai pgTAP ditambahkan pada task database.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tambah Playwright smoke dan dispatch penuh",
+      "details": "Job `e2e-smoke` menjalankan `pnpm exec playwright test e2e/smoke.spec.ts`; job `e2e-full` hanya pada workflow_dispatch. Unggah laporan Playwright sebagai artifact saat gagal.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-3",
+    "TASK-5",
+    "TASK-6",
+    "TASK-7",
+    "TASK-8"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Contract test (Zod vs database lokal) ditambahkan pada task integrasi kontrak.",
+    "Lighthouse CI ditambahkan pada task halaman gabung."
+  ]
+}

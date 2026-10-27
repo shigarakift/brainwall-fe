@@ -1,0 +1,45 @@
+{
+  "id": "TASK-155",
+  "title": "Pustaka ekspor CSV: BOM, titik koma, koma desimal, anti formula injection",
+  "category": "security",
+  "description": "Ekspor hasil siap Excel Indonesia dengan sanitasi sel berbahaya (FR-SCO-05, FR-SEC-03).",
+  "acceptanceCriteria": [
+    "Berkas diawali BOM UTF-8, pemisah `;`, akhir baris CRLF, semua kolom teks diberi tanda kutip; angka memakai koma desimal (mis. `80,00`); waktu WIB `dd/MM/yyyy HH:mm`",
+    "Sel teks diawali `=`, `+`, `-`, `@`, tab, atau CR diberi awalan `'` (contoh `=1+1` → `'=1+1`, `=cmd|'/C calc'!A0` aman); kolom numerik tidak diberi awalan",
+    "Kolom: no, nama_asli, nickname, skor_mentah, max_score, score_percent, accuracy_percent, durasi_detik, verifikasi, bobot_integritas, status, waktu_selesai"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis sanitizeCell dan formatter",
+      "details": "`src/lib/csv/export.ts` dengan `sanitizeCell`, `formatNumberId`, `formatWib`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis buildCsv",
+      "details": "Gabungkan header dan baris dengan aturan kutip, `;`, CRLF, BOM.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "`export.test.ts`: BOM, pemisah, koma desimal, `=1+1`, `@SUM(A1:A2)`, `=cmd|'/C calc'!A0`, tab/CR, angka tak berawalan.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Uji manual Excel",
+      "details": "Buka hasil di Excel Windows Indonesia: kolom terpisah rapi dan tidak ada formula yang dieksekusi; catat di QA_PILOT_REPORT.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2",
+    "TASK-5"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Spec memperluas PRD (hanya = dan @) ke + - tab CR (TECH_SPEC §6.6)."
+  ]
+}

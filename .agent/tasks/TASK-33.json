@@ -1,0 +1,38 @@
+{
+  "id": "TASK-33",
+  "title": "Fungsi skor Group Sort dari log placements",
+  "category": "api-endpoint",
+  "description": "Hitung `N_benar x 100 - N_salah x 25` (cek_instan) atau `N_benar x 100`, dengan N_salah = jumlah kejadian penempatan salah termasuk yang dikoreksi (FR-GAME-03, OQ-11).",
+  "acceptanceCriteria": [
+    "N_benar = item yang penempatan terakhirnya benar menurut snapshot; N_salah = jumlah kejadian penempatan salah",
+    "cek_instan true: `max(0, N_benar x 100 - N_salah x 25)`; false: `N_benar x 100`; max_score = N_item x 100",
+    "Payload `{placements:[{item_id, group_id, t}]}` divalidasi; item atau grup tak dikenal ditolak; `verified_partial`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.score_groupsort",
+      "details": "Argumen (snapshot, pengaturan, payload) → skor dan hitungan; gunakan penempatan terakhir per item.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Validasi payload",
+      "details": "Semua item snapshot harus punya minimal satu penempatan; id harus ada di snapshot.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/score_groupsort.sql`: tanpa cek instan, dengan cek instan dan koreksi, payload tidak lengkap.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-30"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Kunci grup terlihat klien hanya bila cek_instan aktif tetapi tetap dinilai ulang di server (KEP-17)."
+  ]
+}

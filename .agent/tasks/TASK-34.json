@@ -1,0 +1,40 @@
+{
+  "id": "TASK-34",
+  "title": "Fungsi skor Whack-a-Mole dari log taps dengan sanity check 250 ms",
+  "category": "api-endpoint",
+  "description": "Putar ulang log ketukan: benar +100, salah -1 nyawa, berhenti saat nyawa 0 / semua soal benar / waktu ronde habis; flag reaksi_tak_wajar bila > 2 ketukan < 250 ms (FR-GAME-04, OQ-03).",
+  "acceptanceCriteria": [
+    "Ketukan benar +100 dan lanjut soal berikutnya; ketukan salah -1 nyawa; permainan berhenti di nyawa 0, semua soal benar, atau saat `hit_t` melewati `ronde_detik`",
+    "Lebih dari 2 ketukan dengan `hit_t - spawn_t < 250 ms` menghasilkan event `reaksi_tak_wajar` dan attempt tetap tersimpan `verified_partial`",
+    "max_score = N_soal x 100; payload `{taps:[{item_id, choice_id, spawn_t, hit_t}], client_duration_ms}`; frame_sample dicatat bila ada",
+    "Default pengaturan: nyawa 3, mole_ms 1500, spawn_ms 900, ronde_detik 60"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.score_whack",
+      "details": "Argumen (snapshot, pengaturan, payload, state urutan soal) → (skor, flags, soal_benar). Validasi urutan item dan choice_id terhadap snapshot.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Terapkan aturan berhenti",
+      "details": "Abaikan ketukan setelah game seharusnya berakhir (nyawa 0, selesai, atau waktu habis) agar log palsu tidak menambah skor.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/score_whackamole.sql`: skor normal, kehabisan nyawa, 3 reaksi < 250 ms memicu flag, ketukan setelah game selesai diabaikan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-30",
+    "TASK-29"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "`auto_submitted` non-Kuis berskor 0 kecuali sudah ada submit (OQ-03 default)."
+  ]
+}

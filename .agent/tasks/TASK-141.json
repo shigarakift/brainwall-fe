@@ -1,0 +1,39 @@
+{
+  "id": "TASK-141",
+  "title": "Group Sort: log placements, cek instan, dan submit_attempt",
+  "category": "functional",
+  "description": "Catat penempatan dengan waktu relatif; umpan balik lokal hanya bila cek_instan aktif (FR-GAME-03, OQ-11).",
+  "acceptanceCriteria": [
+    "Log `placements: [{item_id, group_id, t}]` dikirim lewat `submit_attempt`; server menghitung ulang terhadap snapshot",
+    "Mode `cek_instan=true` memberi umpan balik benar/salah segera menggunakan kunci grup yang dikirim; mode default tidak menerima kunci",
+    "Hasil menampilkan ResultSummary; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis GroupSortEngine",
+      "details": "`src/games/groupsort/GroupSortEngine.tsx` memakai komponen UI dan log penempatan.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis umpan balik cek instan",
+      "details": "Gunakan `group_id` per item dari payload hanya bila tersedia.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/game-groupsort.spec.ts`: ketuk Harimau lalu Karnivora berpindah; submit dan skor dari server.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-140",
+    "TASK-132",
+    "TASK-134",
+    "TASK-52"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": []
+}

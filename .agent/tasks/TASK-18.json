@@ -1,0 +1,39 @@
+{
+  "id": "TASK-18",
+  "title": "Migrasi 3: attempts, attempt_answers, integrity_events",
+  "category": "data-model",
+  "description": "Tabel percobaan bermain beserta jawaban per soal dan kejadian integritas, dengan constraint yang menjadi dasar aturan percobaan dan idempotensi jawaban (FR-ID-06, FR-SCO-02).",
+  "acceptanceCriteria": [
+    "`attempts` sesuai DDL TECH_SPEC §3.2 M0003 termasuk attempt_no, state JSONB, accuracy_percent, archived_at, UNIQUE (participant_id, attempt_no)",
+    "`attempt_answers` sesuai PRD §9.2 plus index unik `(attempt_id, item_ref)`",
+    "`integrity_events` dengan kategori keras/lunak/info dan bobot 0..2, index `ix_integrity_attempt` ada",
+    "Index `ix_attempts_session_status` ada"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi attempts",
+      "details": "`supabase migration new attempts`; salin DDL `attempts` dari TECH_SPEC §3.2 (M0003).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah attempt_answers dan integrity_events",
+      "details": "Salin DDL `attempt_answers` dari PRD §9.2 dan tambah `CREATE UNIQUE INDEX ux_attempt_answers_item`. Salin DDL `integrity_events` dan indexnya dari TECH_SPEC.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi constraint",
+      "details": "Pastikan `score_percent` di luar 0..100, bobot 3, dan dua attempt dengan `(participant_id, attempt_no)` sama ditolak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-17"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Urutan eksekusi harus setelah participants dan sessions karena FK."
+  ]
+}

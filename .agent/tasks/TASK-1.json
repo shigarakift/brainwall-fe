@@ -1,0 +1,60 @@
+{
+  "id": "TASK-1",
+  "title": "Verify project prerequisites and access",
+  "category": "setup",
+  "description": "Verify that required database access, service accounts, tooling, service documentation, environment variable names, and login/test users are available before implementation begins (PRD §14).",
+  "acceptanceCriteria": [
+    "`.env.local` exists at the repository root with placeholder entries for every required environment variable name: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_APP_BASE_URL, VITE_USE_MOCK",
+    "Real secret values are not written to the PRD, task specs, repository, logs, or chat",
+    "The user has manually filled required local values in `.env.local` where needed",
+    "GitHub repository is Public with `main` branch protection, Secret Scanning, and push protection enabled (OD-01)",
+    "Two Supabase Free projects exist (dev/staging and production), anonymous sign-ins are OFF, and minimum password length is 8; database connectivity is verified or the gap is recorded with a user-approved proceed/block decision",
+    "Vercel Hobby account is linked to the GitHub repository; Docker, Node.js 24 LTS, pnpm (Corepack), and Supabase CLI are available locally",
+    "Required service documentation links are available to the implementer; required MCP servers/tools are available or gaps are recorded",
+    "Demo login/test users (guru and siswa akun) are available or documented with create/request steps, without passwords; reference test devices (Android RAM <= 4 GB, iPhone Safari) are identified"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Read prerequisite requirements from the PRD",
+      "details": "Open `.agent/prd/PRD.md` (or the uploaded prd.md) and review §14 Prasyarat, Akses, dan Konfigurasi Lingkungan plus TECH_SPEC §2.5. List accounts (GitHub, Vercel Hobby, Supabase Free x2), env variable names, reference devices, and open gaps (OD-02, OD-03, OQ-09, OQ-10).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Verify `.env.local` placeholder names",
+      "details": "Confirm `.env.local` exists and contains VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_APP_BASE_URL, VITE_USE_MOCK. Add missing names with placeholder values only, such as `TODO_FILL_MANUALLY`. Confirm `.env.local` is listed in `.gitignore`. Do not write real keys anywhere.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Confirm local secret values are filled manually",
+      "details": "Ask the user to confirm they filled real local values (Supabase URL and anon key for staging) in `.env.local`. Never print, store, commit, or copy actual keys, passwords, or connection strings into generated files or chat. SUPABASE_SERVICE_ROLE_KEY must not be used anywhere (FR-SEC-02).",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Verify GitHub, Vercel, and Supabase access",
+      "details": "Check the GitHub repo visibility is Public and branch protection plus Secret Scanning and push protection are on. Check the Vercel project is connected. In both Supabase projects verify: Anonymous sign-ins OFF, minimum password length 8, extensions pgcrypto and pg_cron available, region noted (default Singapore, OQ-10), and a read-only connectivity check succeeds. Record any gap with a user-approved proceed/block decision.",
+      "pass": false
+    },
+    {
+      "step": 5,
+      "description": "Verify tooling, MCPs, and documentation",
+      "details": "Run `node -v` (24.x), `corepack enable && pnpm -v`, `docker info`, and `pnpm exec supabase --version` once the project exists (or `npx supabase --version`). The PRD requires no MCP server; if Playwright MCP or Supabase MCP is available record it as optional. Confirm links to Supabase, Vercel, Vite, React Router, TanStack Query, and Playwright docs are reachable.",
+      "pass": false
+    },
+    {
+      "step": 6,
+      "description": "Verify login/test users and reference devices",
+      "details": "Confirm demo accounts will be created by `scripts/seed-demo-users.ts` on local/staging only, or document who creates them and how, without passwords. Confirm one Android reference phone (RAM <= 4 GB, 360 px, Chrome) and one iPhone (Safari) are available for Minggu 3 and 5.",
+      "pass": false
+    }
+  ],
+  "dependencies": [],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "This task gates implementation. Do not start dependent tasks until required prerequisites are verified or explicitly approved as gaps.",
+    "Secrets must stay local and must never be committed or copied into PRD/task artifacts. Only Supabase anon key is allowed on the client."
+  ]
+}

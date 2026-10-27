@@ -1,0 +1,32 @@
+{
+  "id": "TASK-23",
+  "title": "Skrip rollback manual untuk migrasi 1-5",
+  "category": "data-model",
+  "description": "Sediakan skrip down manual karena Supabase CLI tidak punya rollback bawaan (NFR-10, KEP-12).",
+  "acceptanceCriteria": [
+    "Folder `supabase/rollback/` berisi satu `<prefix>_<nama>.down.sql` untuk tiap migrasi 1 sampai 5",
+    "Menjalankan seluruh skrip down berurutan terbalik pada database lokal mengembalikan skema ke kosong tanpa error",
+    "Setiap skrip memuat komentar peringatan bahwa data akan hilang dan forward-fix lebih dipilih"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis skrip down per migrasi",
+      "details": "Untuk tiap migrasi buat file down yang menghapus objek dalam urutan terbalik (policy, index, tabel, fungsi, skema).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Uji rollback lokal",
+      "details": "Jalankan `supabase db reset`, lalu jalankan semua `.down.sql` terbalik lewat `psql`, kemudian jalankan ulang migrasi maju dan pastikan berhasil.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-22"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Rollback tidak otomatis; produksi lebih memilih forward-fix (TECH_SPEC §11)."
+  ]
+}

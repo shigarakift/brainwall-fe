@@ -1,0 +1,40 @@
+{
+  "id": "TASK-76",
+  "title": "Komponen Button dan IconButton (5 varian, 3 ukuran, 8 state)",
+  "category": "ui-ux",
+  "description": "Tombol sesuai DESIGN §5.2.A dan matriks 8 state §5.1.",
+  "acceptanceCriteria": [
+    "Varian primary, secondary, outline, ghost, danger dengan ukuran sm 36px, md 44px, lg 52px; target sentuh >= 44px pada `pointer: coarse`",
+    "Loading menampilkan Loader2 sambil mempertahankan label dan lebar, `aria-busy=true`, dan menonaktifkan klik ganda; IconButton wajib `aria-label` (TypeScript)",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis Button.tsx",
+      "details": "`src/components/ui/Button.tsx` dengan varian dan ukuran dari token; hover hanya di `@media (hover: hover)`; active `scale(0.98)` dengan duration-fast.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis IconButton.tsx",
+      "details": "Prop `aria-label` wajib; ikon 20px; `aria-hidden` pada ikon.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi state",
+      "details": "Render halaman uji sementara dan periksa 8 state; jalankan helper axe; hapus halaman uji.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-4",
+    "TASK-6"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Gunakan ikon lucide-react saja; Loader2 berputar nonaktif bila prefers-reduced-motion."
+  ]
+}

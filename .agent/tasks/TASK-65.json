@@ -1,0 +1,38 @@
+{
+  "id": "TASK-65",
+  "title": "supabase/seed.sql: aktivitas demo dan sesi demo per game",
+  "category": "data-model",
+  "description": "Data demo untuk pengembangan dan demo: 3 aktivitas (qa 10 soal, pairs 15 pasang, groups 12 item) dan satu sesi per game.",
+  "acceptanceCriteria": [
+    "`supabase db reset` memuat 3 aktivitas valid berstatus siap dan 4 sesi demo (quiz, matching, groupsort, whackamole) dengan kode valid",
+    "Seluruh konten lolos `validate_content`; teks berbahasa Indonesia",
+    "Seed tidak berisi password, kunci, atau data pribadi nyata"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah guru demo placeholder",
+      "details": "Insert baris `auth.users` dengan UUID tetap dan email `.local` tanpa password usable agar FK teacher_id valid; password diatur oleh skrip seed-users.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis aktivitas dan sesi demo",
+      "details": "Isi konten sesuai struktur PRD §7 (M3); buat sesi lewat INSERT langsung dengan snapshot dan kode contoh.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "`supabase db reset` dan periksa jumlah baris serta `validate_content`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-60"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Seed hanya berjalan di lokal/staging; production tidak pernah menjalankan seed (TECH_SPEC §3.4)."
+  ]
+}

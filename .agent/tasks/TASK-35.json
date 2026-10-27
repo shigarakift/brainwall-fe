@@ -1,0 +1,32 @@
+{
+  "id": "TASK-35",
+  "title": "RPC-12 health_ping untuk keep-alive",
+  "category": "api-endpoint",
+  "description": "Fungsi ringan yang mengembalikan ok dan waktu server UTC; dipakai workflow keep-alive dan pemeriksaan pemulihan project (NFR-05, KEP-10).",
+  "acceptanceCriteria": [
+    "`POST /rest/v1/rpc/health_ping` dengan header apikey anon mengembalikan `{ok:true,data:{server_time:<UTC ISO 8601>}}` dengan HTTP 200",
+    "Fungsi tidak menyentuh tabel data peserta dan tidak menulis log berisi data pribadi",
+    "Fungsi memakai `SECURITY DEFINER` dan `SET search_path = ''`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi fn_api_wave1",
+      "details": "`supabase migration new fn_api_wave1`; tulis `public.health_ping()` mengembalikan envelope ok dengan `to_char(clock_timestamp() at time zone 'utc', ...)`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/rpc_health.sql`: bentuk envelope dan format waktu UTC.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-24"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "GRANT EXECUTE diberikan pada task grants gelombang 1."
+  ]
+}

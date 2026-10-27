@@ -1,0 +1,38 @@
+{
+  "id": "TASK-142",
+  "title": "Whack-a-Mole: game loop rAF dan render mole transform-only",
+  "category": "functional",
+  "description": "Loop animasi yang menjaga P95 frame <= 22 ms: update posisi lewat ref dan transform, bukan re-render React per frame (FR-GAME-04, KPI-05, TR-06).",
+  "acceptanceCriteria": [
+    "Mole muncul tiap `spawn_ms` (default 900) dan terlihat `mole_ms` (default 1500) dengan `transform: translate3d()` dan `will-change: transform`",
+    "Tidak ada re-render React per frame; update DOM langsung via ref dan `requestAnimationFrame`",
+    "Teks opsi pada mole maksimal 80 karakter terpotong dengan elipsis; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis loop dan spawner",
+      "details": "`src/games/whackamole/loop.ts` dengan timer berbasis `performance.now()` dan pool elemen mole.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis WhackStage",
+      "details": "`src/games/whackamole/WhackStage.tsx` dengan lubang grid dan mole `<button>` yang dapat diketuk.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Ukur frame",
+      "details": "Prototipe diukur di Android RAM <= 4 GB sejak awal; kurangi jumlah mole serentak bila perlu.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-128"
+  ],
+  "estimatedComplexity": "very high",
+  "technicalNotes": [
+    "Hanya transform/opacity yang dianimasikan; hindari layout thrashing (DESIGN §8)."
+  ]
+}

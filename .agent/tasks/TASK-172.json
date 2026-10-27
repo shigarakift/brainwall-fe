@@ -1,0 +1,52 @@
+{
+  "id": "TASK-172",
+  "title": "Deploy production: migrasi ke Supabase #2 dan verifikasi kesiapan demo",
+  "category": "integration",
+  "description": "Migration Owner menerapkan migrasi ke production setelah staging lulus dan memverifikasi checklist kesiapan demo (TECH_SPEC §11).",
+  "acceptanceCriteria": [
+    "Urutan: staging lulus → dump skema sebagai titik pulih di luar repo → `supabase link` production → `supabase db push` → verifikasi `health_ping` dan satu alur join → baru merge frontend yang membutuhkannya",
+    "Env production benar (Vercel scope Production menunjuk Supabase production, `VITE_APP_BASE_URL` = `brainwall.vercel.app`) dan Actions variables keep-alive terisi",
+    "Checklist demo terpenuhi: akun demo dan kode sesi demo, H-1 project aktif dengan kuota < 70%, lembar persetujuan ditandatangani, latihan demo penuh dengan 40 peserta simulasi"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Dump titik pulih",
+      "details": "`supabase db dump --linked -f backups/schema-<tanggal>.sql` dan simpan di luar repositori (folder backups/ ada di .gitignore).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Dorong migrasi production",
+      "details": "Oleh Nama C: `supabase link --project-ref <ref-production>` lalu `supabase db push`. Tidak menjalankan seed di production.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi dan merge frontend",
+      "details": "Panggil health_ping, uji alur join, cek header keamanan, lalu merge ke main untuk auto-deploy Production.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Jalankan checklist demo",
+      "details": "Ikuti checklist TECH_SPEC §11 dan catat hasilnya di QA_PILOT_REPORT.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-165",
+    "TASK-167",
+    "TASK-169",
+    "TASK-170",
+    "TASK-149",
+    "TASK-158",
+    "TASK-156",
+    "TASK-135"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Hanya Migration Owner yang boleh `db push` ke production; migrasi dibekukan kecuali hotfix setelah titik merge Fitur lengkap."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "TASK-108",
+  "title": "Terbitkan Aktivitas: validasi sebelum terbit dan status siap",
+  "category": "functional",
+  "description": "Aktivitas hanya dapat diterbitkan bila lolos validasi minimum; ringkasan error ditampilkan di nomor soal bermasalah (FR-ACT-05).",
+  "acceptanceCriteria": [
+    "Tombol 'Terbitkan Aktivitas' menolak bila ada soal kosong, opsi kosong, bukan tepat satu jawaban benar, atau jumlah item di bawah minimum (qa >= 2, pairs >= 3, groups >= 4 item dan >= 2 grup)",
+    "Error ditampilkan inline pada nomor soal/baris yang bermasalah; sukses mengubah status menjadi `siap`",
+    "Bila aktivitas siap diedit hingga tidak valid, simpan menurunkan status ke draft dengan pemberitahuan",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis validator klien",
+      "details": "`validateForPublish(jenis, konten)` memakai skema Zod dan mengembalikan error per indeks.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis aksi terbitkan",
+      "details": "Validasi lalu UPDATE `status = 'siap'`; tangani error trigger `ACTIVITY_NOT_READY`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Draft 0 item tidak bisa terbit; setelah lengkap berhasil dan tombol Buka Sesi aktif.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-102",
+    "TASK-105",
+    "TASK-106",
+    "TASK-107",
+    "TASK-104"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Server tetap menjadi penegak aturan lewat trigger dan create_session."
+  ]
+}

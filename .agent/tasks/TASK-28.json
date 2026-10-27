@@ -1,0 +1,38 @@
+{
+  "id": "TASK-28",
+  "title": "Daftar kata tidak pantas dan fungsi contains_profanity",
+  "category": "security",
+  "description": "Validasi nickname dan nama asli terhadap daftar kata kasar Bahasa Indonesia di server (FR-ID-03).",
+  "acceptanceCriteria": [
+    "Tabel `app_internal.profanity_words` terisi dari daftar yang direview tim (isi daftar tidak ditulis di dokumen PRD/task)",
+    "`app_internal.contains_profanity(text)` mendeteksi kata dengan normalisasi huruf kecil, spasi/tanda baca disingkirkan, dan substitusi angka umum (0→o, 1→i, 3→e, 4→a, 5→s, @→a)",
+    "Nama wajar tidak terblokir secara keliru (kata pendek memakai pencocokan kata utuh)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat tabel dan seed",
+      "details": "Tabel `profanity_words(word text primary key)` dan INSERT awal dari berkas yang disiapkan tim di luar dokumen ini; minta tim mereview daftar sebelum merge.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis contains_profanity",
+      "details": "Normalisasi input, lalu cocokkan substring untuk kata >= 4 huruf dan kata utuh untuk kata lebih pendek.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambahkan kasus ke `rpc_join.sql` nanti; di sini buat `profanity.sql` dengan kasus aman (nama umum Indonesia lolos) dan kasus blokir memakai satu kata uji dari tabel.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-24"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Daftar yang sama dipakai di klien (src/lib/profanity) dan dijaga sinkron lewat sumber tunggal berkas teks."
+  ]
+}

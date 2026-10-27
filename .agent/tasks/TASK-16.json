@@ -1,0 +1,38 @@
+{
+  "id": "TASK-16",
+  "title": "Tabel sessions dengan kode unik aktif dan content_snapshot",
+  "category": "data-model",
+  "description": "Tabel sesi dengan snapshot konten imutabel, status open/closed/ended, tingkat integritas, dan kode 6 karakter unik untuk sesi yang belum ended (FR-SES-01, FR-SES-02).",
+  "acceptanceCriteria": [
+    "Tabel `public.sessions` sesuai DDL TECH_SPEC §3.2 dengan CHECK kode regex `^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$`, game_type quiz/matching/groupsort/whackamole, status, integrity_level off/standar/ketat, content_snapshot NOT NULL, ended_at, expires_at",
+    "Index unik parsial `ux_sessions_kode_aktif` pada kode untuk status <> 'ended' ada",
+    "Index `sessions(teacher_id, opened_at DESC)` ada"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah DDL sessions",
+      "details": "Salin DDL M0001 `public.sessions` dan index unik parsial dari TECH_SPEC §3.2.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah index daftar sesi guru",
+      "details": "`CREATE INDEX ix_sessions_teacher ON public.sessions(teacher_id, opened_at DESC);`",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi constraint",
+      "details": "Pastikan kode berisi karakter `0`, `O`, `1`, `I`, atau `L` ditolak, dan dua sesi aktif dengan kode sama ditolak sedangkan kode yang sudah `ended` boleh dipakai ulang.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-14"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Bentuk `content_snapshot` disepakati: `{ \"jenis_konten\": \"qa|pairs|groups\", \"konten\": [ ... ] }`; pengaturan akhir disimpan di kolom `sessions.pengaturan`. Semua fungsi skor membaca bentuk ini."
+  ]
+}

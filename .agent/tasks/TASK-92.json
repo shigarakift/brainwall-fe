@@ -1,0 +1,40 @@
+{
+  "id": "TASK-92",
+  "title": "Komponen QuestionCard dengan slot gambar terbatas",
+  "category": "ui-ux",
+  "description": "Kontainer soal terpusat max 760px dengan slot media yang tidak menyebabkan layout shift (DESIGN §5.3.1).",
+  "acceptanceCriteria": [
+    "QuestionCard lebar maks 760px, radius 24px, border default, shadow-md, padding 24px (16px di mobile); teks soal memakai token h2",
+    "Slot gambar `max-height: 220px; width: 100%; object-fit: contain; radius 12px`, `loading=lazy`, dan `alt` dari data",
+    "Tidak ada layout shift saat gambar dimuat (ruang dicadangkan dengan rasio 16:9)",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis QuestionCard.tsx",
+      "details": "`src/components/gameplay/QuestionCard.tsx` menerima `pertanyaan`, `gambarUrl?`, `alt?`, children (opsi).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Reservasi ruang gambar",
+      "details": "Gunakan wrapper `aspect-ratio: 16/9` dengan batas tinggi 220px dari token.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Render dengan dan tanpa gambar di halaman uji; ukur CLS = 0 dan jalankan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-79"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Gambar publik Storage dimuat lazy dan di-cache immutable (FR-ACT-06)."
+  ]
+}

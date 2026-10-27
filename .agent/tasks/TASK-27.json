@@ -1,0 +1,45 @@
+{
+  "id": "TASK-27",
+  "title": "app_internal.validate_content, validate_settings, dan trigger validate_activity_ready",
+  "category": "data-model",
+  "description": "Validasi konten dan pengaturan di server dengan batas yang sama dengan klien: qa 2-100 soal 2-6 opsi tepat satu benar; pairs 3-100; groups 2-6 grup dan 4-60 item (FR-ACT-01, FR-ACT-05, FR-GAME-05).",
+  "acceptanceCriteria": [
+    "`validate_content(jenis, konten)` menolak jumlah item di bawah minimum atau di atas maksimum PRD §7 (M3), opsi di luar 2-6, dan soal tanpa tepat satu jawaban benar",
+    "`validate_settings(jsonb)` hanya menerima kunci di tabel skema pengaturan TECH_SPEC §3.2 dengan rentang yang benar (timer_detik 10/20/30/60/null, jumlah_nyawa 1-5, ronde_detik 30-120, mole_ms 800-3000, spawn_ms 500-2000)",
+    "Trigger `validate_activity_ready` menolak perubahan status ke `siap` bila konten tidak valid (ACTIVITY_NOT_READY)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis validate_content",
+      "details": "Fungsi `app_internal.validate_content(jenis text, konten jsonb)` mengembalikan daftar error per field atau boolean; periksa struktur `item_id`, `pertanyaan`, `opsi[].choice_id/teks/is_correct`, `pair_id/kiri_teks/kanan_teks`, `group_id/nama_grup/items`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis validate_settings",
+      "details": "Terapkan default dan rentang dari tabel TECH_SPEC §3.2; kunci tak dikenal ditolak.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Pasang trigger",
+      "details": "`BEFORE INSERT OR UPDATE OF status ON public.activities` memanggil validate_content bila NEW.status = 'siap'; raise exception dengan pesan `ACTIVITY_NOT_READY`.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/settings.sql`: kasus valid dan invalid per jenis; aktivitas draft 0 item tidak bisa menjadi siap (FR-ACT-05).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-24"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Satu skema Zod `SessionSettings` di klien mencerminkan fungsi ini; pengujian divergensi di task kontrak.",
+    "Panjang teks 80 karakter untuk mole hanya peringatan di klien, bukan error server."
+  ]
+}

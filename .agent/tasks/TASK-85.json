@@ -1,0 +1,39 @@
+{
+  "id": "TASK-85",
+  "title": "AuthProvider, hook role, dan guard rute",
+  "category": "security",
+  "description": "State sesi Auth tunggal dengan peran dari tabel profiles dan guard untuk rute guru dan peserta (FR-AUTH-03).",
+  "acceptanceCriteria": [
+    "`AuthProvider` memantau `onAuthStateChange` dan memuat role dari `profiles`; hook `useAuth()` memberi session, role, loading",
+    "`RequireGuru` mengarahkan pengguna tanpa role guru ke `/login?next=<rute>`; `RequireLogin` untuk /profile dan /riwayat",
+    "Guard tidak berkedip (menampilkan Skeleton saat loading) dan `next` hanya menerima path internal"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis AuthProvider",
+      "details": "`src/features/auth/AuthProvider.tsx` dengan React context; ambil `profiles` milik sendiri setelah login.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis guard",
+      "details": "`RequireGuru` dan `RequireLogin`; validasi `next` dimulai dengan `/` dan bukan `//`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Uji redirect tanpa sesi, guru lolos, siswa akun ditolak di rute guru.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-69",
+    "TASK-83"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Guard di klien bukan batas keamanan; RLS/RPC yang menegakkan (FR-AUTH-03)."
+  ]
+}

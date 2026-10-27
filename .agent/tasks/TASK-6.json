@@ -1,0 +1,39 @@
+{
+  "id": "TASK-6",
+  "title": "Tambah AGENTS.md dan pemeriksa gaya hardcoded (guardrail DESIGN §11)",
+  "category": "setup",
+  "description": "Jadikan DESIGN §11 aturan yang dapat ditegakkan otomatis: berkas instruksi untuk AI coding agent dan skrip yang menggagalkan CI bila ada hex/px liar atau kata EduPlay.",
+  "acceptanceCriteria": [
+    "`AGENTS.md` di root memuat aturan Strict Token Usage, Component Reuse First, Deterministic Fallback, dan larangan kata EduPlay",
+    "`node scripts/check-no-hardcoded-styles.mjs` gagal (exit 1) bila ada hex atau nilai px liar di `src/**/*.{ts,tsx,css}` di luar `tokens.css`",
+    "Skrip yang sama gagal bila menemukan kata `EduPlay` di repositori (kecuali di dokumen yang menjelaskan larangan)",
+    "Skrip lulus pada kode awal"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis AGENTS.md",
+      "details": "Salin ringkas DESIGN §11 (empat aturan), tambahkan rujukan ke `docs/DESIGN.md`, TECH_SPEC, dan PRD, serta aturan: tes bukan task, Bahasa Indonesia untuk semua teks UI, dilarang `dangerouslySetInnerHTML`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis scripts/check-no-hardcoded-styles.mjs",
+      "details": "Pindai `src/**/*.{ts,tsx,css}` dengan regex hex (`#[0-9a-fA-F]{3,8}`) dan angka `px` di atribut gaya; kecualikan `src/styles/tokens.css`. Cetak berkas:baris dan exit 1 bila ada pelanggaran. Tambahkan pemeriksaan teks `EduPlay` (case-insensitive).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Daftarkan skrip",
+      "details": "Tambahkan `check:styles` di package.json. Uji dengan menyisipkan `#FFFFFF` sementara di satu komponen dan pastikan skrip gagal, lalu hapus.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-4"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Dipanggil dari CI (TECH_SPEC §2.5). Kepemilikan: Nama A untuk scripts/."
+  ]
+}

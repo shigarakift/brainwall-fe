@@ -1,0 +1,40 @@
+{
+  "id": "TASK-93",
+  "title": "Komponen AnswerOptionButton dengan 4 state umpan balik",
+  "category": "ui-ux",
+  "description": "Tombol opsi jawaban tinggi minimal 56px dengan siklus warna selected, processing, correct, incorrect (DESIGN §5.3.2).",
+  "acceptanceCriteria": [
+    "Tinggi min 56px, radius 16px, border 2px; tata letak: badge huruf 32x32 (A-F) kiri, teks body-lg tengah, slot ikon 24px kanan",
+    "Selected: border primary + latar primary-subtle; Processing: warning-surface + Loader2 dan semua opsi `aria-disabled`; Correct: success-surface + CheckCircle2; Incorrect: error-surface + XCircle",
+    "Status disampaikan lewat ikon dan teks, bukan warna saja; 8 state interaktif terpenuhi",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis AnswerOptionButton.tsx",
+      "details": "Prop `letter`, `text`, `state` (default|selected|processing|correct|incorrect|disabled), `onSelect`; elemen `<button>`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah label aksesibel",
+      "details": "`aria-pressed` untuk selected; teks tersembunyi 'Benar'/'Belum tepat' untuk pembaca layar.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Semua state di halaman uji; uji kontras dengan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Pintasan keyboard 1-6/A-F ditangani oleh engine Kuis, bukan komponen ini."
+  ]
+}

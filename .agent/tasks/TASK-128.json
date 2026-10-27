@@ -1,0 +1,42 @@
+{
+  "id": "TASK-128",
+  "title": "Kerangka arena: GameEngineProps, top bar, dan registri game lazy",
+  "category": "functional",
+  "description": "Antarmuka engine seragam dan kerangka halaman arena (NFR-08, DESIGN §7.3).",
+  "acceptanceCriteria": [
+    "`GameEngineProps<TStart,TSubmit>` mengikuti TECH_SPEC §6.1 dan setiap game di `src/games/{quiz,matching,groupsort,whackamole}` dimuat dengan `React.lazy`",
+    "Top bar 56px: tombol 'Keluar' (ghost), ProgressBar 'Soal X dari Y', slot TimerChip; Header dan BottomNav tersembunyi di arena",
+    "Konteks `IntegrityContext` dengan `drain()` (default mengembalikan array kosong) tersedia untuk engine",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis tipe dan registri",
+      "details": "`src/games/types.ts` untuk GameEngineProps dan `src/games/registry.ts` dengan lazy import per game_type.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis GameShell",
+      "details": "`src/components/gameplay/GameShell.tsx` dengan top bar dan area konten `min-height: 100dvh`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis IntegrityContext default",
+      "details": "Context dengan `drain: () => []` dan `emit: () => {}` yang diganti pada task integritas.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-84",
+    "TASK-79",
+    "TASK-72",
+    "TASK-94"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Satu engine per game; tidak boleh impor silang antar game."
+  ]
+}

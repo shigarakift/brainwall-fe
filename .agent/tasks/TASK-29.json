@@ -1,0 +1,47 @@
+{
+  "id": "TASK-29",
+  "title": "app_internal.integrity_weights dan process_integrity_events",
+  "category": "security",
+  "description": "Hitung bobot pelanggaran di server dari `jenis` dan abaikan bobot dari klien; tolak jenis yang hanya boleh dibuat server (PRD §7.8.1, TECH_SPEC §5.4).",
+  "acceptanceCriteria": [
+    "Tabel `integrity_weights(jenis, kategori, bobot)` terisi: tab_tersembunyi 1, keluar_fullscreen 1, multi_tab 2, reaksi_tak_wajar 2, dugaan_spoofing 1 (keras); fokus_hilang_singkat 0, koneksi_terputus 0 (lunak); no_fullscreen 0, lingkungan_terbatas 0, grace_warning_shown 0 (info)",
+    "`process_integrity_events` menerima maksimal 50 event, metadata <= 256 byte per event, dan menolak `reaksi_tak_wajar`/`dugaan_spoofing` dari klien",
+    "Level `off` tidak mencatat event; `penalty_weight_total` pada attempts = jumlah bobot kategori keras",
+    "Pada peserta dengan flag `lingkungan_terbatas` atau `no_fullscreen`, event blur/fullscreen yang relevan berbobot 0"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat tabel bobot dan seed",
+      "details": "Tambah migrasi fn_internal bagian tabel konstanta dengan isi taksonomi PRD §7.8.1 plus `grace_warning_shown` (Δ).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis process_integrity_events",
+      "details": "Argumen (attempt_id, events jsonb, integrity_level, capability_flags). Validasi allowlist jenis dan ukuran; hitung bobot dari tabel; INSERT ke integrity_events; update `attempts.penalty_weight_total`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Terapkan aturan kapabilitas",
+      "details": "Bila capability_flags memuat `lingkungan_terbatas`, bobot `tab_tersembunyi` dan `keluar_fullscreen` = 0; bila `no_fullscreen`, bobot `keluar_fullscreen` = 0. Dokumentasikan interpretasi ini di komentar SQL.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/integrity.sql`: bobot dari klien diabaikan, jenis terlarang ditolak, off tidak mencatat, batas 50 event.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-24",
+    "TASK-18"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Interpretasi 'penalti blur/fullscreen dinonaktifkan' untuk IAB adalah asumsi default; konfirmasi dengan tim bila berbeda (PRD §7.8.1).",
+    "Server memverifikasi ulang syarat auto-submit pada RPC submit_attempt."
+  ]
+}

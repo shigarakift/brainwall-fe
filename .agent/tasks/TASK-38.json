@@ -1,0 +1,47 @@
+{
+  "id": "TASK-38",
+  "title": "RPC-01 create_session: validasi aktivitas, kompatibilitas game, dan pengaturan",
+  "category": "api-endpoint",
+  "description": "Bagian pertama create_session: otorisasi guru, kepemilikan aktivitas, status siap, kompatibilitas game dengan jenis konten, dan penggabungan pengaturan dengan presedensi sesi menang (FR-ACT-03, FR-ACT-05, FR-GAME-05, FR-INT-01).",
+  "acceptanceCriteria": [
+    "Pemanggil non-guru → `UNAUTHORIZED`; bukan pemilik → `FORBIDDEN`; aktivitas hilang/dihapus → `ACTIVITY_NOT_FOUND`; status draft atau item kurang → `ACTIVITY_NOT_READY`",
+    "Kompatibilitas: qa → quiz atau whackamole; pairs → matching; groups → groupsort; selain itu `VALIDATION_ERROR` dengan `details.fields`",
+    "Pengaturan akhir = `activities.pengaturan || p_pengaturan` dan divalidasi `validate_settings`; jumlah_nyawa 3 pada template dan 5 pada sesi menghasilkan 5, template tetap 3",
+    "`p_integrity_level` default `standar`; nilai di luar off/standar/ketat ditolak; `p_expires_at` di masa lalu ditolak"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis kerangka create_session",
+      "details": "Fungsi `public.create_session(p_activity_id uuid, p_game_type text, p_pengaturan jsonb DEFAULT '{}', p_integrity_level text DEFAULT 'standar', p_expires_at timestamptz DEFAULT NULL)` dengan pemeriksaan auth.uid() dan role guru dari profiles.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah pemeriksaan aktivitas dan kompatibilitas",
+      "details": "Ambil aktivitas, periksa pemilik, `deleted_at IS NULL`, `status = 'siap'`, `validate_content`; petakan jenis_konten ke game_type yang diizinkan.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Gabungkan dan validasi pengaturan",
+      "details": "`v_pengaturan := a.pengaturan || p_pengaturan`; panggil `validate_settings`; kembalikan `details.fields` bila gagal. Jangan ubah baris activities.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP awal",
+      "details": "`supabase/tests/rpc_session.sql`: matriks error, kompatibilitas game (FR-ACT-03), presedensi pengaturan (FR-GAME-05).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-27",
+    "TASK-20",
+    "TASK-25"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Insert snapshot dilakukan pada task berikutnya dalam fungsi yang sama."
+  ]
+}

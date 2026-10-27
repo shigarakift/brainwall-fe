@@ -1,0 +1,40 @@
+{
+  "id": "TASK-138",
+  "title": "Matching Pairs: papan kartu, batching ronde, dan logika buka-tutup",
+  "category": "functional",
+  "description": "Papan kartu dari elemen `<button>` dengan ronde 6 pasang (< 600px) atau 8 pasang (>= 600px) (FR-GAME-02, OQ-06).",
+  "acceptanceCriteria": [
+    "15 pasang pada layar 360px dibagi 3 ronde (6, 6, 3); setiap kartu area sentuh >= 44x44px dan papan tanpa horizontal scroll",
+    "Dua kartu dibuka: cocok tetap terbuka, tidak cocok menutup kembali dengan jeda singkat dan dihitung mismatch; pasangan cocok tidak dapat dibuka lagi",
+    "Mengubah ukuran layar tidak mereset progres; kartu dapat dijangkau keyboard",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis logika ronde",
+      "details": "`src/games/matching/rounds.ts` membagi kartu per ronde dari `card_id/pair_id/side`; ambang 600px via `matchMedia`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis MatchingBoard",
+      "details": "`src/games/matching/MatchingBoard.tsx` dengan kartu `<button aria-pressed>` dan animasi flip transform/opacity.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Reducer kartu: match, mismatch, ronde 6/6/3, resize tidak mereset.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-128",
+    "TASK-79"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Animasi hanya transform/opacity untuk 50 fps di RAM <= 4 GB."
+  ]
+}

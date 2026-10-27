@@ -1,0 +1,39 @@
+{
+  "id": "TASK-135",
+  "title": "Layar leaderboard siswa dengan polling 15 detik",
+  "category": "functional",
+  "description": "Peringkat sesi hanya nickname dengan sorotan baris pemain sendiri (FR-SCO-03, PRD §13).",
+  "acceptanceCriteria": [
+    "Tabel rank, nickname, skor, waktu dengan baris `is_current_player` disorot (bukan hanya warna); respons tidak memuat nama asli",
+    "Polling tiap 15 detik hanya saat tab terlihat dan layar tampil; masih dapat dibuka setelah sesi `ended`",
+    "Lima kondisi: 'Belum ada peserta yang menyelesaikan sesi ini', skeleton, error + muat ulang; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis LeaderboardScreen",
+      "details": "`src/features/play/LeaderboardScreen.tsx` dengan TanStack Query `refetchInterval` kondisional pada `document.visibilityState`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hubungkan ke akhir game",
+      "details": "Tampil setelah ResultSummary dan dari kondisi MAX_ATTEMPTS_REACHED.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Dua peserta simulasi: urutan benar dan tidak ada nama asli di respons jaringan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-134",
+    "TASK-82",
+    "TASK-83",
+    "TASK-48"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

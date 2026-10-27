@@ -1,0 +1,40 @@
+{
+  "id": "TASK-8",
+  "title": "Inisialisasi folder supabase/, .env.example, dan .gitignore aman",
+  "category": "setup",
+  "description": "Siapkan struktur Supabase CLI lokal dan berkas konfigurasi yang aman untuk repositori Public.",
+  "acceptanceCriteria": [
+    "`supabase/config.toml` ada dengan anonymous sign-ins nonaktif dan panjang password minimum 8",
+    "Folder `supabase/{migrations,rollback,tests,analytics}` ada beserta `seed.sql` kosong",
+    "`.env.example` berisi hanya nama variabel dengan placeholder (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_APP_BASE_URL, VITE_USE_MOCK)",
+    "`.gitignore` memuat `.env.local`, `*.dump`, `backups/`, dan `node_modules`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Jalankan supabase init",
+      "details": "`pnpm add -D supabase` lalu `pnpm exec supabase init`. Buat folder rollback, tests, analytics dan berkas `seed.sql`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Atur config.toml",
+      "details": "Set `[auth] enable_anonymous_sign_ins = false`, `minimum_password_length = 8`; di `[auth.email]` konfirmasi email dimatikan untuk lokal/staging (OQ-09 default). Pastikan `app_internal` tidak masuk `schemas` yang diekspos API.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis .env.example dan .gitignore",
+      "details": "Isi `.env.example` dengan placeholder `TODO_FILL_MANUALLY` dan komentar bahwa SUPABASE_SERVICE_ROLE_KEY tidak boleh dipakai. Pastikan `.gitignore` mengecualikan env lokal, dump, dan backups.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-2"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Repositori Public: jangan pernah commit kunci, dump, atau `.env.local` (OD-01)."
+  ]
+}

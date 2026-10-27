@@ -1,0 +1,41 @@
+{
+  "id": "TASK-114",
+  "title": "Modal Impor CSV: unduh template, tempel teks, unggah berkas",
+  "category": "ui-ux",
+  "description": "Modal impor dengan lima kondisi layar PRD §13 (kosong, loading parsing, parsial, aktif, error).",
+  "acceptanceCriteria": [
+    "Kondisi awal menampilkan tiga tombol unduh template dan area tempel/unggah (.csv/.txt); proses parsing menampilkan indikator progres",
+    "File > 100 baris atau format rusak total menampilkan pesan tolak; tombol Batal menutup modal tanpa mengubah item aktivitas",
+    "Teks tempel dan berkas melewati parser yang sama",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ImportModal",
+      "details": "`src/features/import/ImportModal.tsx` memakai Modal, tombol unduh template, Textarea tempel, input file.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hubungkan parser dan mapper",
+      "details": "Parse lalu map sesuai `jenis_konten` aktivitas; simpan hasil ke state lokal modal.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/import.spec.ts`: paste 10 baris, unggah 125 baris ditolak, Batal tidak mengubah item.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-113",
+    "TASK-80",
+    "TASK-100"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Impor ditulis ke state editor dan baru ke database saat guru menyimpan aktivitas."
+  ]
+}

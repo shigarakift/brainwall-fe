@@ -1,0 +1,45 @@
+{
+  "id": "TASK-19",
+  "title": "Migrasi 4: audit_logs, idempotency_keys, analytics_events, rate_limits",
+  "category": "data-model",
+  "description": "Tabel pendukung dengan deviasi Δ dari PRD: PK komposit idempotency, kolom session_id pada audit_logs agar nama ikut terhapus saat retensi, dan rate_limits UNLOGGED (KEP-09, KEP-15).",
+  "acceptanceCriteria": [
+    "`audit_logs` dibuat sesuai PRD §9.2 lalu ditambah `session_id UUID REFERENCES sessions(id) ON DELETE CASCADE`",
+    "`idempotency_keys` memakai PK `(participant_id, key)` dan index `ix_idem_expires`, bukan DDL PRD",
+    "`analytics_events` sesuai PRD §9.2 dengan index `(event_name, ts_server)` dan `(session_id)`",
+    "`rate_limits` UNLOGGED dengan PK `(scope, bucket_key, window_start)`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi support_tables",
+      "details": "`supabase migration new support_tables`; buat `audit_logs` (DDL PRD §9.2) dan `ALTER TABLE ... ADD COLUMN session_id`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Buat idempotency_keys dan rate_limits",
+      "details": "Gunakan DDL TECH_SPEC §3.2 M0004 (tabel UNLOGGED untuk rate_limits; PK komposit untuk idempotency).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Buat analytics_events dan index",
+      "details": "Salin DDL PRD §9.2 dan tambahkan dua index dari TECH_SPEC §3.3.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Verifikasi",
+      "details": "`supabase db reset`; cek tipe UNLOGGED lewat `pg_class.relpersistence = 'u'` dan cascade audit_logs saat sesi dihapus.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-18"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "PRD §9.2 perlu direvisi agar menunjuk DDL ini (OQ-12, KEP-15)."
+  ]
+}

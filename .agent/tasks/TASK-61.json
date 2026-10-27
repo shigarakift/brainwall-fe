@@ -1,0 +1,32 @@
+{
+  "id": "TASK-61",
+  "title": "Fungsi sweep_sessions: simpan status efektif dan tutup attempt menggantung",
+  "category": "api-endpoint",
+  "description": "Sweeper menyimpan hasil status efektif, memfinalisasi attempt pada sesi ended, menandai abandoned dan expired (FR-SES-06, TECH_SPEC §5.3).",
+  "acceptanceCriteria": [
+    "Sesi kedaluwarsa disimpan sebagai `closed` lalu `ended` sesuai aturan effective_status; attempt in_progress pada sesi ended menjadi `auto_submitted`",
+    "Attempt in_progress tanpa `state.last_activity_at` baru selama > 30 menit menjadi `abandoned`; yang melewati batas sesi menjadi `expired`",
+    "Fungsi idempoten dan tidak bergantung pada urutan eksekusi"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.sweep_sessions",
+      "details": "Update sessions menurut effective_status; finalisasi attempt memakai `finalize_attempt`; update status abandoned/expired berdasarkan `last_activity_at`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `state_machine.sql`: sweeper menyimpan closed/ended, abandoned setelah 30 menit simulasi, perilaku RPC sama dengan atau tanpa sweeper.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-40"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Perilaku RPC tidak boleh bergantung pada cron (TECH_SPEC §4.3)."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "TASK-11",
+  "title": "Dependabot dan template pull request dengan aturan review",
+  "category": "setup",
+  "description": "Tambah pemeliharaan dependensi otomatis dan template PR yang menegakkan aturan review satu aturan dari TECH_SPEC §10.3.",
+  "acceptanceCriteria": [
+    "`.github/dependabot.yml` memantau npm dan github-actions secara mingguan",
+    "`.github/pull_request_template.md` memuat checklist: tiket terkait, area (fe/be/db/rpc/ci/docs), persetujuan pemilik area, perubahan migrasi/kontrak butuh dua persetujuan",
+    "Template mengingatkan ukuran PR <= sekitar 400 baris dan CI hijau"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis dependabot.yml",
+      "details": "Konfigurasi ecosystem `npm` dan `github-actions`, interval weekly, `open-pull-requests-limit: 5`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis template PR",
+      "details": "Sertakan bagian Ringkasan, Tiket (TASK-ID), Area, Checklist (lint/test lulus, tidak ada hex/px liar, tidak ada rahasia), dan catatan aturan review dari TECH_SPEC §10.3 butir 1-5.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Aturan branch protection (PR wajib, CI hijau, 1 persetujuan) diatur manual di pengaturan GitHub dan diverifikasi pada task prereq."
+  ]
+}

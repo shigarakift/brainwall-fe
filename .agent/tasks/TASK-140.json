@@ -1,0 +1,39 @@
+{
+  "id": "TASK-140",
+  "title": "Group Sort: antrean kartu dan tap-to-place",
+  "category": "ui-ux",
+  "description": "Interaksi default mobile: ketuk item lalu ketuk grup tujuan tanpa drag-and-drop (FR-GAME-03).",
+  "acceptanceCriteria": [
+    "Item disajikan bertahap sebagai antrean satu per satu; mengetuk item memilihnya (`aria-pressed`) dan mengetuk kotak grup memindahkannya",
+    "2-6 grup dengan area sentuh >= 44x44px; item yang sudah ditempatkan dapat dipilih ulang dan dipindah sebelum selesai",
+    "Seluruh kontrol berupa `<button>` yang dapat dijangkau keyboard; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis GroupBox dan ItemCard",
+      "details": "`src/games/groupsort/` komponen memakai Card interaktif dan token.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis state pilihan/penempatan",
+      "details": "Reducer: select, place (mencatat penempatan terbaru), move.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Reducer: tap-to-place, pindah ulang, urutan antrean.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-128",
+    "TASK-79"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Drag-and-drop (dnd-kit) adalah Could dan tidak termasuk."
+  ]
+}

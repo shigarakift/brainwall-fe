@@ -1,0 +1,38 @@
+{
+  "id": "TASK-115",
+  "title": "Tabel pratinjau impor dan tombol Simpan X Soal",
+  "category": "ui-ux",
+  "description": "Pratinjau interaktif berwarna merah/kuning/hijau dengan nomor baris dan simpan ke editor hanya bila tanpa error (FR-IMP-04, FR-IMP-05).",
+  "acceptanceCriteria": [
+    "Baris error ditandai merah dan baris peringatan kuning dengan ikon + teks + nomor baris; baris valid hijau",
+    "Tombol 'Simpan X Soal' aktif hanya bila nol error; tersedia 'Hapus baris bermasalah' untuk membuang baris error",
+    "Menyimpan menambahkan item ke state editor; Batal tidak mengubah apa pun",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis PreviewTable",
+      "details": "Tabel berbasis DataTable dengan kolom nomor baris, status, dan isi ringkas.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis aksi simpan dan buang",
+      "details": "Tambahkan item valid ke reducer editor; tombol buang baris error.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Lengkapi `e2e/import.spec.ts`: baris error merah, peringatan kuning, simpan hanya jika valid.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-114",
+    "TASK-82"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

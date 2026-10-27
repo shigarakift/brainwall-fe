@@ -1,0 +1,52 @@
+{
+  "id": "TASK-136",
+  "title": "Engine Kuis: reducer, submit_answer per soal, dan pintasan keyboard",
+  "category": "functional",
+  "description": "Mesin Kuis satu soal per giliran yang memvalidasi jawaban ke server tanpa kunci di klien (FR-GAME-01).",
+  "acceptanceCriteria": [
+    "Alur: pilih opsi → Processing → server mengembalikan benar/salah dengan `correct_choice_id` → FeedbackBanner → 'Lanjut'; tidak ada `is_correct` pada respons soal yang belum dijawab di tab Network",
+    "Pintasan `1-6` / `A-F` memilih opsi dan `Enter`/`Space` melanjutkan; timer ditampilkan (`timer_detik`) dan jawaban terlambat tetap dapat dikirim (bonus 0)",
+    "Soal terakhir menampilkan ResultSummary lalu leaderboard; event integritas terkumpul dikirim bersama submit_answer",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis reducer Kuis",
+      "details": "`src/games/quiz/reducer.ts` dengan state idle/processing/feedback/finished dan hidrasi dari payload.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis QuizEngine",
+      "details": "`src/games/quiz/QuizEngine.tsx` menggunakan QuestionCard, AnswerOptionButton, TimerChip, FeedbackBanner; submit lewat SubmitQueue dengan `p_integrity_events` dari `IntegrityContext.drain()`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis pintasan keyboard",
+      "details": "Listener keydown hanya aktif saat fokus tidak di input; abaikan saat Processing.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis E2E",
+      "details": "`e2e/game-quiz.spec.ts`: alur penuh 10 soal, tidak ada is_correct di respons, bonus kecepatan, shortcut keyboard.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-128",
+    "TASK-92",
+    "TASK-93",
+    "TASK-94",
+    "TASK-95",
+    "TASK-132",
+    "TASK-134",
+    "TASK-131"
+  ],
+  "estimatedComplexity": "very high",
+  "technicalNotes": [
+    "Titik merge 2: vertical slice Kuis di staging (TECH_SPEC §10.4)."
+  ]
+}

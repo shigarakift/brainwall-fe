@@ -1,0 +1,39 @@
+{
+  "id": "TASK-132",
+  "title": "Antrean kirim dengan persistensi, backoff, dan kirim ulang manual",
+  "category": "functional",
+  "description": "Seluruh submit game melewati antrean idempoten yang bertahan setelah refresh (NFR-04, FR-SCO-01).",
+  "acceptanceCriteria": [
+    "Setiap pengiriman memakai `idempotency_key` yang dibangkitkan sekali; jawaban tertunda disimpan di sessionStorage `bw:att:<attempt_id>` dan dikirim ulang setelah refresh",
+    "Kegagalan jaringan diulang 3 kali dengan jeda 1, 2, 4 detik; setelah gagal tampil modal 'Gagal mengirim skor setelah 3x percobaan' dengan tombol 'Kirim Ulang Manual'",
+    "Retry tidak menggandakan skor (respons identik dari server)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis SubmitQueue",
+      "details": "`src/lib/rpc/queue.ts` dengan `enqueue(call)`, persistensi, dan flush berurutan.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis modal gagal kirim",
+      "details": "Komponen `SubmitFailedModal` dengan tombol kirim ulang manual memakai key yang sama.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Fake timers: tiga retry, key identik, pemulihan dari sessionStorage.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-73",
+    "TASK-80"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Progres dan antrean tidak hilang saat refresh (FR-GAME-08)."
+  ]
+}

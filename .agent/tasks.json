@@ -1,0 +1,1206 @@
+[
+  {
+    "id": "TASK-1",
+    "title": "Verify project prerequisites and access",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-1.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-2",
+    "title": "Inisialisasi proyek Vite + React + TypeScript dengan pnpm dan Node 24",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-2.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-3",
+    "title": "Konfigurasi ESLint, Prettier, dan skrip pnpm standar",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-3.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-4",
+    "title": "Pasang tokens.css, globals.css, Tailwind 3.4, dan font self-host",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-4.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-5",
+    "title": "Konfigurasi Vitest dan Playwright (Android 360x800, WebKit iPhone, axe-core)",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-5.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-6",
+    "title": "Tambah AGENTS.md dan pemeriksa gaya hardcoded (guardrail DESIGN §11)",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-6.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-7",
+    "title": "Skrip CI: ukuran bundle awal <= 180 KB gzip dan pemindai service_role",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-7.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-8",
+    "title": "Inisialisasi folder supabase/, .env.example, dan .gitignore aman",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-8.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-9",
+    "title": "Workflow GitHub Actions ci.yml untuk setiap PR",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-9.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-10",
+    "title": "vercel.json: rewrite SPA, cache immutable, dan header keamanan",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-10.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-11",
+    "title": "Dependabot dan template pull request dengan aturan review",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-11.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-12",
+    "title": "Migrasi 1: ekstensi pgcrypto dan skema app_internal",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-12.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-13",
+    "title": "Tabel profiles dan trigger handle_new_user",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-13.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-14",
+    "title": "Tabel activities dengan soft delete dan trigger updated_at",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-14.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-15",
+    "title": "Tabel assets untuk metadata gambar",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-15.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-16",
+    "title": "Tabel sessions dengan kode unik aktif dan content_snapshot",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-16.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-17",
+    "title": "Migrasi 2: participants dan participant_identities",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-17.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-18",
+    "title": "Migrasi 3: attempts, attempt_answers, integrity_events",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-18.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-19",
+    "title": "Migrasi 4: audit_logs, idempotency_keys, analytics_events, rate_limits",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-19.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-20",
+    "title": "Migrasi 5a: RLS dan grants untuk profiles, activities, assets, sessions",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-20.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-21",
+    "title": "Migrasi 5b: RLS tabel privat peserta, identitas, dan hak EXECUTE fungsi",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-21.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-22",
+    "title": "Bucket activity-images dan kebijakan Storage",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-22.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-23",
+    "title": "Skrip rollback manual untuk migrasi 1-5",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-23.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-24",
+    "title": "app_internal: envelope ok/err, hash token, dan generator token",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-24.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-25",
+    "title": "app_internal.effective_status dan aturan grace 10 menit",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-25.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-26",
+    "title": "app_internal.hit_rate_limit berbasis jendela per menit",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-26.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-27",
+    "title": "app_internal.validate_content, validate_settings, dan trigger validate_activity_ready",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-27.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-28",
+    "title": "Daftar kata tidak pantas dan fungsi contains_profanity",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-28.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-29",
+    "title": "app_internal.integrity_weights dan process_integrity_events",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-29.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-30",
+    "title": "Fungsi skor Kuis dan max_score semua game",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-30.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-31",
+    "title": "app_internal.finalize_attempt (skor_mentah, score_percent, accuracy, durasi server)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-31.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-32",
+    "title": "Fungsi skor Matching Pairs dari log flips",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-32.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-33",
+    "title": "Fungsi skor Group Sort dari log placements",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-33.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-34",
+    "title": "Fungsi skor Whack-a-Mole dari log taps dengan sanity check 250 ms",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-34.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-35",
+    "title": "RPC-12 health_ping untuk keep-alive",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-35.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-36",
+    "title": "RPC-11 log_event dengan allowlist dan batas ukuran",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-36.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-37",
+    "title": "RPC-04 get_session_public",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-37.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-38",
+    "title": "RPC-01 create_session: validasi aktivitas, kompatibilitas game, dan pengaturan",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-38.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-39",
+    "title": "RPC-01 create_session: kode 6 karakter dan snapshot imutabel",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-39.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-40",
+    "title": "RPC-02 set_session_status dan transisi state machine",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-40.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-41",
+    "title": "RPC-05 join_session: rate limit, status sesi, dan validasi input",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-41.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-42",
+    "title": "RPC-05 join_session: nickname unik, token peserta, dan identitas privat",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-42.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-43",
+    "title": "RPC-06 start_attempt untuk Kuis (mulai atau lanjutkan)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-43.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-44",
+    "title": "RPC-07 get_attempt_state untuk pemulihan setelah refresh",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-44.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-45",
+    "title": "RPC-08 submit_answer: idempotensi, rate limit, dan guard",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-45.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-46",
+    "title": "RPC-08 submit_answer: penilaian, penyimpanan, dan finalisasi",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-46.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-47",
+    "title": "RPC-09 submit_attempt: guard, durasi server, dan finalisasi Kuis",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-47.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-48",
+    "title": "RPC-10 get_leaderboard (hanya nickname)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-48.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-49",
+    "title": "RPC-03 get_session_results untuk guru",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-49.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-50",
+    "title": "Migrasi 7: GRANT EXECUTE eksplisit RPC gelombang 1",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-50.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-51",
+    "title": "RPC-06 start_attempt: payload Matching, Group Sort, Whack-a-Mole",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-51.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-52",
+    "title": "RPC-09 submit_attempt: dispatch penilaian game non-Kuis",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-52.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-53",
+    "title": "RPC-13 get_integrity_detail",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-53.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-54",
+    "title": "RPC-14 update_participant dengan audit_logs",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-54.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-55",
+    "title": "RPC-15 delete_session_data (hapus permanen sesi)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-55.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-56",
+    "title": "RPC-16 get_item_analysis (Should)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-56.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-57",
+    "title": "RPC-17 archive_attempt (Should)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-57.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-58",
+    "title": "RPC-18 duplicate_activity (Should)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-58.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-59",
+    "title": "RPC-19 get_my_history untuk siswa akun (Should)",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-59.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-60",
+    "title": "Migrasi 8: GRANT EXECUTE RPC gelombang 2",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-60.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-61",
+    "title": "Fungsi sweep_sessions: simpan status efektif dan tutup attempt menggantung",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-61.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-62",
+    "title": "Fungsi purge_retention dan purge_rate_limits",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-62.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-63",
+    "title": "Migrasi 9: aktifkan pg_cron dan jadwalkan job",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-63.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-64",
+    "title": "Skrip rollback untuk migrasi 6 sampai 9",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-64.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-65",
+    "title": "supabase/seed.sql: aktivitas demo dan sesi demo per game",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-65.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-66",
+    "title": "scripts/seed-demo-users.ts (lokal/staging saja)",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-66.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-67",
+    "title": "supabase/analytics/kpi.sql untuk KPI-02, 03, 04, 05, 12",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-67.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-68",
+    "title": "Workflow keepalive.yml (health_ping tiap 3 hari)",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-68.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-69",
+    "title": "Validasi environment (Zod) dan klien supabase-js",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-69.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-70",
+    "title": "Skema Zod konten (qa, pairs, groups) dan SessionSettings",
+    "category": "data-model",
+    "specFilePath": ".agent/tasks/TASK-70.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-71",
+    "title": "contract.ts: envelope, kode error, dan skema RPC guru serta join",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-71.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-72",
+    "title": "contract.ts: skema RPC bermain, hasil, dan payload 4 game",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-72.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-73",
+    "title": "Wrapper rpc(): parse envelope, peta error, dan retry idempoten",
+    "category": "api-endpoint",
+    "specFilePath": ".agent/tasks/TASK-73.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-74",
+    "title": "Strategi mock: MSW, fixture, dan VITE_USE_MOCK",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-74.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-75",
+    "title": "Kamus microcopy: error_code ke teks Indonesia dan label CTA baku",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-75.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-76",
+    "title": "Komponen Button dan IconButton (5 varian, 3 ukuran, 8 state)",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-76.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-77",
+    "title": "Komponen Input, Textarea, dan Select",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-77.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-78",
+    "title": "Komponen Checkbox, Radio, Switch, Chip, dan Badge",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-78.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-79",
+    "title": "Komponen Card, ProgressBar, dan Skeleton",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-79.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-80",
+    "title": "Komponen Modal/BottomSheet dan Toast",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-80.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-81",
+    "title": "Komponen Tabs dengan navigasi panah keyboard",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-81.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-82",
+    "title": "Komponen DataTable dan Pagination",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-82.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-83",
+    "title": "EmptyState, ErrorState, dan pembungkus ScreenState",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-83.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-84",
+    "title": "Layout: PageContainer, SkipLink, Header, dan BottomNav",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-84.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-85",
+    "title": "AuthProvider, hook role, dan guard rute",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-85.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-86",
+    "title": "Routing, code-splitting, dan halaman 404",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-86.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-87",
+    "title": "Halaman login guru dan siswa akun",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-87.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-88",
+    "title": "Halaman pendaftaran guru",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-88.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-89",
+    "title": "Halaman profil dan keluar",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-89.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-90",
+    "title": "Reset password lewat tautan email (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-90.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-91",
+    "title": "Integrasi RPC asli: matikan mock dan periksa kontrak di CI",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-91.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-92",
+    "title": "Komponen QuestionCard dengan slot gambar terbatas",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-92.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-93",
+    "title": "Komponen AnswerOptionButton dengan 4 state umpan balik",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-93.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-94",
+    "title": "Komponen TimerChip dengan tiga kondisi waktu",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-94.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-95",
+    "title": "Komponen FeedbackBanner dan tombol Lanjut",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-95.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-96",
+    "title": "Dashboard Aktivitas Saya dengan lima kondisi layar",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-96.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-97",
+    "title": "Hapus aktivitas (soft delete) dengan konfirmasi",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-97.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-98",
+    "title": "Pencarian dan filter aktivitas (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-98.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-99",
+    "title": "Duplikasi aktivitas (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-99.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-100",
+    "title": "Creator Studio: muat dan simpan aktivitas serta metadata",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-100.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-101",
+    "title": "Creator qa: navigasi butir soal (tambah, duplikat, urut ulang, hapus)",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-101.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-102",
+    "title": "Creator qa: form soal dengan 2-6 opsi dan penanda jawaban benar",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-102.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-103",
+    "title": "Creator qa: LivePreviewPanel dan tab mobile Edit/Pratinjau",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-103.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-104",
+    "title": "Peringatan perubahan belum disimpan",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-104.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-105",
+    "title": "Creator pairs: editor pasangan kiri-kanan",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-105.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-106",
+    "title": "Creator groups: editor grup dan item",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-106.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-107",
+    "title": "Creator: panel pengaturan aktivitas (template pengaturan)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-107.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-108",
+    "title": "Terbitkan Aktivitas: validasi sebelum terbit dan status siap",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-108.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-109",
+    "title": "Utilitas kompresi gambar klien ke WebP <= 80 KB (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-109.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-110",
+    "title": "Unggah gambar soal ke Storage dan daftarkan assets (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-110.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-111",
+    "title": "Template CSV bahasa Indonesia (UTF-8 BOM, titik koma)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-111.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-112",
+    "title": "Parser impor: deteksi pemisah, BOM, NFC, dan batas 100 baris",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-112.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-113",
+    "title": "Pemeta baris CSV ke item konten dengan error dan peringatan",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-113.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-114",
+    "title": "Modal Impor CSV: unduh template, tempel teks, unggah berkas",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-114.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-115",
+    "title": "Tabel pratinjau impor dan tombol Simpan X Soal",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-115.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-116",
+    "title": "Modal Buka Sesi: pilih game, pengaturan, dan Mode Integritas",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-116.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-117",
+    "title": "Panel bagikan sesi: kode besar, tautan, dan salin",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-117.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-118",
+    "title": "Modal QR Code besar di sisi klien (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-118.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-119",
+    "title": "Telemetri teacher_flow_completed (KPI-03)",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-119.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-120",
+    "title": "Deteksi WhatsApp In-App Browser dan flag kapabilitas",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-120.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-121",
+    "title": "Penyimpanan aman: device_id, token peserta, dan meta sesi",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-121.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-122",
+    "title": "Halaman /join: input kode 6 karakter dan validasi sesi",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-122.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-123",
+    "title": "Interstisial WhatsApp IAB dengan tombol Salin Link",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-123.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-124",
+    "title": "Form gabung: pemberitahuan privasi, dua isian, dan join_session",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-124.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-125",
+    "title": "Telemetri halaman gabung: student_landing dan web_vital_lcp",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-125.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-126",
+    "title": "Beranda: input kode cepat dan pintasan guru",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-126.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-127",
+    "title": "Halaman Template: katalog 4 jenis game dan unduh template CSV",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-127.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-128",
+    "title": "Kerangka arena: GameEngineProps, top bar, dan registri game lazy",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-128.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-129",
+    "title": "Rute /play/:sessionId: guard token dan pemuatan attempt",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-129.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-130",
+    "title": "Layar aturan singkat dan hitung mundur 3-2-1",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-130.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-131",
+    "title": "Konfirmasi keluar (Back, tombol Keluar) dan rotasi layar aman",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-131.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-132",
+    "title": "Antrean kirim dengan persistensi, backoff, dan kirim ulang manual",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-132.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-133",
+    "title": "OfflineRecoveryBanner dan hook status online",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-133.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-134",
+    "title": "ResultSummary dengan confetti bersyarat",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-134.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-135",
+    "title": "Layar leaderboard siswa dengan polling 15 detik",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-135.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-136",
+    "title": "Engine Kuis: reducer, submit_answer per soal, dan pintasan keyboard",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-136.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-137",
+    "title": "Pemulihan attempt setelah refresh atau putus singkat",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-137.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-138",
+    "title": "Matching Pairs: papan kartu, batching ronde, dan logika buka-tutup",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-138.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-139",
+    "title": "Matching Pairs: log flips, timer, dan submit_attempt",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-139.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-140",
+    "title": "Group Sort: antrean kartu dan tap-to-place",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-140.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-141",
+    "title": "Group Sort: log placements, cek instan, dan submit_attempt",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-141.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-142",
+    "title": "Whack-a-Mole: game loop rAF dan render mole transform-only",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-142.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-143",
+    "title": "Whack-a-Mole: nyawa, skor lokal, soal, dan log ketukan",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-143.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-144",
+    "title": "Whack-a-Mole: sampel frame P95 dan submit_attempt",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-144.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-145",
+    "title": "Detektor integritas: tab tersembunyi, fokus, fullscreen, koneksi",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-145.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-146",
+    "title": "Deteksi multi-tab dengan BroadcastChannel dan kunci localStorage",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-146.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-147",
+    "title": "Buffer event integritas dan pengiriman berkelompok",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-147.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-148",
+    "title": "Perilaku Mode Standar dan Ketat termasuk auto-submit berbobot",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-148.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-149",
+    "title": "Layar pemberitahuan pemantauan sebelum bermain",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-149.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-150",
+    "title": "Halaman Hasil /results/:sessionId dengan polling 10 detik",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-150.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-151",
+    "title": "Kontrol sesi: tutup, buka kembali, akhiri, dan bagikan",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-151.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-152",
+    "title": "Kartu ringkasan analitik: rata-rata, soal tersulit, ketuntasan",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-152.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-153",
+    "title": "Tabel hasil siswa: sorting, filter, pagination, dan badge verifikasi",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-153.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-154",
+    "title": "Modal rincian flag integritas per siswa",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-154.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-155",
+    "title": "Pustaka ekspor CSV: BOM, titik koma, koma desimal, anti formula injection",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-155.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-156",
+    "title": "ExportCsvButton dengan state loading dan toast sukses",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-156.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-157",
+    "title": "Koreksi nama asli dan nickname peserta oleh guru",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-157.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-158",
+    "title": "Hapus Permanen Data Sesi dengan konfirmasi dua langkah",
+    "category": "security",
+    "specFilePath": ".agent/tasks/TASK-158.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-159",
+    "title": "Tab Analisis Soal: soal tersulit dan distribusi pengecoh (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-159.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-160",
+    "title": "Aksi arsipkan attempt/peserta tidak valid (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-160.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-161",
+    "title": "Akun siswa opsional: pendaftaran dan prefill identitas (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-161.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-162",
+    "title": "Halaman /riwayat untuk siswa akun (Should)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-162.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-163",
+    "title": "Instrumentasi KPI-06: skrip pengukuran beban 40 peserta dari satu IP",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-163.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-164",
+    "title": "Lighthouse CI untuk halaman gabung (LCP KPI-04)",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-164.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-165",
+    "title": "Deploy staging: migrasi ke Supabase #1 dan Vercel Preview",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-165.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-166",
+    "title": "README: setup lokal dan perintah standar",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-166.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-167",
+    "title": "Runbook: deploy, keep-alive, backup/restore, dan pemulihan",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-167.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-168",
+    "title": "Panduan pengguna guru dan siswa serta panduan impor CSV",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-168.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-169",
+    "title": "Lembar persetujuan pemrosesan data uji coba (UU PDP)",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-169.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-170",
+    "title": "Kerangka QA_PILOT_REPORT.md dengan pemetaan AC ke tes",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-170.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-171",
+    "title": "CHANGELOG.md dan skrip demo/presentasi",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-171.json",
+    "passes": false
+  },
+  {
+    "id": "TASK-172",
+    "title": "Deploy production: migrasi ke Supabase #2 dan verifikasi kesiapan demo",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-172.json",
+    "passes": false
+  }
+]

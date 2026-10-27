@@ -1,0 +1,39 @@
+{
+  "id": "TASK-48",
+  "title": "RPC-10 get_leaderboard (hanya nickname)",
+  "category": "api-endpoint",
+  "description": "Peringkat sesi yang tidak pernah membocorkan nama asli, diurutkan best_score DESC lalu best_duration_ms ASC (FR-SCO-03).",
+  "acceptanceCriteria": [
+    "Argumen `(p_session_id uuid, p_token text)`; token harus milik sesi tersebut, selain itu `INVALID_PARTICIPANT_TOKEN`",
+    "Siswa A (800, 45.000 ms) dan Siswa B (800, 38.000 ms): B di peringkat atas; setiap baris hanya `{rank, nickname, best_score, best_duration_ms, is_current_player}`",
+    "Mengembalikan 50 teratas ditambah baris pemain saat ini bila di luar 50; hanya attempt submitted/auto_submitted dengan `archived_at IS NULL`; tetap dapat dipanggil setelah sesi `ended`",
+    "Jika `izinkan_main_ulang` aktif, best_score adalah skor tertinggi peserta; respons tidak memuat `nama_asli` dalam bentuk apa pun"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi get_leaderboard",
+      "details": "CTE best attempt per peserta (`max(skor_mentah)` dan durasi attempt terbaik), `row_number()` berdasarkan urutan, filter archived.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah baris pemain saat ini",
+      "details": "UNION baris `is_current_player` bila rank > 50.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/leaderboard.sql`: urutan (FR-SCO-03), tanpa nama_asli, token sesi lain ditolak, panggilan setelah ended.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-47"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Polling klien 15 detik hanya saat tab terlihat (TECH_SPEC §4.1)."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "TASK-107",
+  "title": "Creator: panel pengaturan aktivitas (template pengaturan)",
+  "category": "functional",
+  "description": "Panel pengaturan sebagai default template yang kelak ditimpa pengaturan sesi (FR-GAME-05).",
+  "acceptanceCriteria": [
+    "Hanya pengaturan relevan per jenis yang tampil: qa (timer_detik, acak_soal, acak_opsi, jumlah_nyawa, ronde_detik, mole_ms, spawn_ms), pairs (tidak ada), groups (acak_soal, cek_instan)",
+    "Pengaturan umum izinkan_main_ulang dan wajib_nama_asli (default true) tersedia; semua tervalidasi dengan skema SessionSettings",
+    "Nilai tersimpan di `activities.pengaturan`; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis SettingsPanel",
+      "details": "`src/components/creator/SettingsPanel.tsx` memakai Select, Switch, Input angka dengan rentang.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hubungkan ke state editor",
+      "details": "Sertakan `pengaturan` pada simpan aktivitas.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Ubah jumlah nyawa dan timer; muat ulang; nilai bertahan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-100",
+    "TASK-78",
+    "TASK-70"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Timer adalah satu pengaturan untuk seluruh Kuis (lihat catatan skema)."
+  ]
+}

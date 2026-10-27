@@ -1,0 +1,39 @@
+{
+  "id": "TASK-137",
+  "title": "Pemulihan attempt setelah refresh atau putus singkat",
+  "category": "functional",
+  "description": "Siswa melanjutkan state attempt in_progress setelah refresh < 2 menit tanpa kehilangan progres (FR-GAME-08).",
+  "acceptanceCriteria": [
+    "Refresh di soal ke-5 dari 10 memulihkan soal ke-5 dari `get_attempt_state` dan tidak dihitung sebagai pelanggaran keras",
+    "Antrean submit tertunda di sessionStorage dikirim ulang setelah pemulihan dengan key yang sama",
+    "Pemulihan juga berlaku untuk game non-Kuis (state payload dari server)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Hidrasi dari server",
+      "details": "Di PlayPage panggil `get_attempt_state` bila `bw:attid:<sessionId>` ada; teruskan payload ke engine.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Pulihkan antrean",
+      "details": "Baca `bw:att:<attempt_id>` dan flush.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/game-common.spec.ts`: refresh di soal 5, state pulih, tidak ada flag keras.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-136",
+    "TASK-44"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Event `koneksi_terputus` < 2 menit berbobot 0."
+  ]
+}

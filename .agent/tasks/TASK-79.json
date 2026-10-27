@@ -1,0 +1,40 @@
+{
+  "id": "TASK-79",
+  "title": "Komponen Card, ProgressBar, dan Skeleton",
+  "category": "ui-ux",
+  "description": "Kartu, bar progres, dan placeholder loading bebas layout shift (DESIGN §5.2.C-D, §6.2).",
+  "acceptanceCriteria": [
+    "Card radius 16px, border default, shadow-sm, padding 20px (16px mobile, 24px besar); varian interaktif naik 2px saat hover hanya di perangkat pointer",
+    "ProgressBar tinggi 12px (gameplay) / 8px, animasi `transform: scaleX`, atribut `role=progressbar` dan aria-valuemin/max/now",
+    "Skeleton berukuran identik dengan komponen aslinya sehingga CLS = 0",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis Card.tsx",
+      "details": "Varian `static` dan `interactive`; transisi `transform` dan `box-shadow`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis ProgressBar.tsx dan Skeleton.tsx",
+      "details": "ProgressBar memakai transform-origin kiri; Skeleton menerima width/height dari token.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Periksa dengan Playwright dan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-4"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Hanya properti transform/opacity yang dianimasikan (DESIGN §8)."
+  ]
+}

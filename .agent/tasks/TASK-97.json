@@ -1,0 +1,38 @@
+{
+  "id": "TASK-97",
+  "title": "Hapus aktivitas (soft delete) dengan konfirmasi",
+  "category": "functional",
+  "description": "Guru menghapus aktivitas tanpa merusak sesi berjalan maupun riwayat sesi lama (FR-ACT-02).",
+  "acceptanceCriteria": [
+    "Konfirmasi modal sebelum menghapus; aksi mengisi `deleted_at` lewat UPDATE (bukan DELETE) dan kartu hilang dari daftar",
+    "Sesi dari aktivitas tersebut tetap dapat dibuka hasilnya dan `content_snapshot` tidak berubah",
+    "Toast sukses; kegagalan menampilkan pesan error dengan opsi coba lagi",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis aksi hapus",
+      "details": "Mutation `update({deleted_at: new Date().toISOString()})` dengan invalidasi query daftar.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis modal konfirmasi",
+      "details": "Teks jelas bahwa hasil sesi lama tetap tersimpan; tombol danger.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Hapus aktivitas yang punya sesi lalu buka hasil sesi: data tetap utuh.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-96",
+    "TASK-80"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

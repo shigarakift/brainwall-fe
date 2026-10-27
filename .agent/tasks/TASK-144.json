@@ -1,0 +1,41 @@
+{
+  "id": "TASK-144",
+  "title": "Whack-a-Mole: sampel frame P95 dan submit_attempt",
+  "category": "functional",
+  "description": "Ukur interval frame, sertakan `frame_sample` dalam payload akhir, dan kirim hasil (KPI-05, FR-GAME-04).",
+  "acceptanceCriteria": [
+    "Sampler menghitung P95 interval frame (ms) selama ronde dan mengirim `{p95_ms, frames}` bersama `taps` dan `client_duration_ms` lewat `submit_attempt`",
+    "Hasil dari server menampilkan ResultSummary; badge 'Perlu Ditinjau' muncul di sisi guru bila server memberi flag reaksi tak wajar",
+    "Pada perangkat acuan Android RAM <= 4 GB P95 <= 22 ms (diukur manual dan dicatat); Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis FrameSampler",
+      "details": "`src/games/whackamole/frameSampler.ts` dengan array delta rAF dan fungsi percentile.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis WhackEngine",
+      "details": "`src/games/whackamole/WhackEngine.tsx` menyatukan stage, aturan, sampler, dan SubmitQueue.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/game-whack.spec.ts`: ketukan cepat < 250 ms ditandai flag; selesai dan skor tampil.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-143",
+    "TASK-132",
+    "TASK-134",
+    "TASK-52"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Uji fisik di Android dan iPhone wajib pada Minggu 3 (TECH_SPEC §9.1)."
+  ]
+}

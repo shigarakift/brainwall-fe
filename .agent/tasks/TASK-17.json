@@ -1,0 +1,38 @@
+{
+  "id": "TASK-17",
+  "title": "Migrasi 2: participants dan participant_identities",
+  "category": "data-model",
+  "description": "Pisahkan identitas publik (nickname) dari identitas privat (nama_asli) sesuai PRD §9.2 dengan indeks unik tambahan TECH_SPEC (FR-ID-02, FR-AUTH-04).",
+  "acceptanceCriteria": [
+    "Tabel `participants` dan `participant_identities` dibuat sesuai DDL PRD §9.2 (nickname VARCHAR(24), participant_token_hash, capability_flags TEXT[])",
+    "Index unik `ux_participants_nickname (session_id, lower(nickname))` dan `ux_participants_token (participant_token_hash)` ada",
+    "`participant_identities.participant_id` adalah PK dan FK ke participants dengan cascade; hapus sesi menghapus keduanya"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi participants",
+      "details": "`supabase migration new participants`; salin DDL PRD §9.2 untuk `participants` dan `participant_identities` apa adanya.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah index Δ",
+      "details": "Tambahkan dua index unik dari TECH_SPEC §3.2 (M0002).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi cascade",
+      "details": "Insert sesi, peserta, identitas lalu hapus sesi; pastikan semua baris turunan terhapus (mekanisme retensi FR-SEC-06).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-16"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "`participants.user_id` memakai SET NULL ketika akun dihapus."
+  ]
+}

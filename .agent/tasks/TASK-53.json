@@ -1,0 +1,31 @@
+{
+  "id": "TASK-53",
+  "title": "RPC-13 get_integrity_detail",
+  "category": "api-endpoint",
+  "description": "Rincian kejadian integritas per attempt untuk guru pemilik; keputusan akhir ada di guru dan skor asli tidak diubah (FR-INT-05).",
+  "acceptanceCriteria": [
+    "Guru pemilik menerima daftar event `{jenis, kategori, bobot, metadata, occurred_at}` untuk attempt tertentu; bukan pemilik → `FORBIDDEN`",
+    "Attempt tidak ada → `ATTEMPT_NOT_FOUND`; skor attempt tidak berubah oleh pemanggilan ini"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi get_integrity_detail",
+      "details": "Argumen `(p_attempt_id uuid)`; verifikasi kepemilikan lewat sessions.teacher_id; kembalikan event terurut `occurred_at`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `integrity.sql`: 3 flag tab_tersembunyi terlihat lengkap, guru lain ditolak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Tidak ada diskualifikasi atau nilai nol otomatis (FR-INT-05)."
+  ]
+}

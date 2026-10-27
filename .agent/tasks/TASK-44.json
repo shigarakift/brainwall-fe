@@ -1,0 +1,38 @@
+{
+  "id": "TASK-44",
+  "title": "RPC-07 get_attempt_state untuk pemulihan setelah refresh",
+  "category": "api-endpoint",
+  "description": "Pulihkan progres setelah refresh atau putus singkat tanpa kehilangan jawaban dan tanpa menghitungnya sebagai pelanggaran keras (FR-GAME-08).",
+  "acceptanceCriteria": [
+    "Token valid dan attempt milik peserta mengembalikan `{attempt_id, status, answered_count, total_items, current|payload}` sesuai game, tanpa kunci jawaban",
+    "Attempt bukan milik peserta atau tidak ada → `ATTEMPT_NOT_FOUND`; token salah → `INVALID_PARTICIPANT_TOKEN`",
+    "Memanggil fungsi ini tidak mengubah `server_started_at` soal aktif dan memperbarui `state.last_activity_at`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi get_attempt_state",
+      "details": "Argumen `(p_token text, p_attempt_id uuid)`; verifikasi token dan kepemilikan; untuk Kuis kembalikan soal aktif dari state; untuk game lain kembalikan payload awal (diisi gelombang 2).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Perbarui last_activity_at",
+      "details": "Set `state = jsonb_set(state, '{last_activity_at}', ...)` tanpa mengubah indeks soal.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `rpc_attempt.sql`: resume di soal ke-5 dari 10 setelah dua pemanggilan, token orang lain ditolak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-43"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Sesi `ended` tetap boleh dibaca state-nya agar siswa melihat hasil; submit baru ditolak."
+  ]
+}

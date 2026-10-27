@@ -1,0 +1,38 @@
+{
+  "id": "TASK-154",
+  "title": "Modal rincian flag integritas per siswa",
+  "category": "functional",
+  "description": "Guru melihat jenis, durasi, dan waktu kejadian tanpa mengubah skor (FR-INT-05).",
+  "acceptanceCriteria": [
+    "Mengklik badge flag pada baris siswa membuka modal berisi daftar event (jenis, kategori, bobot, durasi bila ada, waktu WIB) dari RPC-13",
+    "Teks menegaskan skor asli siswa tetap utuh dan tidak ada diskualifikasi otomatis",
+    "Lima kondisi modal (loading skeleton, kosong, error); Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis IntegrityDetailModal",
+      "details": "`src/components/results/IntegrityDetailModal.tsx` memanggil `get_integrity_detail`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Format waktu dan jenis",
+      "details": "Konversi UTC ke WIB dan label Indonesia untuk tiap jenis.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Siswa dengan 3 flag tab_tersembunyi: modal menampilkan 3 baris; skor tidak berubah.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-153",
+    "TASK-80",
+    "TASK-53"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

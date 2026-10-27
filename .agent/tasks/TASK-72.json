@@ -1,0 +1,38 @@
+{
+  "id": "TASK-72",
+  "title": "contract.ts: skema RPC bermain, hasil, dan payload 4 game",
+  "category": "api-endpoint",
+  "description": "Lengkapi contract.ts untuk RPC-03, 06, 07, 08, 09, 10, 13-17 dan payload per game (TECH_SPEC §4.4).",
+  "acceptanceCriteria": [
+    "Skema start_attempt per game (quiz, matching, groupsort, whackamole) memakai union diskriminasi `game_type`; payload Kuis tidak memiliki field `is_correct`",
+    "Skema submit_answer, submit_attempt (payload flips/placements/taps + client_duration_ms + frame_sample), get_leaderboard, get_session_results, get_integrity_detail",
+    "Skema IntegrityEvent: jenis dari allowlist klien, metadata <= 256 byte"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis skema payload game",
+      "details": "Ikuti tabel TECH_SPEC §4.4 untuk setiap game; `taps[{item_id,choice_id,spawn_t,hit_t}]`, `flips[{left,right,t}]`, `placements[{item_id,group_id,t}]`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis skema respons RPC",
+      "details": "Respons sesuai Bagian 4.3: submit_answer (`is_correct, poin, correct_choice_id, finished, next, summary`), submit_attempt, leaderboard (tanpa nama_asli).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Pastikan skema leaderboard menolak field `nama_asli` dan fixture contoh lolos.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-71"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Tipe hasil `supabase gen types` hanya mencakup tabel; Zod menjaga bentuk RPC (TECH_SPEC §6.4)."
+  ]
+}

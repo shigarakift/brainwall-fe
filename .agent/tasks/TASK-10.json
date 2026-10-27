@@ -1,0 +1,41 @@
+{
+  "id": "TASK-10",
+  "title": "vercel.json: rewrite SPA, cache immutable, dan header keamanan",
+  "category": "security",
+  "description": "Konfigurasi hosting SPA di Vercel Hobby dengan CSP, Permissions-Policy yang melarang kamera/mikrofon/lokasi/display-capture, dan cache aset ber-hash (TECH_SPEC §6.1, §7.2).",
+  "acceptanceCriteria": [
+    "Semua path di-rewrite ke `/index.html`",
+    "Header `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, dan `Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=()` terpasang",
+    "Aset di `/assets/*` memakai `Cache-Control: public, max-age=31536000, immutable`",
+    "CSP mengizinkan hanya `'self'` dan `https://<project-ref>.supabase.co` untuk img/connect, tanpa pihak ketiga"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis vercel.json",
+      "details": "Salin struktur JSON dari TECH_SPEC §7.2 (rewrites + headers). Ganti `<project-ref>` dengan placeholder yang diisi per environment; gunakan nama placeholder yang jelas dan jangan menulis project ref asli bila belum ada.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah aturan cache aset",
+      "details": "Tambahkan entri headers untuk `/assets/(.*)` dengan Cache-Control immutable 31536000 detik.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi lokal dan di preview",
+      "details": "Jalankan `pnpm build && pnpm preview`; periksa header lewat `curl -I`. Setelah deploy preview, cek `curl -I` pada URL preview dan pastikan tidak ada pelanggaran CSP di Console.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-2"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "`style-src 'unsafe-inline'` diperlukan karena gaya inline React/Motion.",
+    "Header ini memperkuat FR-INT-07 (tidak ada izin kamera/mikrofon/layar)."
+  ]
+}

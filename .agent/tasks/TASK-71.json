@@ -1,0 +1,38 @@
+{
+  "id": "TASK-71",
+  "title": "contract.ts: envelope, kode error, dan skema RPC guru serta join",
+  "category": "api-endpoint",
+  "description": "Cermin Bagian 4 TECH_SPEC di `src/lib/rpc/contract.ts` untuk envelope, katalog error, dan RPC-01, 02, 04, 05, 11, 12.",
+  "acceptanceCriteria": [
+    "Skema envelope diskriminasi `{ok:true,data}` atau `{ok:false,error_code,message_id,details?}` dan enum seluruh `error_code` TECH_SPEC §4.5 termasuk INTERNAL_ERROR dan NETWORK_ERROR",
+    "Argumen dan respons Zod tersedia untuk create_session, set_session_status, get_session_public, join_session, log_event, health_ping sesuai contoh JSON Bagian 4",
+    "Tipe TypeScript diturunkan dari skema (`z.infer`) dan diekspor"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis envelope dan enum error",
+      "details": "Buat `ErrorCode` enum Zod dan `envelope(dataSchema)` generik.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis skema RPC",
+      "details": "Buat skema request/response per RPC; `join_session` memuat participant_id, participant_token, nickname, session{id,kode,game_type,integrity_level,pengaturan_publik}.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Validasi fixture contoh dari TECH_SPEC lolos dan fixture rusak gagal.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-70"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Perubahan kontrak hanya lewat Change Request (TECH_SPEC §10.6); pemilik: Nama A."
+  ]
+}

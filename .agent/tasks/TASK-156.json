@@ -1,0 +1,37 @@
+{
+  "id": "TASK-156",
+  "title": "ExportCsvButton dengan state loading dan toast sukses",
+  "category": "functional",
+  "description": "Tombol Ekspor CSV di toolbar hasil memakai pustaka ekspor (DESIGN §7.4, FR-SCO-05).",
+  "acceptanceCriteria": [
+    "Klik masuk state loading (`aria-busy`, spinner, teks 'Mengekspor...') lalu mengunduh berkas `hasil-<kode>-<tanggal>.csv` dan menampilkan Toast sukses 'Berkas CSV nilai kelas berhasil diunduh'",
+    "Berkas memuat hanya peserta sesi tersebut (tanpa campuran sesi lain) dan tanpa attempt arsip",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ExportCsvButton",
+      "details": "`src/components/results/ExportCsvButton.tsx` varian outline ikon Download.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Buat unduhan",
+      "details": "Blob `text/csv;charset=utf-8` dan anchor sementara; revoke URL setelahnya.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/results.spec.ts`: unduhan terjadi, header benar, isi hanya sesi 8A saat ada sesi 8B.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-153",
+    "TASK-155"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

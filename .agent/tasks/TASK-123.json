@@ -1,0 +1,38 @@
+{
+  "id": "TASK-123",
+  "title": "Interstisial WhatsApp IAB dengan tombol Salin Link",
+  "category": "ui-ux",
+  "description": "Layar arahan buka di Chrome/Safari dan opsi lanjut di sini dengan flag lingkungan_terbatas (FR-SES-08).",
+  "acceptanceCriteria": [
+    "User-Agent WhatsApp menampilkan banner 'Buka di Chrome / Safari agar permainan lancar dan nilai tidak hilang' dengan tombol 'Salin Link' satu ketukan",
+    "Pilihan 'Lanjut di Sini' menyimpan flag `lingkungan_terbatas` yang dikirim saat join dan menonaktifkan penalti blur/fullscreen",
+    "Peringatan iOS non-fullscreen tampil sebagai kondisi parsial; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis IabInterstitial",
+      "details": "`src/features/join/IabInterstitial.tsx` memakai SharePanel util salin dan teks microcopy.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hubungkan ke JoinPage",
+      "details": "Tampilkan sebelum form bila `detectEnvironment().lingkungan_terbatas`; simpan pilihan di state.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Atur User-Agent WhatsApp di Playwright: interstisial tampil; Lanjut di Sini menyimpan flag.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-122",
+    "TASK-120",
+    "TASK-117"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

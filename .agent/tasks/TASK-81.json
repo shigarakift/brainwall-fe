@@ -1,0 +1,31 @@
+{
+  "id": "TASK-81",
+  "title": "Komponen Tabs dengan navigasi panah keyboard",
+  "category": "ui-ux",
+  "description": "Tabs aksesibel untuk Creator Studio (mobile) dan halaman Hasil.",
+  "acceptanceCriteria": [
+    "`role=tablist/tab/tabpanel`, `aria-selected`, panah kiri/kanan memindahkan fokus dan Home/End berfungsi",
+    "Tab aktif memakai `--border-focus` bawah dan teks primary-hover; target sentuh >= 44px",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis Tabs.tsx",
+      "details": "Komponen terkontrol dan tak-terkontrol dengan roving tabindex.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Verifikasi",
+      "details": "Uji panah, Home/End, dan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

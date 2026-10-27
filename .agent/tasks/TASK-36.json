@@ -1,0 +1,39 @@
+{
+  "id": "TASK-36",
+  "title": "RPC-11 log_event dengan allowlist dan batas ukuran",
+  "category": "api-endpoint",
+  "description": "Telemetri klien aman: hanya nama event allowlist, metadata <= 1 KB, session_id ditentukan server dari kode, tanpa nama peserta (PRD §4.2, NFR-09, TECH_SPEC §8.2).",
+  "acceptanceCriteria": [
+    "Event yang diterima hanya `student_landing`, `web_vital_lcp`, `teacher_flow_completed`, `rpc_error`; nama lain → VALIDATION_ERROR",
+    "Metadata > 1 KB ditolak; `session_id` diisi server dari `p_code` dan `participant_id` dari token bila ada",
+    "Properti `dev` berupa hash terpotong dari `device_id` + `session_id` (bukan device_id mentah) dicatat untuk pasangan KPI-02",
+    "Rate limit 20 per menit per perangkat untuk `rpc_error`; terlampaui → RATE_LIMIT_EXCEEDED"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi log_event",
+      "details": "Argumen `p_event_name text, p_code text DEFAULT NULL, p_device_id uuid DEFAULT NULL, p_metadata jsonb DEFAULT '{}'`. Validasi allowlist dan `pg_column_size`/`octet_length` metadata.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hitung properti dev dan rate limit",
+      "details": "`dev = left(encode(digest(device_id || session_id, 'sha256'),'hex'), 12)`; terapkan `hit_rate_limit('log', device_id, 20)` untuk event rpc_error.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/rpc_log_event.sql`: event valid, event di luar allowlist, metadata besar, `nama_asli` tidak pernah masuk analytics_events.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-26"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Event server lain (session_opened, student_joined, attempt_started, attempt_finished) dicatat di dalam RPC masing-masing."
+  ]
+}

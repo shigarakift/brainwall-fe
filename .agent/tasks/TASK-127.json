@@ -1,0 +1,40 @@
+{
+  "id": "TASK-127",
+  "title": "Halaman Template: katalog 4 jenis game dan unduh template CSV",
+  "category": "ui-ux",
+  "description": "Katalog statis empat game dengan tautan Buat Aktivitas dan unduh template CSV (OQ-04 default).",
+  "acceptanceCriteria": [
+    "Empat kartu (Kuis Pilihan Ganda, Matching Pairs, Group Sort, Whack-a-Mole) dengan deskripsi singkat, jenis konten yang kompatibel, dan tombol 'Buat Aktivitas'",
+    "Tombol unduh template CSV untuk qa, pairs, groups",
+    "Palet aksen mata pelajaran tidak dipakai di MVP; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis TemplatesPage",
+      "details": "`src/features/home/TemplatesPage.tsx` dengan data statis dan Card interaktif.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hubungkan CTA",
+      "details": "Tautan ke `/creator/new?jenis=...` dan fungsi `downloadTemplate`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Klik kartu mengarah ke creator dengan jenis yang benar.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-86",
+    "TASK-79",
+    "TASK-111"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Filter pencarian mata pelajaran (DESIGN §7.1) ditunda di luar MVP."
+  ]
+}

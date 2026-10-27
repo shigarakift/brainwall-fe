@@ -1,0 +1,39 @@
+{
+  "id": "TASK-30",
+  "title": "Fungsi skor Kuis dan max_score semua game",
+  "category": "api-endpoint",
+  "description": "Rumus skor otoritatif Kuis (100 / 100 + floor(50 x T_sisa/T_total)) dengan toleransi 500 ms dan jawaban terlambat tetap diterima berbonus 0, plus penghitungan max_score untuk 4 game (PRD §7.4.1, TECH_SPEC §4.3 RPC-08).",
+  "acceptanceCriteria": [
+    "Jawaban salah = 0; benar tanpa timer = 100; benar dengan timer T_total=20 dan T_sisa=10 = 125",
+    "`T_sisa = max(0, T_total - max(0, elapsed - 500ms))`; jawaban melewati batas waktu tetap benar bernilai 100 (bonus 0)",
+    "`max_score` = N x 150 (Kuis timer) atau N x 100 (tanpa timer); matching = N_pasang x 100; groupsort = N_item x 100; whackamole = N_soal x 100",
+    "10 soal tanpa timer dengan 8 benar menghasilkan skor_mentah 800, max_score 1000, score_percent 80.00 (FR-SCO-02)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.quiz_points",
+      "details": "Argumen (is_correct, timer_detik, elapsed_ms) → poin sesuai rumus; gunakan `floor`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis app_internal.max_score_for",
+      "details": "Argumen (game_type, snapshot, pengaturan) → max_score per game sesuai TECH_SPEC §4.4.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/score_quiz.sql`: kasus 125 poin (elapsed 10.5 s dari 20 s), kasus terlambat, tanpa timer, dan kasus FR-SCO-02 (80.00).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-27"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Waktu otoritatif dari server (KEP-05); `OQ-02`: pertahankan rumus PRD dan tambah accuracy_percent."
+  ]
+}

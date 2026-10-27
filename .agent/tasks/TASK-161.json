@@ -1,0 +1,39 @@
+{
+  "id": "TASK-161",
+  "title": "Akun siswa opsional: pendaftaran dan prefill identitas (Should)",
+  "category": "functional",
+  "description": "Siswa dapat mendaftar akun dan identitas gabung terisi otomatis dari profil (FR-AUTH-04, FR-ID-04).",
+  "acceptanceCriteria": [
+    "Pendaftaran siswa menghasilkan profil berperan `siswa`; saat membuka `/join/:code` setelah login, `nama_asli` terisi dari profil dan nickname disarankan serta dapat diubah",
+    "`participants.user_id` terisi untuk peserta yang login; tamu tetap dapat bermain tanpa akun",
+    "Fitur dikendalikan flag build-time `VITE_FF_STUDENT_ACCOUNT`; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah mode siswa di RegisterPage",
+      "details": "Pilihan 'Daftar sebagai siswa' dengan metadata `role: 'siswa'` di balik flag.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Prefill di JoinForm",
+      "details": "Baca `profiles.nama` dan isi kolom bila login; nickname default dari kata pertama nama (dapat diedit).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Siswa akun login lalu buka tautan sesi: kolom terisi, hasil tersimpan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-124",
+    "TASK-88"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Tabel `profiles` tidak memiliki kolom nickname (PRD §9.1); prefill nickname dari profil memerlukan keputusan tim, default di sini hanya saran dari nama."
+  ]
+}

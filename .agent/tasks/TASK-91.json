@@ -1,0 +1,42 @@
+{
+  "id": "TASK-91",
+  "title": "Integrasi RPC asli: matikan mock dan periksa kontrak di CI",
+  "category": "integration",
+  "description": "Hubungkan frontend ke Supabase lokal dan cegah divergensi kontrak: skema Zod divalidasi terhadap respons RPC nyata dari database seed (TR-04, TECH_SPEC §6.4).",
+  "acceptanceCriteria": [
+    "`VITE_USE_MOCK=false` dengan `supabase start` membuat panggilan RPC nyata berjalan dari klien",
+    "Pemeriksaan kontrak menjalankan RPC gelombang 1 terhadap data seed dan memvalidasi tiap respons dengan skema Zod; gagal bila bentuk berubah",
+    "Pemeriksaan kontrak berjalan di CI setelah `supabase start` dan `db reset`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis skrip pemeriksaan kontrak",
+      "details": "`src/lib/rpc/contract.integration.test.ts` (Vitest project terpisah) memanggil health_ping, get_session_public, join_session, start_attempt, submit_answer, get_leaderboard dengan data seed.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah ke CI",
+      "details": "Tambah langkah pada job database di ci.yml: reset, seed, jalankan pemeriksaan kontrak.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Uji dengan merusak kontrak",
+      "details": "Ubah sementara satu field respons di SQL dan pastikan tes gagal, lalu kembalikan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-73",
+    "TASK-74",
+    "TASK-50",
+    "TASK-65",
+    "TASK-9"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Titik merge 1: fondasi database dan RPC asli (TECH_SPEC §10.4)."
+  ]
+}
