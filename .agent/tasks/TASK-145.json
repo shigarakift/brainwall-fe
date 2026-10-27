@@ -1,0 +1,39 @@
+{
+  "id": "TASK-145",
+  "title": "Detektor integritas: tab tersembunyi, fokus, fullscreen, koneksi",
+  "category": "security",
+  "description": "Modul `src/lib/integrity` yang menghasilkan event sesuai taksonomi PRD §7.8.1 (FR-INT-02, KPI-09).",
+  "acceptanceCriteria": [
+    "`visibilitychange` hidden bertahan > 3.000 ms menghasilkan `tab_tersembunyi`; blur/focus < 3.000 ms menghasilkan `fokus_hilang_singkat` (notifikasi 1,5 detik tidak menambah bobot keras)",
+    "`fullscreenchange` (bukan saat submit selesai) menghasilkan `keluar_fullscreen`; offline/online < 2 menit menghasilkan `koneksi_terputus`",
+    "Waktu event dicatat relatif (`performance.now()`) dan tidak ada heartbeat berkala"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis detector",
+      "details": "`src/lib/integrity/detector.ts` dengan fungsi `startDetector(emit)` dan pembersihan listener.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes Vitest",
+      "details": "`detector.test.ts` memakai fake timers: tersembunyi 4 detik vs 1,5 detik, offline < 2 menit, fullscreen exit.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Dokumentasikan batas jujur",
+      "details": "Komentar kode: flag adalah bukti pendukung, bukan vonis (FR-INT-05).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-120",
+    "TASK-5"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Perilaku iOS/IAB diuji di perangkat fisik (TR-13)."
+  ]
+}

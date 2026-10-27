@@ -1,0 +1,48 @@
+{
+  "id": "TASK-124",
+  "title": "Form gabung: pemberitahuan privasi, dua isian, dan join_session",
+  "category": "functional",
+  "description": "Form identitas minimal dengan persetujuan privasi UU PDP; hanya dua kolom isian (FR-ID-01, FR-ID-03, FR-SEC-07, FR-SEC-08, FR-AUTH-04).",
+  "acceptanceCriteria": [
+    "Pemberitahuan privasi (data apa yang disimpan, nama asli hanya dilihat guru pemilik, dihapus otomatis 90 hari) tampil di atas tombol 'Setuju & Gabung'",
+    "Hanya dua kolom: 'Nama Lengkap / Inisial' dan 'Nickname Leaderboard'; petunjuk inisial + nomor absen (contoh `DP - 12`) bila diizinkan sekolah",
+    "Validasi klien (nama 1-60, nickname 2-20, daftar kata kasar) dan respons server `PROFANITY_DETECTED`/`VALIDATION_ERROR` ditampilkan per field; join_session tidak diulang otomatis",
+    "Sukses menyimpan token dan meta di sessionStorage lalu menuju `/play/:sessionId`; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis JoinForm",
+      "details": "`src/features/join/JoinForm.tsx` dengan dua Input, teks privasi, tombol; kirim `p_consent=true`, `p_device_id`, `p_capabilities`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis daftar kata kasar klien",
+      "details": "`src/lib/profanity/index.ts` memakai sumber daftar yang sama dengan seed server dan normalisasi sama; tes Vitest memastikan daftar sinkron.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Simpan hasil join",
+      "details": "Tulis token dan meta lewat fe-device-storage; navigasi ke arena.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis E2E",
+      "details": "`e2e/join.spec.ts` dan `e2e/privacy.spec.ts`: hanya 2 kolom (FR-SEC-07), pemberitahuan privasi tampil (FR-SEC-08), nickname kasar ditolak, nickname kembar menjadi 'Dimas #2'.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-122",
+    "TASK-121",
+    "TASK-73",
+    "TASK-42"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Daftar kata kasar tidak ditulis di dokumen; dijaga satu sumber dengan server."
+  ]
+}

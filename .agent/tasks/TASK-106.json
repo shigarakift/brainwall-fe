@@ -1,0 +1,37 @@
+{
+  "id": "TASK-106",
+  "title": "Creator groups: editor grup dan item",
+  "category": "ui-ux",
+  "description": "Editor konten `groups` untuk Group Sort: 2-6 grup dengan total 4-60 item.",
+  "acceptanceCriteria": [
+    "Guru dapat menambah/menghapus grup (2-6) dan item di dalam grup; total item 4-60 divalidasi",
+    "Nama grup wajib; item kosong dan duplikat dalam satu grup ditandai; `group_id` dan `item_id` unik",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis GroupsEditor",
+      "details": "`src/components/creator/GroupsEditor.tsx` dengan kartu per grup dan daftar item.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis reducer grup",
+      "details": "Aksi tambah/hapus grup dan item dengan batas dari skema.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Buat 2 grup dengan 4 item lalu simpan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-100",
+    "TASK-77"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

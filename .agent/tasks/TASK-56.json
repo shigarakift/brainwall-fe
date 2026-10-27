@@ -1,0 +1,32 @@
+{
+  "id": "TASK-56",
+  "title": "RPC-16 get_item_analysis (Should)",
+  "category": "api-endpoint",
+  "description": "Laporan akurasi per soal Kuis: persentase benar, distribusi opsi pengecoh, dan rata-rata waktu jawab, diurutkan dari tersulit (FR-SCO-06).",
+  "acceptanceCriteria": [
+    "Untuk sesi Kuis mengembalikan per soal `{item_id, pertanyaan, persen_benar, distribusi_opsi[{choice_id,teks,jumlah}], rata_waktu_ms}` terurut persen benar menaik",
+    "Hanya guru pemilik; sesi non-Kuis mengembalikan daftar kosong dengan `available:false`",
+    "Menggunakan `attempt_answers` dan `content_snapshot`, mengabaikan attempt yang diarsipkan"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi get_item_analysis",
+      "details": "Agregasi attempt_answers per item_ref terhadap snapshot; hitung persen benar, distribusi `jawaban_diberikan`, rata `duration_ms`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah `item_analysis.sql`: 30 peserta simulasi, urutan soal tersulit di atas.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Prioritas Should; boleh dipotong bila Minggu 3 terlambat (TR-05)."
+  ]
+}

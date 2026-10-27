@@ -1,0 +1,39 @@
+{
+  "id": "TASK-146",
+  "title": "Deteksi multi-tab dengan BroadcastChannel dan kunci localStorage",
+  "category": "security",
+  "description": "Cegah dua tab sesi yang sama bermain bersamaan (PRD §7.8.1, FR-INT-02).",
+  "acceptanceCriteria": [
+    "Membuka tab kedua pada sesi yang sama menghasilkan event `multi_tab`; Mode Standar menampilkan modal blokir di tab kedua dan Ketat memblokir tab kedua serta mencatat bobot 2",
+    "Pada IAB tanpa localStorage deteksi turun derajat dan dicatat sebagai kapabilitas, bukan pelanggaran",
+    "Kunci dilepas saat tab ditutup"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis multiTab.ts",
+      "details": "`BroadcastChannel('bw-<kode>')` dengan ping/pong dan kunci `localStorage` berstempel waktu.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tampilkan modal blokir",
+      "details": "Modal pada tab kedua dengan teks ramah dan tombol kembali.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/integrity.spec.ts`: dua halaman Playwright pada sesi yang sama.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-145",
+    "TASK-80"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Bobot dihitung server; klien hanya mengirim `jenis`."
+  ]
+}

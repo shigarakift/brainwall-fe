@@ -1,0 +1,38 @@
+{
+  "id": "TASK-109",
+  "title": "Utilitas kompresi gambar klien ke WebP <= 80 KB (Should)",
+  "category": "functional",
+  "description": "Kompres file JPG/PNG/WebP menjadi WebP maksimal 900x900 px dan <= 80 KB sebelum diunggah (FR-ACT-06, FR-SEC-05).",
+  "acceptanceCriteria": [
+    "File 3 MB menjadi WebP <= 80 KB (batas absolut 200 KB) dengan dimensi maks 900x900",
+    "Tipe selain jpeg/png/webp (mis. SVG) ditolak dengan pesan jelas sebelum kompresi",
+    "Utilitas memakai `browser-image-compression` dan tidak membuat request jaringan"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis compressImage",
+      "details": "`src/lib/storage/compress.ts`: opsi `fileType: 'image/webp'`, `maxSizeMB: 0.08`, `maxWidthOrHeight: 900`, `useWebWorker: true`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah fallback kualitas",
+      "details": "Bila hasil > 80 KB turunkan `initialQuality` bertahap; tolak bila tetap > 200 KB.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Uji penolakan SVG dan penghitungan batas dengan stub library.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Prioritas Should; flag build-time `VITE_FF_IMAGES`."
+  ]
+}

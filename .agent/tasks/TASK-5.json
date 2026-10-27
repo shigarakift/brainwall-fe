@@ -1,0 +1,40 @@
+{
+  "id": "TASK-5",
+  "title": "Konfigurasi Vitest dan Playwright (Android 360x800, WebKit iPhone, axe-core)",
+  "category": "setup",
+  "description": "Siapkan infrastruktur pengujian agar task fitur dapat menyertakan unit test dan E2E sebagai langkah verifikasinya (TECH_SPEC §9.1).",
+  "acceptanceCriteria": [
+    "`pnpm test` menjalankan Vitest (jsdom) dengan satu tes contoh yang lulus",
+    "`playwright.config.ts` memiliki project Chromium dengan emulasi 360 x 800 (Android) dan project WebKit dengan emulasi iPhone",
+    "Helper axe-core tersedia di `e2e/helpers/a11y.ts` untuk dipakai pada setiap layar utama",
+    "`pnpm e2e` menjalankan satu smoke test yang membuka halaman awal"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Pasang dan konfigurasikan Vitest",
+      "details": "`pnpm add -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom`. Atur `test.environment = 'jsdom'` dan `setupFiles` di vite.config.ts; tambah tes contoh `src/lib/smoke.test.ts`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Pasang dan konfigurasikan Playwright",
+      "details": "`pnpm add -D @playwright/test @axe-core/playwright` lalu `pnpm exec playwright install chromium webkit`. Di `playwright.config.ts` definisikan project `android-360` (Chromium, viewport 360 x 800, hasTouch, isMobile) dan `iphone` (WebKit, device iPhone), `webServer` menjalankan `pnpm dev`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tambah helper axe dan smoke test",
+      "details": "Buat `e2e/helpers/a11y.ts` yang menjalankan AxeBuilder dengan tag wcag2a, wcag2aa, wcag22aa. Buat `e2e/smoke.spec.ts` yang membuka `/` dan memeriksa judul `Brainwall`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Emulasi tidak menggantikan uji perangkat fisik (PRD §14).",
+    "Tes bukan task tersendiri: setiap task fitur menambahkan tesnya sendiri sebagai langkah verifikasi."
+  ]
+}

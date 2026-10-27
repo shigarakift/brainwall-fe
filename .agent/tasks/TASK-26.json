@@ -1,0 +1,32 @@
+{
+  "id": "TASK-26",
+  "title": "app_internal.hit_rate_limit berbasis jendela per menit",
+  "category": "security",
+  "description": "Rate limiting aman untuk NAT sekolah: bukan per IP, melainkan per (kode, device_id), plafon per kode, dan per token (FR-SEC-04, KEP-09).",
+  "acceptanceCriteria": [
+    "`hit_rate_limit(scope, key, max)` melakukan upsert `window_start = date_trunc('minute', clock_timestamp())`, menaikkan hits, dan mengembalikan false bila melebihi max",
+    "Satu bucket yang melebihi batas tidak mempengaruhi bucket lain (40 siswa satu IP tetap lolos)",
+    "Jendela lama dapat dihapus oleh job purge tanpa efek samping"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi hit_rate_limit",
+      "details": "`INSERT ... ON CONFLICT (scope, bucket_key, window_start) DO UPDATE SET hits = rate_limits.hits + 1 RETURNING hits`; bandingkan dengan max.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/rate_limit.sql`: 10 panggilan lolos dan ke-11 ditolak untuk satu key; key lain tidak terpengaruh; scope `answer` 60 per menit.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-24"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Batas: join 10/menit per `kode:device_id`, `join_total` 200/menit per kode, `answer` 60/menit per participant_id (TECH_SPEC §4.1)."
+  ]
+}

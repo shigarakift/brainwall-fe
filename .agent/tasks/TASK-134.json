@@ -1,0 +1,39 @@
+{
+  "id": "TASK-134",
+  "title": "ResultSummary dengan confetti bersyarat",
+  "category": "ui-ux",
+  "description": "Kartu skor akhir siswa dengan statistik ringkas dan perayaan terbatas (DESIGN §7.3, §8).",
+  "acceptanceCriteria": [
+    "Menampilkan skor besar (`--text-display`), jumlah benar, jumlah salah, rata-rata waktu, dan skor persen",
+    "Confetti hanya sekali bila skor >= 75%, maks 2,5 detik, maks 60 partikel, dan dibatalkan sepenuhnya bila `prefers-reduced-motion`",
+    "Confetti hanya menganimasikan transform/opacity; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ResultSummary",
+      "details": "`src/components/gameplay/ResultSummary.tsx` memakai Card radius xl dan angka tabular.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis confetti ringan",
+      "details": "60 elemen CSS dengan animasi transform/opacity tanpa pustaka tambahan; periksa reduced motion lewat `matchMedia`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Skor 80% memicu confetti; skor 60% tidak; reduced motion menonaktifkan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-79",
+    "TASK-72"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Tidak menambah dependensi baru agar bundle tetap kecil."
+  ]
+}

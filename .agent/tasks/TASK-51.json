@@ -1,0 +1,48 @@
+{
+  "id": "TASK-51",
+  "title": "RPC-06 start_attempt: payload Matching, Group Sort, Whack-a-Mole",
+  "category": "api-endpoint",
+  "description": "Perluas start_attempt dengan payload game selain Kuis sesuai matriks trust boundary (FR-GAME-02, FR-GAME-03, FR-GAME-04).",
+  "acceptanceCriteria": [
+    "Matching: semua kartu `{card_id, pair_id, side, teks, gambar_url}` diacak server; max_score = N_pasang x 100; `verified_partial`",
+    "Group Sort: `groups[{group_id,nama_grup}]` dan `items[{item_id,teks}]` tanpa `group_id` per item kecuali `cek_instan=true`; max_score = N_item x 100",
+    "Whack-a-Mole: per mole `{item_id, pertanyaan, opsi[{choice_id,teks,is_correct}]}` plus parameter jumlah_nyawa, ronde_detik, mole_ms, spawn_ms; max_score = N_soal x 100",
+    "`attempts.started_at` dibuat server untuk semua game; `get_attempt_state` mengembalikan payload yang sama untuk resume"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi fn_api_wave2",
+      "details": "`supabase migration new fn_api_wave2`; `CREATE OR REPLACE` start_attempt dengan cabang per game_type.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Bangun payload per game",
+      "details": "Ikuti tabel TECH_SPEC §4.4 kolom Payload dan Tidak dikirim; simpan seed acak di attempts.state.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Perbarui get_attempt_state",
+      "details": "Kembalikan payload yang sama untuk game non-Kuis.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `rpc_attempt.sql`: payload tiap game, groupsort tanpa kunci saat cek_instan=false.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50",
+    "TASK-32",
+    "TASK-33",
+    "TASK-34"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "`OQ-03` dan `OQ-11` default dipakai; konsekuensi: skor game aksi hanya verified_partial (KEP-17)."
+  ]
+}

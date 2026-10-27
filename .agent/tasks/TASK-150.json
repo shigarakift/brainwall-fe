@@ -1,0 +1,43 @@
+{
+  "id": "TASK-150",
+  "title": "Halaman Hasil /results/:sessionId dengan polling 10 detik",
+  "category": "functional",
+  "description": "Kerangka halaman hasil per sesi: memuat get_session_results dan mengelola lima kondisi layar (FR-SCO-04, FR-SES-07).",
+  "acceptanceCriteria": [
+    "Data dimuat dari RPC-03 dan di-refetch tiap 10 detik hanya saat tab terlihat; sesi guru lain menghasilkan error FORBIDDEN yang ditampilkan ramah",
+    "Header memuat judul sesi, Kode Aktivitas, game, status, dan Mode Integritas; tab 'Hasil' dan 'Analisis Soal' (Should)",
+    "Lima kondisi: kosong 'Belum ada peserta...', skeleton 8 baris 48px, parsial (badge), aktif, error + 'Coba Lagi'; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ResultsPage",
+      "details": "`src/features/results/ResultsPage.tsx` dengan TanStack Query `refetchInterval` kondisional `visibilityState`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis kerangka tab dan header",
+      "details": "Gunakan Tabs dan komponen status sesi.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/results.spec.ts`: guru pemilik melihat hasil; guru lain ditolak; polling berhenti saat tab tersembunyi.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-86",
+    "TASK-83",
+    "TASK-81",
+    "TASK-72",
+    "TASK-73",
+    "TASK-49"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Rute per sesi (OQ-05), bukan per aktivitas."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "TASK-64",
+  "title": "Skrip rollback untuk migrasi 6 sampai 9",
+  "category": "data-model",
+  "description": "Lengkapi skrip down manual untuk fungsi internal, RPC, dan cron (NFR-10).",
+  "acceptanceCriteria": [
+    "`supabase/rollback/` memuat down script untuk migrasi fn_internal, fn_api_wave1, fn_api_wave2, dan cron",
+    "Menjalankan semua down terbalik lalu migrasi maju kembali berhasil tanpa error"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis skrip down",
+      "details": "`DROP FUNCTION` eksplisit dengan signature, `cron.unschedule`, dan penghapusan tabel konstanta.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Uji rollback lokal",
+      "details": "Reset database, jalankan down terbalik, lalu `supabase db reset` lagi.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-63"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Forward-fix lebih dipilih daripada rollback destruktif di produksi."
+  ]
+}

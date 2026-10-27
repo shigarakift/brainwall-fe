@@ -1,0 +1,33 @@
+{
+  "id": "TASK-167",
+  "title": "Runbook: deploy, keep-alive, backup/restore, dan pemulihan",
+  "category": "documentation",
+  "description": "Prosedur operasional TECH_SPEC §11 agar pemulihan project dan migrasi dapat dilakukan cepat (NFR-05, NFR-10).",
+  "acceptanceCriteria": [
+    "Memuat urutan migrasi production (dump skema, link, db push, verifikasi health_ping, baru merge frontend), rollback manual, tombol darurat (`REVOKE EXECUTE` join_session; `set_session_status('ended')`)",
+    "Memuat backup `pg_dump` yang mengecualikan data participants, participant_identities, attempts, attempt_answers, integrity_events, audit_logs, uji restore sekali di lokal, dan penyimpanan dump di luar repositori",
+    "Memuat pemulihan project ter-pause (< 5 menit), pemeriksaan mingguan `cron.job_run_details`, dan pemantauan kuota (ambang 70%)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis docs/RUNBOOK.md",
+      "details": "Susun bagian per prosedur dengan perintah dari TECH_SPEC §11 dan peringatan data pribadi.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Latih sekali",
+      "details": "Jalankan backup dan restore di lokal dan catat waktu pemulihan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-165",
+    "TASK-64"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Dump penuh hanya bila perlu: dienkripsi, di luar repo publik, dihapus <= 90 hari (TR-15)."
+  ]
+}

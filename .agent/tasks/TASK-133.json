@@ -1,0 +1,37 @@
+{
+  "id": "TASK-133",
+  "title": "OfflineRecoveryBanner dan hook status online",
+  "category": "ui-ux",
+  "description": "Banner kondisi parsial saat koneksi putus dan jeda timer selama rekoneksi (DESIGN §5.3.4).",
+  "acceptanceCriteria": [
+    "Saat offline tampil banner z-toast dengan ikon WifiOff, teks 'Koneksi internet terputus. Jawabanmu yang sudah masuk tetap aman.' dan tombol 'Sambungkan Kembali'",
+    "Timer soal dijeda selama offline dan progres tidak direset; tombol memicu flush antrean",
+    "Event `koneksi_terputus` (< 2 menit) tersedia untuk integritas dengan bobot 0; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis useOnlineStatus",
+      "details": "`src/lib/useOnlineStatus.ts` dengan event `online`/`offline`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis OfflineRecoveryBanner",
+      "details": "`src/components/gameplay/OfflineRecoveryBanner.tsx` dengan tombol sambung ulang yang memanggil flush.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Playwright `context.setOffline(true)`: banner muncul; kembali online: pulih tanpa reset.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-132",
+    "TASK-128"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

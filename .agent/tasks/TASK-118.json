@@ -1,0 +1,39 @@
+{
+  "id": "TASK-118",
+  "title": "Modal QR Code besar di sisi klien (Should)",
+  "category": "functional",
+  "description": "Tampilkan QR untuk diproyeksikan, dibuat sepenuhnya di browser (FR-SES-05).",
+  "acceptanceCriteria": [
+    "QR dirender dengan `qrcode.react` tanpa request jaringan eksternal dan mengarah ke URL `/join/:kode` yang valid",
+    "Modal besar dengan kontras tinggi dan kode teks di bawahnya; dapat ditutup dengan Escape",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis QrModal",
+      "details": "`src/features/sessions/QrModal.tsx` dengan `QRCodeSVG`, level koreksi M.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hubungkan dari SharePanel",
+      "details": "Tombol 'Tampilkan QR'.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Pantau `page.on('request')`: tidak ada request ke domain eksternal saat modal terbuka; URL QR benar.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-117",
+    "TASK-80"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Prioritas Should."
+  ]
+}

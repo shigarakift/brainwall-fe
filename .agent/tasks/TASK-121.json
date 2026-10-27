@@ -1,0 +1,33 @@
+{
+  "id": "TASK-121",
+  "title": "Penyimpanan aman: device_id, token peserta, dan meta sesi",
+  "category": "functional",
+  "description": "Utilitas penyimpanan tahan IAB untuk device_id acak, token peserta, dan meta sesi (TECH_SPEC §4.1, §6.1).",
+  "acceptanceCriteria": [
+    "`device_id` UUID acak disimpan di localStorage dengan cadangan sessionStorage bila localStorage tidak tersedia; bukan fingerprinting",
+    "Token peserta di `sessionStorage` kunci `bw:pt:<kode>`; meta sesi `bw:sess:<sessionId>` (kode, game_type, integrity_level, pengaturan_publik, nickname, capabilities); mapping attempt `bw:attid:<sessionId>`",
+    "Semua akses dibungkus try/catch dan tidak melempar saat penyimpanan diblokir"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis modul storage",
+      "details": "`src/lib/storage/session.ts` dengan fungsi get/set/clear tertipe dan helper `safeStorage()`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes Vitest",
+      "details": "Uji fallback saat localStorage melempar error dan kunci sesuai spesifikasi.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2",
+    "TASK-5"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Token tidak boleh ditulis ke log atau telemetri."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "TASK-4",
+  "title": "Pasang tokens.css, globals.css, Tailwind 3.4, dan font self-host",
+  "category": "setup",
+  "description": "Wujudkan design tokens DESIGN §2.9 sebagai sumber kebenaran visual: tokens.css, tailwind.config.ts yang memetakan utilitas ke variabel CSS, dan font Nunito + Inter di-self-host.",
+  "acceptanceCriteria": [
+    "`src/styles/tokens.css` identik dengan DESIGN §2.9.A dan dimuat lewat `globals.css`",
+    "`tailwind.config.ts` identik dengan DESIGN §2.9.B; kelas seperti `bg-surface`, `text-text-secondary`, `rounded-lg`, `p-space-4`, `shadow-sm` berfungsi",
+    "Hanya font Nunito (400/600/700/800) dan Inter (400/600/700) dimuat dari `@fontsource-variable/*`, tanpa request ke pihak ketiga",
+    "`body` memakai `--font-family-base`, latar `--bg-page`, dan kontainer layar penuh memakai `100dvh`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Pasang Tailwind 3.4",
+      "details": "`pnpm add -D tailwindcss@3.4 postcss autoprefixer`; buat `postcss.config.js` dan `tailwind.config.ts` (salin isi DESIGN §2.9.B apa adanya, content `./src/**/*.{ts,tsx}`).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Salin tokens.css dan buat globals.css",
+      "details": "Buat `src/styles/tokens.css` dari DESIGN §2.9.A (termasuk media query 600/900 px, blok `[data-theme=\"dark\"]` sebagai persiapan, `:focus-visible`, dan `prefers-reduced-motion`). Buat `globals.css` dengan `@tailwind base/components/utilities`, import tokens.css, gaya body, kelas `.skip-link`, dan utilitas `.tabular` (`font-variant-numeric: tabular-nums`).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Muat font self-host",
+      "details": "`pnpm add @fontsource-variable/nunito @fontsource-variable/inter`. Import subset latin di `src/main.tsx` (menggantikan `next/font` di DESIGN §2.3). Pastikan tab Network hanya memuat dua keluarga font tersebut.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Verifikasi token terpakai",
+      "details": "Render halaman uji sementara dengan tombol berkelas token; periksa di DevTools bahwa warna, radius, dan font berasal dari variabel CSS. Hapus halaman uji.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Dilarang menulis hex/px/durasi mentah di komponen (DESIGN §0, §11).",
+    "shadcn/ui bersifat opsional: bila dipakai, restyle lewat token dan hapus variabel warna bawaan CLI."
+  ]
+}

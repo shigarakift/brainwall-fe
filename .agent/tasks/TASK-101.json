@@ -1,0 +1,39 @@
+{
+  "id": "TASK-101",
+  "title": "Creator qa: navigasi butir soal (tambah, duplikat, urut ulang, hapus)",
+  "category": "ui-ux",
+  "description": "Daftar nomor soal untuk aktivitas qa dengan operasi dasar (DESIGN §7.2.A).",
+  "acceptanceCriteria": [
+    "Tombol '+ Tambah Soal' menambah soal kosong (maks 100); duplikasi menyalin soal dengan id baru; hapus meminta konfirmasi dan tidak bisa menghapus soal terakhir (minimal 1)",
+    "Urutan dapat diubah (tombol naik/turun dan animasi layout Motion) dan nomor soal dengan error ditandai ikon + teks",
+    "Item aktif dapat dipilih via klik atau keyboard; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis QuestionNav",
+      "details": "`src/components/creator/` daftar horizontal (mobile) atau vertikal (desktop) dengan tombol aksi IconButton ber-aria-label.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis operasi reducer",
+      "details": "Aksi addItem, duplicateItem, moveItem, removeItem dengan pembangkit `item_id` unik.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Reducer: batas 100, minimal 1, id unik, urutan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-100",
+    "TASK-76"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Publikasi mensyaratkan >= 2 soal (PRD); penghapusan di editor boleh sampai 1."
+  ]
+}

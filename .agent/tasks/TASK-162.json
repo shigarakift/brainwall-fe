@@ -1,0 +1,40 @@
+{
+  "id": "TASK-162",
+  "title": "Halaman /riwayat untuk siswa akun (Should)",
+  "category": "functional",
+  "description": "Riwayat bermain, skor tertinggi, dan posisi leaderboard dari RPC-19 (FR-ID-04).",
+  "acceptanceCriteria": [
+    "Siswa login melihat daftar sesi yang pernah diikuti dengan judul aktivitas, game, skor, nilai 0-100, peringkat, dan tanggal; tamu diarahkan ke login",
+    "Tidak menampilkan data peserta lain",
+    "Lima kondisi layar; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis RiwayatPage",
+      "details": "`src/features/history/RiwayatPage.tsx` memanggil `get_my_history`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tampilkan daftar",
+      "details": "Kartu ringkas dengan skor dan rank; kondisi kosong ramah.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Setelah bermain sebagai siswa akun, entri muncul di /riwayat.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-161",
+    "TASK-59",
+    "TASK-83"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Rute dikunci `RequireLogin`."
+  ]
+}

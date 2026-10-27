@@ -1,0 +1,38 @@
+{
+  "id": "TASK-77",
+  "title": "Komponen Input, Textarea, dan Select",
+  "category": "ui-ux",
+  "description": "Field form 44px dengan label terlihat, state error, dan penghitung karakter (DESIGN §5.2.B).",
+  "acceptanceCriteria": [
+    "Input/Select tinggi 44px radius 12px teks 16px; label `<label>` di atas kontrol dengan jarak 8px; placeholder tidak menggantikan label",
+    "State error: border 2px error, ikon XCircle 16px, pesan di bawah, `aria-invalid` dan `aria-describedby`",
+    "Textarea menampilkan penghitung karakter dan tinggi minimal 96px; Select native memakai ikon ChevronDown",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis Input.tsx dan Select.tsx",
+      "details": "Dalam `src/components/ui/`; fokus: border 2px primary + shadow-focus; hover border-strong.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis Textarea.tsx",
+      "details": "Prop `maxLength` dan penghitung `n/maks` dengan `aria-live=polite`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Periksa semua state di halaman uji dan jalankan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

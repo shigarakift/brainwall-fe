@@ -1,0 +1,41 @@
+{
+  "id": "TASK-139",
+  "title": "Matching Pairs: log flips, timer, dan submit_attempt",
+  "category": "functional",
+  "description": "Catat setiap bukaan sepasang kartu dengan waktu relatif lalu kirim ke server untuk dinilai (FR-GAME-02, FR-SCO-01).",
+  "acceptanceCriteria": [
+    "Log `flips: [{left, right, t}]` dengan `t` dari `performance.now()` relatif awal attempt dan `client_duration_ms` dikirim lewat `submit_attempt` dengan `idempotency_key`",
+    "Setelah semua ronde selesai tampil ResultSummary dengan skor dari server (contoh 6 pasang, 25 detik, 2 mismatch = 570)",
+    "Badge verifikasi sebagian muncul di sisi guru; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis MatchingEngine",
+      "details": "`src/games/matching/MatchingEngine.tsx` memakai MatchingBoard, TimerChip (elapsed), log flips.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Kirim ke server",
+      "details": "Panggil submit lewat SubmitQueue dengan payload dan integrity events.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/game-matching.spec.ts`: 15 pasang 3 ronde di 360px, skor sesuai, submit ulang idempoten.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-138",
+    "TASK-132",
+    "TASK-134",
+    "TASK-52"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Skor ditentukan server; tampilan lokal hanya perkiraan."
+  ]
+}

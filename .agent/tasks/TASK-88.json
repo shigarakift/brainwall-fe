@@ -1,0 +1,39 @@
+{
+  "id": "TASK-88",
+  "title": "Halaman pendaftaran guru",
+  "category": "functional",
+  "description": "Pendaftaran email + password (minimal 8 karakter) dengan metadata role guru untuk trigger handle_new_user (FR-AUTH-01, FR-AUTH-02).",
+  "acceptanceCriteria": [
+    "Pendaftaran berhasil membuat akun dan profil berperan `guru`; password < 8 karakter ditolak di klien dengan pesan jelas",
+    "Klien tidak dapat memilih role `admin`; metadata hanya `guru`",
+    "Perilaku email sudah terdaftar dan konfirmasi email mengikuti konfigurasi (OQ-09) tanpa membocorkan data",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis RegisterPage",
+      "details": "Form nama, email, password; `supabase.auth.signUp` dengan `options.data = { role: 'guru', nama }`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tangani hasil pendaftaran",
+      "details": "Bila konfirmasi email aktif tampilkan instruksi cek email; bila tidak, masuk langsung.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Tambah ke `e2e/auth.spec.ts`: daftar guru, role profil guru, validasi password.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-87"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Pendaftaran siswa akun ditangani task terpisah (Should)."
+  ]
+}

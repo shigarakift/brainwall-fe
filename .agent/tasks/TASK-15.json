@@ -1,0 +1,31 @@
+{
+  "id": "TASK-15",
+  "title": "Tabel assets untuk metadata gambar",
+  "category": "data-model",
+  "description": "Metadata gambar WebP di Supabase Storage dengan batas ukuran dan MIME di CHECK (FR-SEC-05).",
+  "acceptanceCriteria": [
+    "Tabel `public.assets` ada dengan activity_id (cascade), storage_path UNIQUE, ukuran_bytes CHECK 1..204800, mime_type CHECK webp/jpeg/png",
+    "Insert dengan mime `image/svg+xml` atau ukuran 204801 byte ditolak oleh CHECK"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah DDL assets",
+      "details": "Salin DDL M0001 `public.assets` dari TECH_SPEC §3.2.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Verifikasi constraint",
+      "details": "Tulis tes pgTAP kecil `supabase/tests/assets_check.sql` yang memastikan insert SVG dan insert 200 KB + 1 byte gagal, sedangkan WebP 80 KB berhasil.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-14"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Batas 20 gambar per aktivitas ditegakkan di kebijakan Storage, bukan di tabel."
+  ]
+}

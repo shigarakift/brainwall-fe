@@ -1,0 +1,38 @@
+{
+  "id": "TASK-14",
+  "title": "Tabel activities dengan soft delete dan trigger updated_at",
+  "category": "data-model",
+  "description": "Tabel aktivitas guru dengan jenis konten, JSONB konten dan pengaturan, status draft/siap, dan soft delete (FR-ACT-01, FR-ACT-02, FR-ACT-05).",
+  "acceptanceCriteria": [
+    "Tabel `public.activities` sesuai DDL TECH_SPEC §3.2 termasuk judul CHECK >= 3 karakter, deskripsi <= 500, jenis_konten qa/pairs/groups, status draft/siap, deleted_at, created_at, updated_at",
+    "Index `activities(teacher_id, updated_at DESC) WHERE deleted_at IS NULL` ada",
+    "Kolom `updated_at` otomatis diperbarui saat UPDATE lewat trigger"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah DDL activities",
+      "details": "Salin DDL M0001 `public.activities` dari TECH_SPEC §3.2 (content_schema_version SMALLINT default 1). Tidak ada DELETE fisik; penghapusan = isi `deleted_at`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Buat trigger updated_at",
+      "details": "Fungsi `app_internal.touch_updated_at()` mengisi `new.updated_at = now()`; pasang `BEFORE UPDATE` pada activities.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tambah index dan verifikasi",
+      "details": "`CREATE INDEX ix_activities_teacher ON public.activities(teacher_id, updated_at DESC) WHERE deleted_at IS NULL;` lalu `supabase db reset` dan cek `EXPLAIN` dasar.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-13"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Trigger validate_activity_ready ditambahkan pada task validasi konten."
+  ]
+}

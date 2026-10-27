@@ -1,0 +1,41 @@
+{
+  "id": "TASK-87",
+  "title": "Halaman login guru dan siswa akun",
+  "category": "functional",
+  "description": "Login email + password via Supabase Auth dengan pesan error yang tidak membocorkan keberadaan email (FR-AUTH-01).",
+  "acceptanceCriteria": [
+    "Email dan password valid mengarahkan guru ke `/activities` (atau `next`)",
+    "Password salah atau email tak terdaftar menampilkan pesan yang sama: tidak membocorkan apakah email terdaftar",
+    "Tombol Masuk menampilkan loading dan menonaktifkan klik ganda; validasi inline email",
+    "Lima kondisi layar sesuai ScreenState; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis LoginPage",
+      "details": "`src/features/auth/LoginPage.tsx` dengan React Hook Form atau state lokal + Zod; panggil `supabase.auth.signInWithPassword`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tangani error generik",
+      "details": "Petakan semua error kredensial ke satu pesan microcopy.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/auth.spec.ts`: login sukses (akun demo lokal), password salah, email tidak terdaftar menghasilkan pesan identik.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-86",
+    "TASK-77",
+    "TASK-75"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Membutuhkan akun demo dari seed-users-script untuk E2E lokal."
+  ]
+}

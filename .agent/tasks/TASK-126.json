@@ -1,0 +1,37 @@
+{
+  "id": "TASK-126",
+  "title": "Beranda: input kode cepat dan pintasan guru",
+  "category": "functional",
+  "description": "Halaman `/` untuk siswa (input kode) dan guru (ringkasan serta pintasan) (DESIGN §4.2).",
+  "acceptanceCriteria": [
+    "Siswa/publik melihat input kode dan tombol 'Mulai Bermain' yang menuju `/join/:kode`",
+    "Guru yang login melihat pintasan 'Buat Aktivitas' dan 'Aktivitas Saya' serta ringkasan aktivitas terakhir",
+    "Lima kondisi layar untuk bagian data guru; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis HomePage",
+      "details": "`src/features/home/HomePage.tsx` dengan cabang berdasarkan role.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis ringkasan guru",
+      "details": "Ambil 3 aktivitas terakhir dari `activities` memakai TanStack Query.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Tambah ke `e2e/join.spec.ts`: input kode dari beranda menuju halaman gabung.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-122",
+    "TASK-96"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "TASK-74",
+  "title": "Strategi mock: MSW, fixture, dan VITE_USE_MOCK",
+  "category": "integration",
+  "description": "Frontend dapat dikerjakan tanpa Supabase memakai mock yang bentuknya identik dengan kontrak dan divalidasi skema yang sama (TECH_SPEC §6.4, TR-04).",
+  "acceptanceCriteria": [
+    "`VITE_USE_MOCK=true` menjalankan MSW di dev dan mencegat `POST /rest/v1/rpc/:nama` dengan fixture yang divalidasi skema contract.ts",
+    "`VITE_USE_MOCK=false` melewati mock sepenuhnya dan MSW tidak ikut ke bundle produksi",
+    "Fixture mencakup alur sukses dan error utama RPC gelombang 1 (join, start_attempt Kuis, submit_answer, leaderboard)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Pasang MSW",
+      "details": "`pnpm add -D msw`; buat `src/mocks/browser.ts` dan `src/mocks/handlers.ts`; aktifkan hanya bila `env.VITE_USE_MOCK` di `main.tsx` dengan dynamic import.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis fixture dan handler",
+      "details": "Handler per RPC mengembalikan envelope dari fixture contoh TECH_SPEC; sediakan varian error (SESSION_CLOSED, PROFANITY_DETECTED).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Validasi fixture dengan Zod",
+      "details": "Tes Vitest memastikan setiap fixture lolos skema kontrak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-72"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Gunakan dynamic import agar MSW tidak masuk bundle awal (batas 180 KB)."
+  ]
+}

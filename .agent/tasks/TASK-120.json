@@ -1,0 +1,33 @@
+{
+  "id": "TASK-120",
+  "title": "Deteksi WhatsApp In-App Browser dan flag kapabilitas",
+  "category": "functional",
+  "description": "Modul `src/lib/integrity/iab.ts` yang mendeteksi IAB/WebView dan kapabilitas browser untuk dikirim sebagai `p_capabilities` (FR-SES-08, FR-INT-04).",
+  "acceptanceCriteria": [
+    "`detectEnvironment()` mengembalikan flag `lingkungan_terbatas` bila User-Agent memuat `WhatsApp` atau menandakan WebView terbatas, dan `no_fullscreen` bila `document.documentElement.requestFullscreen` tidak ada",
+    "Browser biasa (Chrome Android, Safari iOS) tidak diberi flag `lingkungan_terbatas`",
+    "Unit test memakai contoh User-Agent WhatsApp, Android WebView, Chrome Android, dan Safari iOS"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis detectEnvironment",
+      "details": "Heuristik: UA berisi `WhatsApp`; UA Android berisi `; wv)`; iOS dengan `AppleWebKit` tetapi tanpa token `Safari/`. Cek ketersediaan localStorage dalam try/catch.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes Vitest",
+      "details": "`src/lib/integrity/iab.test.ts` dengan UA contoh dan stub `requestFullscreen`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2",
+    "TASK-5"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Heuristik bersifat best-effort; validasi akhir di perangkat fisik WhatsApp (TECH_SPEC §9.2)."
+  ]
+}

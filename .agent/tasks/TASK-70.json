@@ -1,0 +1,39 @@
+{
+  "id": "TASK-70",
+  "title": "Skema Zod konten (qa, pairs, groups) dan SessionSettings",
+  "category": "data-model",
+  "description": "Satu sumber skema di klien yang mencerminkan validate_content dan validate_settings di server, termasuk batas PRD §7 (M3).",
+  "acceptanceCriteria": [
+    "Skema `qa`: 2-100 soal, 2-6 opsi per soal, tepat satu `is_correct`; `pairs`: 3-100 pasang; `groups`: 2-6 grup dan total 4-60 item",
+    "`SessionSettings` memuat timer_detik (10/20/30/60/null), acak_soal, acak_opsi, jumlah_nyawa 1-5, ronde_detik 30-120, mole_ms 800-3000, spawn_ms 500-2000, cek_instan, izinkan_main_ulang, wajib_nama_asli dengan default TECH_SPEC §3.2",
+    "Teks opsi > 80 karakter menghasilkan peringatan (bukan error) untuk konten yang dimainkan sebagai Whack-a-Mole"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis skema konten",
+      "details": "`src/lib/schemas/content.ts`: struktur `item_id, pertanyaan, opsi[{choice_id,teks,is_correct}], gambar_url?`; `pair_id, kiri_teks, kanan_teks, kiri_gambar?, kanan_gambar?`; `group_id, nama_grup, items[{item_id,teks}]`. Teks pertanyaan maks 300.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis SessionSettings",
+      "details": "`src/lib/schemas/settings.ts` dengan default dan rentang; ekspor tipe dan fungsi `mergeSettings(template, session)` dengan presedensi sesi menang (FR-GAME-05).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "`src/lib/schemas/schemas.test.ts`: kasus valid/invalid per jenis, mergeSettings (jumlah_nyawa 3 vs 5), peringatan 80 karakter.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Server tetap memvalidasi ulang (jangan percaya klien).",
+    "Timer adalah satu pengaturan `timer_detik`, bukan per soal (TECH_SPEC §3.2); DESIGN §7.2 menulis pilihan timer per soal, defaultnya mengikuti TECH_SPEC."
+  ]
+}

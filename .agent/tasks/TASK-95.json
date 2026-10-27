@@ -1,0 +1,39 @@
+{
+  "id": "TASK-95",
+  "title": "Komponen FeedbackBanner dan tombol Lanjut",
+  "category": "ui-ux",
+  "description": "Banner hasil per soal berikon dengan nada ramah siswa dan tombol Lanjut yang bisa dipicu Enter/Space (DESIGN §1.3, §7.3).",
+  "acceptanceCriteria": [
+    "Banner benar memakai success-surface/-text + CheckCircle2, salah memakai error-surface/-text + XCircle; `role=alert`",
+    "Pesan salah berbunyi ramah (mis. 'Belum tepat, yuk perhatikan petunjuknya dan lanjut ke soal berikutnya!'), tidak pernah 'Jawaban salah! Skor dikurangi.'",
+    "Tombol 'Lanjut' tersedia dan menerima fokus otomatis saat banner tampil",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis FeedbackBanner.tsx",
+      "details": "Prop `correct`, `poin`, `onNext`; teks dari kamus microcopy.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Kelola fokus",
+      "details": "Fokuskan tombol Lanjut saat banner muncul; Enter/Space memicu `onNext`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Uji dengan pembaca layar sederhana (role alert) dan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76",
+    "TASK-75"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

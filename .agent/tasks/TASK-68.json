@@ -1,0 +1,34 @@
+{
+  "id": "TASK-68",
+  "title": "Workflow keepalive.yml (health_ping tiap 3 hari)",
+  "category": "integration",
+  "description": "Keep-alive utama dari GitHub Actions agar project Supabase Free tidak ter-pause (NFR-05, KEP-10).",
+  "acceptanceCriteria": [
+    "Workflow dengan cron `0 3 */3 * *` (UTC) dan `workflow_dispatch` memanggil `POST $SUPABASE_URL/rest/v1/rpc/health_ping` dengan header apikey",
+    "Workflow gagal (merah) bila HTTP bukan 200 atau `ok` bukan true",
+    "URL dan anon key dibaca dari Actions variables `SUPABASE_URL` dan `SUPABASE_ANON_KEY`, tanpa literal di berkas"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis keepalive.yml",
+      "details": "Gunakan `curl --fail` dengan JSON kosong, parse respons dengan `jq -e '.ok == true'`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Catat risiko dan jalankan manual",
+      "details": "Dokumentasikan bahwa GitHub menonaktifkan workflow terjadwal pada repo publik tidak aktif 60 hari; jalankan lewat workflow_dispatch untuk membuktikan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-50",
+    "TASK-9"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Variabel Actions diisi manual oleh pemilik repo (lihat prereq)."
+  ]
+}

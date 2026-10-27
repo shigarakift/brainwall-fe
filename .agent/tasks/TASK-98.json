@@ -1,0 +1,38 @@
+{
+  "id": "TASK-98",
+  "title": "Pencarian dan filter aktivitas (Should)",
+  "category": "functional",
+  "description": "Cari berdasarkan judul dan filter jenis konten atau status (FR-ACT-07).",
+  "acceptanceCriteria": [
+    "Mengetik kata kunci memfilter daftar hanya yang judulnya mengandung kata kunci dalam <= 300 ms pada 15 aktivitas",
+    "Filter chip jenis (qa/pairs/groups) dan status (draft/siap) dapat dikombinasikan; ada tombol reset",
+    "Hasil kosong menampilkan EmptyState pencarian; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis kontrol pencarian",
+      "details": "Input dengan ikon Search maks 480px dan chip filter; debounce 150 ms.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Terapkan filter lokal lalu server",
+      "details": "Filter segera pada baris yang sudah dimuat; bila daftar > satu halaman gunakan `.ilike('judul', ...)` sebagai pelengkap.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Tambah ke `e2e/creator.spec.ts`: 15 aktivitas seed, ukur waktu tampil hasil filter.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-96"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Prioritas Should; full-text search di luar lingkup (ILIKE saja)."
+  ]
+}

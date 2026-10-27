@@ -1,0 +1,47 @@
+{
+  "id": "TASK-84",
+  "title": "Layout: PageContainer, SkipLink, Header, dan BottomNav",
+  "category": "ui-ux",
+  "description": "Kerangka halaman dan navigasi empat menu dengan perilaku per breakpoint (DESIGN §3, §4).",
+  "acceptanceCriteria": [
+    "PageContainer max-width 1280px dengan gutter 16/24/32px; Header 56px (mobile) / 64px (>= 600px); BottomNav hanya < 600px berisi Beranda, Template, Aktivitas Saya, Profil dengan `aria-current=page`",
+    "SkipLink adalah elemen fokus pertama dan mengarah ke `#main-content`; BottomNav memakai `env(safe-area-inset-bottom)`",
+    "Header dan BottomNav disembunyikan pada rute `/play/*`",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis PageContainer dan SkipLink",
+      "details": "Gunakan token layout `--container-max` dan `--page-gutter`; SkipLink tampak saat fokus.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis Header dan BottomNav",
+      "details": "Ikon Home, LayoutGrid, FolderKanban, UserCircle (24px mobile, 20px desktop); item aktif memakai latar primary-subtle.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis AppLayout",
+      "details": "Layout route yang menyembunyikan navigasi bila `useMatch('/play/*')`.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Verifikasi",
+      "details": "Playwright di 360x800 dan 1280x800 serta axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-76",
+    "TASK-75"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Tidak ada sidebar vertikal (DESIGN §4.1)."
+  ]
+}

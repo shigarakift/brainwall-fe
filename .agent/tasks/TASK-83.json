@@ -1,0 +1,41 @@
+{
+  "id": "TASK-83",
+  "title": "EmptyState, ErrorState, dan pembungkus ScreenState",
+  "category": "ui-ux",
+  "description": "Pola lima kondisi layar baku PRD §13: kosong, loading, parsial, aktif, error (DESIGN §6.1).",
+  "acceptanceCriteria": [
+    "EmptyState dan ErrorState memakai lingkaran 64px (primary-subtle / error-surface), ikon 32px, judul H3, deskripsi maksimal 42ch, tombol CTA md",
+    "`ScreenState` menerima status dari TanStack Query atau hasil RPC lalu merender Skeleton, EmptyState, banner parsial, atau ErrorState",
+    "Spinner hanya untuk aksi lokal di dalam tombol; struktur halaman memakai Skeleton",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis EmptyState dan ErrorState",
+      "details": "Dalam `src/components/ui/`; judul dan CTA via props.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis ScreenState",
+      "details": "API `<ScreenState query={q} empty={...} partial={...}>` yang memetakan status ke komponen yang tepat.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Render ketiga kondisi di halaman uji; jalankan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-79",
+    "TASK-76"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Dipakai oleh seluruh layar pada tabel TECH_SPEC §6.3."
+  ]
+}

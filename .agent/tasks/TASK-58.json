@@ -1,0 +1,32 @@
+{
+  "id": "TASK-58",
+  "title": "RPC-18 duplicate_activity (Should)",
+  "category": "api-endpoint",
+  "description": "Salin aktivitas milik guru secara atomik menjadi draft baru berjudul 'Salinan - [Judul]' (FR-ACT-04).",
+  "acceptanceCriteria": [
+    "Aktivitas baru berstatus `draft`, judul `Salinan - <judul>` (dipotong agar <= 120 karakter), konten dan pengaturan JSON identik",
+    "Bukan pemilik → `FORBIDDEN`; aktivitas dihapus → `ACTIVITY_NOT_FOUND`",
+    "Aktivitas asli dan sesi lamanya tidak berubah"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi duplicate_activity",
+      "details": "INSERT ... SELECT dari activities dengan teacher_id = auth.uid(), status 'draft', judul diawali 'Salinan - ' dan dipotong.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `rpc_session.sql`: judul, status draft, konten identik, guru lain ditolak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Gambar yang dirujuk memakai path Storage yang sama; tidak ada penyalinan berkas."
+  ]
+}

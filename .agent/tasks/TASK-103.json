@@ -1,0 +1,50 @@
+{
+  "id": "TASK-103",
+  "title": "Creator qa: LivePreviewPanel dan tab mobile Edit/Pratinjau",
+  "category": "ui-ux",
+  "description": "Pratinjau real-time layar siswa 360x640 yang dapat dicoba, serta layout dua kolom di desktop dan tab di mobile (DESIGN §7.2.A).",
+  "acceptanceCriteria": [
+    "Desktop (>= 900px): kolom kiri 60% editor dan kolom kanan 40% pratinjau sticky `top: 88px`; < 900px: Tabs 'Edit Soal' dan 'Pratinjau Siswa' dengan ActionBar sticky bawah",
+    "Pratinjau merender QuestionCard, AnswerOptionButton, dan TimerChip secara real-time saat guru mengetik",
+    "Toggle 'Uji Coba Interaktif' memungkinkan klik opsi dan melihat umpan balik benar/salah lokal",
+    "Pratinjau tidak memanggil server; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis LivePreviewPanel",
+      "details": "Bingkai 360x640 proporsional yang memakai komponen gameplay dengan data soal aktif.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Atur layout responsif",
+      "details": "CSS grid 60/40 di >= 900px; di bawahnya Tabs + ActionBar dengan `position: sticky`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis mode interaktif",
+      "details": "State lokal untuk pilihan dan umpan balik tanpa RPC.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis E2E",
+      "details": "Ketik soal → pratinjau berubah; interaktif menunjukkan benar/salah; uji di 360x800 dan 1280x800.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-102",
+    "TASK-92",
+    "TASK-93",
+    "TASK-94",
+    "TASK-95",
+    "TASK-81"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Jaga performa: render pratinjau dengan debounce ringan."
+  ]
+}

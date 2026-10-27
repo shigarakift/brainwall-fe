@@ -1,0 +1,38 @@
+{
+  "id": "TASK-157",
+  "title": "Koreksi nama asli dan nickname peserta oleh guru",
+  "category": "functional",
+  "description": "Modal edit yang memanggil RPC-14 dan tercatat di audit_logs (FR-ID-05).",
+  "acceptanceCriteria": [
+    "Guru dapat mengubah `nama_asli` (1-60) dan `nickname` (2-20) sebuah peserta; hasil diperbarui di tabel tanpa muat ulang halaman",
+    "Validasi per field dan pesan PROFANITY_DETECTED/VALIDATION_ERROR ditampilkan; setiap perubahan tercatat di audit_logs (diverifikasi pgTAP di sisi server)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis EditParticipantModal",
+      "details": "`src/components/results/EditParticipantModal.tsx` dengan dua Input dan tombol Simpan.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Panggil update_participant",
+      "details": "Gunakan wrapper rpc; invalidasi query hasil; toast sukses.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Koreksi 'Dmas Pratama' menjadi 'Dimas Pratama' tampil di tabel.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-153",
+    "TASK-77",
+    "TASK-54"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": []
+}

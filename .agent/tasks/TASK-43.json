@@ -1,0 +1,53 @@
+{
+  "id": "TASK-43",
+  "title": "RPC-06 start_attempt untuk Kuis (mulai atau lanjutkan)",
+  "category": "api-endpoint",
+  "description": "Mulai attempt Kuis atau kembalikan attempt in_progress yang ada, hitung max_score, simpan seed acak dan urutan soal, serta kirim soal pertama tanpa kunci jawaban (FR-GAME-01, FR-GAME-08, FR-ID-06).",
+  "acceptanceCriteria": [
+    "Attempt in_progress yang ada dikembalikan apa adanya (resume); idempoten secara alami",
+    "`izinkan_main_ulang=false` dan attempt resmi sudah ada → `MAX_ATTEMPTS_REACHED`; sesi closed hanya melanjutkan attempt in_progress; ended → `SESSION_ENDED`",
+    "Respons Kuis `{attempt_id, game_type, total_items, max_score, current:{item_id, pertanyaan, opsi:[{choice_id,teks}], gambar_url, timer_detik}}` tanpa `is_correct`",
+    "`acak_soal`/`acak_opsi` memakai seed server yang disimpan di `attempts.state`; baris attempt_answers soal 1 dibuat dengan `server_started_at = clock_timestamp()`; event `attempt_started` dicatat"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Verifikasi token dan status sesi",
+      "details": "Hash token → participants; terapkan aturan effective_status; token salah → `INVALID_PARTICIPANT_TOKEN`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Resume atau hitung jatah",
+      "details": "Cari attempt in_progress; bila tidak ada, hitung attempt resmi dan terapkan `izinkan_main_ulang`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Buat attempt dan state",
+      "details": "INSERT attempts dengan attempt_no berikutnya, max_score (`max_score_for`), verification_level `verified_full`, `state` memuat seed, urutan item/opsi, indeks aktif, dan `last_activity_at`.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Buat soal pertama dan respons",
+      "details": "INSERT attempt_answers untuk soal aktif (server_started_at); bangun payload tanpa kunci; catat event; susun respons.",
+      "pass": false
+    },
+    {
+      "step": 5,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/rpc_attempt.sql`: MAX_ATTEMPTS_REACHED (FR-ID-06), resume, closed/ended, payload tidak memuat is_correct.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-42",
+    "TASK-30"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "`state.last_activity_at` dipakai sweeper untuk menandai abandoned.",
+    "Payload game lain ditambahkan pada gelombang 2."
+  ]
+}

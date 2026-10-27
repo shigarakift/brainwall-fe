@@ -1,0 +1,44 @@
+{
+  "id": "TASK-165",
+  "title": "Deploy staging: migrasi ke Supabase #1 dan Vercel Preview",
+  "category": "integration",
+  "description": "Migration Owner menerapkan migrasi ke project staging dan Vercel Preview diarahkan ke staging (TECH_SPEC §2.5, §11).",
+  "acceptanceCriteria": [
+    "`supabase db push` ke project staging berhasil dan `health_ping` mengembalikan ok; pgTAP lulus di CI sebelum push",
+    "Vercel Preview memakai env staging (scope Preview) dan Production memakai env production; tidak ada rahasia di repo",
+    "Header keamanan terverifikasi dengan `curl -I` pada URL preview; anonymous sign-ins tetap OFF dan password minimum 8"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tautkan dan dorong migrasi",
+      "details": "Oleh Migration Owner (Nama C): `supabase link --project-ref <ref-staging>` lalu `supabase db push`. Tidak menyimpan password database di repo.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Atur env Vercel",
+      "details": "Isi VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_APP_BASE_URL untuk scope Preview secara manual di dashboard.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Panggil `health_ping`, jalankan satu alur join di preview, cek header, dan jalankan `seed-demo-users` untuk akun demo staging.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-63",
+    "TASK-64",
+    "TASK-91",
+    "TASK-10",
+    "TASK-68"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Hanya Migration Owner yang menjalankan db push (TECH_SPEC §10.2).",
+    "Region Supabase dipilih saat project dibuat (OQ-10)."
+  ]
+}

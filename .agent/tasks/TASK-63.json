@@ -1,0 +1,34 @@
+{
+  "id": "TASK-63",
+  "title": "Migrasi 9: aktifkan pg_cron dan jadwalkan job",
+  "category": "integration",
+  "description": "Jadwalkan empat job pg_cron dalam UTC (TECH_SPEC §5.3).",
+  "acceptanceCriteria": [
+    "Ekstensi `pg_cron` aktif; job terdaftar: sweep_sessions `* * * * *`, purge_retention `0 19 * * *` (02:00 WIB), purge_rate_limits `*/10 * * * *`, keepalive_internal `0 */12 * * *` (`SELECT 1`)",
+    "Penjadwalan idempoten (menjalankan migrasi ulang tidak menggandakan job)",
+    "`cron.job` menampilkan 4 job pada database lokal/staging"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat migrasi cron",
+      "details": "`supabase migration new cron`; `CREATE EXTENSION IF NOT EXISTS pg_cron`; gunakan `cron.schedule` dengan nama job unik dan `cron.unschedule` sebelum menjadwalkan ulang.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Verifikasi",
+      "details": "Query `cron.job` dan `cron.job_run_details`; catat bahwa keep-alive utama tetap workflow GitHub Actions (KEP-10).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-61",
+    "TASK-62"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "pg_cron ikut berhenti saat project di-pause sehingga bukan satu-satunya keep-alive (TR-01).",
+    "Pemeriksaan mingguan `cron.job_run_details` tercantum di runbook (TR-09)."
+  ]
+}

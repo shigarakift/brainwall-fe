@@ -1,0 +1,38 @@
+{
+  "id": "TASK-7",
+  "title": "Skrip CI: ukuran bundle awal <= 180 KB gzip dan pemindai service_role",
+  "category": "setup",
+  "description": "Buat dua skrip pemeriksaan build yang dipakai CI: batas bundle (NFR-02) dan larangan string service_role di dist (FR-SEC-02).",
+  "acceptanceCriteria": [
+    "`node scripts/check-bundle-size.mjs` gagal bila entry chunk JS awal > 180 KB gzip dan mencetak ukuran aktual",
+    "`node scripts/check-no-service-role.mjs` gagal bila string `service_role` ditemukan di `dist/`",
+    "Kedua skrip lulus pada build awal dan tersedia sebagai `check:bundle` dan `check:secrets`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis check-bundle-size.mjs",
+      "details": "Baca `dist/index.html` untuk menemukan entry script, gzip file tersebut dengan `zlib.gzipSync`, bandingkan dengan 184320 byte. Hanya entry chunk awal yang dihitung (chunk lazy tidak).",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis check-no-service-role.mjs",
+      "details": "Telusuri rekursif `dist/` dan cari `service_role` serta pola JWT yang payload-nya berisi `service_role`. Exit 1 dengan daftar berkas bila ditemukan.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Daftarkan skrip dan uji",
+      "details": "Tambahkan `check:bundle` dan `check:secrets` di package.json. Jalankan `pnpm build` lalu keduanya; uji gagal dengan menyisipkan teks `service_role` sementara di dist.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Entry chunk halaman gabung harus tetap minimal (TECH_SPEC §6.1): game, creator, dan results dimuat lazy."
+  ]
+}

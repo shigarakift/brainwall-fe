@@ -1,0 +1,45 @@
+{
+  "id": "TASK-39",
+  "title": "RPC-01 create_session: kode 6 karakter dan snapshot imutabel",
+  "category": "api-endpoint",
+  "description": "Bagian kedua create_session: generator kode tanpa karakter ambigu dengan rejection sampling, salinan dalam (deep copy) konten ke content_snapshot, dan event session_opened (FR-SES-01, FR-SES-02).",
+  "acceptanceCriteria": [
+    "Setiap kode tepat 6 karakter dari alfabet `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, tanpa `0`, `O`, `1`, `I`, `L`; 1.000 kode yang dibangkitkan lolos pemeriksaan",
+    "`content_snapshot = {jenis_konten, konten}` salinan lengkap saat itu; mengedit atau menghapus aktivitas sesudahnya tidak mengubah snapshot (FR-ACT-02)",
+    "Bentrok kode diulang sampai 5 kali; respons `{session_id, kode, join_path:'/join/<kode>'}`; event `session_opened` dicatat",
+    "Satu aktivitas dapat dibuka menjadi banyak sesi paralel dengan data terpisah (FR-SES-07)"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.new_session_code",
+      "details": "Ambil byte acak, buang byte >= 248 (31 x 8) agar tidak bias, petakan `byte % 31` ke alfabet 31 karakter, ulang sampai 6 karakter.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Lengkapi INSERT sesi",
+      "details": "INSERT ke sessions dengan snapshot `jsonb_build_object('jenis_konten', a.jenis_konten, 'konten', a.konten)`, pengaturan akhir, `content_schema_version`, retry 5 kali pada pelanggaran unique.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Catat event dan respons",
+      "details": "INSERT analytics_events `session_opened` (tanpa data pribadi) dan kembalikan envelope ok.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP",
+      "details": "Lengkapi `rpc_session.sql` dan `snapshot.sql`: 1.000 kode (FR-SES-02), snapshot tetap utuh setelah UPDATE dan soft delete aktivitas (FR-ACT-02, FR-SES-01), isolasi dua sesi paralel (FR-SES-07).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-38"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Nilai default pengaturan harus sudah digabung sebelum disalin; snapshot memuat kunci jawaban sehingga tidak pernah terbaca anon (RLS)."
+  ]
+}

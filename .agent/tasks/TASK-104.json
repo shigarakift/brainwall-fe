@@ -1,0 +1,39 @@
+{
+  "id": "TASK-104",
+  "title": "Peringatan perubahan belum disimpan",
+  "category": "ui-ux",
+  "description": "Banner sticky dan dialog konfirmasi agar draf tidak hilang (DESIGN §7.2.B).",
+  "acceptanceCriteria": [
+    "Perubahan yang belum disimpan memunculkan banner warning dengan ikon AlertTriangle, teks 'Ada perubahan yang belum disimpan', dan tombol Simpan Perubahan",
+    "Berpindah rute atau menutup tab saat dirty memunculkan dialog konfirmasi (router blocker dan `beforeunload`)",
+    "Setelah menyimpan, banner hilang dan blocker dilepas; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis UnsavedChangesBanner",
+      "details": "`src/components/creator/UnsavedChangesBanner.tsx` sticky di atas editor.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Pasang blocker",
+      "details": "`useBlocker` React Router dan listener `beforeunload` saat `isDirty`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Edit tanpa simpan lalu navigasi: dialog muncul; simpan: banner hilang.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-100",
+    "TASK-80"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Dirty dihitung dengan membandingkan state dengan snapshot terakhir tersimpan."
+  ]
+}

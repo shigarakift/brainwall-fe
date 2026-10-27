@@ -1,0 +1,39 @@
+{
+  "id": "TASK-130",
+  "title": "Layar aturan singkat dan hitung mundur 3-2-1",
+  "category": "ui-ux",
+  "description": "Kondisi kosong arena: ringkasan aturan per game dan hitung mundur sebelum start_attempt (PRD §13).",
+  "acceptanceCriteria": [
+    "Layar menampilkan ringkasan aturan per game dan tombol 'Mulai Bermain'; menekan tombol memulai hitung mundur 3-2-1 lalu memanggil `start_attempt`",
+    "Hitung mundur statis (tanpa animasi) bila `prefers-reduced-motion`; kondisi loading menampilkan progress preload gambar pertama",
+    "Event `attempt_started` tercatat server setelah start_attempt; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis RulesScreen",
+      "details": "`src/features/play/RulesScreen.tsx` dengan aturan per game dari data statis Bahasa Indonesia.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis Countdown",
+      "details": "Komponen 3-2-1 dengan `aria-live=assertive` singkat; panggil start_attempt setelah selesai.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Tambah ke `e2e/game-common.spec.ts`: urutan aturan, hitung mundur, mulai.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-129",
+    "TASK-76"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Hitung mundur di klien dilakukan sebelum start_attempt agar timer soal pertama tidak berkurang."
+  ]
+}

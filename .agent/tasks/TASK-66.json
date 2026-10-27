@@ -1,0 +1,39 @@
+{
+  "id": "TASK-66",
+  "title": "scripts/seed-demo-users.ts (lokal/staging saja)",
+  "category": "setup",
+  "description": "Buat akun demo guru dan siswa akun lewat Admin API dengan kunci dari mesin developer, tanpa pernah menyimpan rahasia di repositori.",
+  "acceptanceCriteria": [
+    "Skrip menolak berjalan bila `BRAINWALL_ENV=production` atau URL tidak sesuai target lokal/staging yang diizinkan",
+    "Password dan kunci dibaca dari variabel lingkungan di mesin developer, tidak ada literal rahasia di repo",
+    "Menjalankan skrip dua kali tidak membuat akun ganda dan mengatur role guru/siswa lewat metadata"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis skrip dengan tsx",
+      "details": "`pnpm add -D tsx`; buat `scripts/seed-demo-users.ts` memakai `@supabase/supabase-js` Admin API; baca kunci dari env.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tambah penjagaan environment",
+      "details": "Tolak bila env menandai production; cetak pesan Bahasa Indonesia yang jelas.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Jalankan lokal",
+      "details": "`pnpm exec tsx scripts/seed-demo-users.ts`; verifikasi profil role di tabel profiles.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-65"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "`SUPABASE_SERVICE_ROLE_KEY` hanya ada di mesin developer untuk skrip ini dan tidak pernah di Vercel atau repo (FR-SEC-02)."
+  ]
+}

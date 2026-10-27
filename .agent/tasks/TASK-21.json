@@ -1,0 +1,47 @@
+{
+  "id": "TASK-21",
+  "title": "Migrasi 5b: RLS tabel privat peserta, identitas, dan hak EXECUTE fungsi",
+  "category": "security",
+  "description": "Tutup semua akses langsung ke data peserta dan hasil; hanya guru pemilik sesi yang dapat membaca participant_identities (FR-ID-02, FR-SEC-01, TR-02).",
+  "acceptanceCriteria": [
+    "`anon` dan `authenticated` tidak punya akses tabel ke participants, attempts, attempt_answers, integrity_events, idempotency_keys, analytics_events, rate_limits",
+    "`participant_identities` hanya SELECT bagi guru pemilik sesi; tidak ada UPDATE langsung (koreksi lewat RPC)",
+    "`audit_logs` hanya SELECT bila `actor_id = auth.uid()`",
+    "`SELECT * FROM participant_identities` atau `attempts` dengan role anon mengembalikan 0 baris/permission denied",
+    "Default privileges fungsi: EXECUTE dicabut dari PUBLIC, anon, authenticated sehingga hanya RPC yang di-GRANT eksplisit yang dapat dipanggil"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Aktifkan RLS tanpa policy untuk tabel internal",
+      "details": "Tambah ke migrasi rls_grants: ENABLE RLS pada tabel privat dan `REVOKE ALL ... FROM anon, authenticated` untuk participants, attempts, attempt_answers, integrity_events, idempotency_keys, analytics_events, rate_limits.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Policy identitas dan audit",
+      "details": "participant_identities: policy SELECT `EXISTS (SELECT 1 FROM public.sessions s WHERE s.id = session_id AND s.teacher_id = auth.uid())`; REVOKE INSERT/UPDATE/DELETE. audit_logs: SELECT `actor_id = auth.uid()`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Cabut EXECUTE default",
+      "details": "`ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon, authenticated;` dan cabut juga untuk fungsi yang sudah ada. Setiap RPC kelak di-GRANT eksplisit (TECH_SPEC §4.2).",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP anon",
+      "details": "Perluas `rls_ownership.sql`: sebagai anon, SELECT pada tabel privat → 0 baris/denied (FR-SEC-01, FR-ID-02); guru non-pemilik tidak melihat identitas sesi guru lain. Tambah `function_privs_are` untuk fungsi di public.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-20"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Setiap fungsi SECURITY DEFINER wajib `SET search_path = ''` (KEP-07).",
+    "CI wajib menjalankan tes ini pada setiap PR (TR-02)."
+  ]
+}

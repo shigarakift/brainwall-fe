@@ -1,0 +1,32 @@
+{
+  "id": "TASK-59",
+  "title": "RPC-19 get_my_history untuk siswa akun (Should)",
+  "category": "api-endpoint",
+  "description": "Riwayat bermain siswa yang login: skor tertinggi dan posisi leaderboard per sesi (FR-ID-04).",
+  "acceptanceCriteria": [
+    "Hanya `authenticated`; mengembalikan sesi yang pernah diikuti lewat `participants.user_id = auth.uid()` dengan judul aktivitas, game_type, skor, score_percent, rank, dan waktu",
+    "Tidak mengembalikan nama peserta lain dan tidak mengembalikan nama asli",
+    "Peserta tamu (user_id NULL) tidak pernah muncul"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi get_my_history",
+      "details": "JOIN participants, attempts, sessions, activities; hitung rank per sesi dengan window function.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah `history.sql`: siswa akun melihat riwayat sendiri, tamu tidak, user lain tidak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Prioritas Should; flag build-time `VITE_FF_STUDENT_ACCOUNT`."
+  ]
+}

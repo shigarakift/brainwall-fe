@@ -1,0 +1,39 @@
+{
+  "id": "TASK-160",
+  "title": "Aksi arsipkan attempt/peserta tidak valid (Should)",
+  "category": "functional",
+  "description": "Guru menyembunyikan entri duplikat dari hasil dan leaderboard (FR-SCO-07).",
+  "acceptanceCriteria": [
+    "Aksi baris 'Arsipkan' dengan konfirmasi; entri hilang dari tabel hasil dan dari leaderboard siswa setelah muat ulang",
+    "Rata-rata kelas dihitung ulang tanpa entri arsip; data tidak dihapus fisik",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah aksi arsip di ResultsTable",
+      "details": "Menu baris dengan IconButton ber-aria-label.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Panggil archive_attempt",
+      "details": "Wrapper rpc, invalidasi query, toast.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Arsipkan entri duplikat: hilang dari hasil dan leaderboard.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-153",
+    "TASK-57"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Prioritas Should."
+  ]
+}

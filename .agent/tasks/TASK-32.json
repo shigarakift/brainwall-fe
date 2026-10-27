@@ -1,0 +1,40 @@
+{
+  "id": "TASK-32",
+  "title": "Fungsi skor Matching Pairs dari log flips",
+  "category": "api-endpoint",
+  "description": "Server memutar ulang log bukaan kartu dan menghitung `max(0, N_pasang x 100 - N_mismatch x 10 - floor(T/5) x 2)` dengan flag reaksi_tak_wajar (FR-GAME-02).",
+  "acceptanceCriteria": [
+    "Skor 6 pasang selesai 25 detik dengan 2 mismatch = 570",
+    "Match sah bila `pair_id` kartu kiri = `pair_id` kartu kanan menurut snapshot; log yang tidak menyelesaikan semua pasangan → VALIDATION_ERROR",
+    "Durasi total < N_pasang x 1,2 detik memicu flag `reaksi_tak_wajar`; verification_level `verified_partial`",
+    "Payload `{flips:[{left,right,t}], client_duration_ms}` divalidasi skema; waktu T berasal dari server"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.score_matching",
+      "details": "Argumen (snapshot, payload, duration_ms_server) → (skor, n_mismatch, flags). Petakan card_id ke pair_id dari snapshot.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Validasi log",
+      "details": "Tolak pasangan yang dibuka dua kali setelah cocok, card_id tidak dikenal, dan log tidak lengkap.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/score_matching.sql`: kasus 570, log tak lengkap, durasi mustahil.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-30",
+    "TASK-29"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Klien membagi ronde 6/8 pasang; server menilai seluruh pasangan di snapshot sekaligus."
+  ]
+}

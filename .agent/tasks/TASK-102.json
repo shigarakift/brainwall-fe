@@ -1,0 +1,40 @@
+{
+  "id": "TASK-102",
+  "title": "Creator qa: form soal dengan 2-6 opsi dan penanda jawaban benar",
+  "category": "ui-ux",
+  "description": "Editor teks soal, daftar opsi A-F, dan radio jawaban benar (DESIGN §7.2.A).",
+  "acceptanceCriteria": [
+    "Teks soal wajib maks 300 karakter dengan penghitung; opsi minimal 2 dan maksimal 6; tombol hapus opsi nonaktif saat tersisa 2",
+    "Tepat satu opsi dapat ditandai 'Tandai sebagai jawaban benar' (radio 44x44px); opsi kosong menampilkan error inline",
+    "Setiap baris memiliki badge huruf, Input 44px, radio, dan IconButton Trash2 ber-aria-label; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis QuestionForm",
+      "details": "`src/components/creator/QuestionForm.tsx` memakai Textarea, Input, Radio, IconButton.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis aturan opsi",
+      "details": "Tambah opsi hingga 6; hapus opsi menjaga tepat satu jawaban benar (reset bila opsi benar dihapus).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Tambah ke `e2e/creator.spec.ts`: 2→6 opsi, hapus, validasi kosong.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-101",
+    "TASK-77",
+    "TASK-78"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Slot unggah gambar disediakan oleh task image upload (Should)."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "TASK-54",
+  "title": "RPC-14 update_participant dengan audit_logs",
+  "category": "api-endpoint",
+  "description": "Koreksi nama_asli atau nickname oleh guru pemilik, selalu tercatat di audit_logs dengan payload sebelum dan sesudah (FR-ID-05).",
+  "acceptanceCriteria": [
+    "Hanya guru pemilik sesi; validasi nama 1-60, nickname 2-20 unik per sesi (tidak peka huruf besar/kecil) dan profanity",
+    "Setiap perubahan menulis `audit_logs` dengan `actor_id`, `aksi`, `entitas`, `entitas_id`, `payload_before`, `payload_after`, `session_id`, `created_at`",
+    "Tidak ada UPDATE langsung ke participant_identities dari klien; koreksi 'Dmas Pratama' → 'Dimas Pratama' tercermin di hasil"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi update_participant",
+      "details": "Argumen `(p_participant_id uuid, p_nama_asli text DEFAULT NULL, p_nickname text DEFAULT NULL)`; verifikasi pemilik; validasi; UPDATE kedua tabel sesuai argumen.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis audit",
+      "details": "INSERT audit_logs dengan before/after dalam transaksi yang sama.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "`supabase/tests/audit.sql`: koreksi tercatat (FR-ID-05), nickname duplikat ditolak, guru lain ditolak.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50",
+    "TASK-28"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "`audit_logs.session_id` cascade memastikan nama lama ikut terhapus saat retensi 90 hari (TECH_SPEC §7.3)."
+  ]
+}

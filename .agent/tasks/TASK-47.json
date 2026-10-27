@@ -1,0 +1,45 @@
+{
+  "id": "TASK-47",
+  "title": "RPC-09 submit_attempt: guard, durasi server, dan finalisasi Kuis",
+  "category": "api-endpoint",
+  "description": "Inti submit_attempt: guard yang sama dengan submit_answer, durasi otoritatif server, flag dugaan_spoofing, penanganan p_reason auto_integrity, dan finalisasi attempt Kuis yang belum selesai (FR-SCO-01, FR-SCO-02, FR-INT-03).",
+  "acceptanceCriteria": [
+    "Argumen `(p_token, p_attempt_id, p_payload jsonb, p_idempotency_key uuid, p_integrity_events jsonb DEFAULT '[]', p_reason text DEFAULT 'normal')`; respons `{attempt_id, status, skor_mentah, max_score, score_percent, accuracy_percent, duration_ms, verification_level}`",
+    "`duration_ms` = finished_at - started_at dari server; selisih dengan `client_duration_ms` > 3 detik membuat event `dugaan_spoofing`",
+    "`p_reason='auto_integrity'` hanya diterima bila total bobot keras hasil hitungan server >= 5 dan ada event `grace_warning_shown`; selain itu diperlakukan `normal`",
+    "Untuk Kuis RPC hanya memfinalisasi attempt in_progress (mis. waktu habis di klien); idempotency identik dengan submit_answer"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis kerangka dan guard",
+      "details": "Gunakan pola guard yang sama dengan submit_answer (idempotensi, rate limit, token, status, grace). Ekstrak ke fungsi internal bersama bila perlu.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hitung durasi dan spoofing",
+      "details": "Hitung durasi server; bandingkan dengan `client_duration_ms` di payload; buat event server-only `dugaan_spoofing`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Validasi auto_integrity",
+      "details": "Jumlahkan bobot keras dari integrity_events di DB ditambah event dalam panggilan; terima `auto_integrity` hanya bila >= 5 dan ada `grace_warning_shown`, status `auto_submitted`.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Finalisasi Kuis dan tes pgTAP",
+      "details": "Panggil `finalize_attempt`; tulis `rpc_attempt.sql` untuk auto_integrity ditolak/diterima dan durasi spoofing.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-46"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Dispatch game lain ditambahkan pada gelombang 2 (matching, groupsort, whackamole)."
+  ]
+}

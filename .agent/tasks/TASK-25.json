@@ -1,0 +1,33 @@
+{
+  "id": "TASK-25",
+  "title": "app_internal.effective_status dan aturan grace 10 menit",
+  "category": "api-endpoint",
+  "description": "Hitung status efektif sesi saat dibaca sehingga perilaku RPC tidak bergantung pada cron: kedaluwarsa menjadi closed lalu ended, dan penentuan apakah submit masih diterima (FR-SES-04, FR-SES-06, FR-SEC-09).",
+  "acceptanceCriteria": [
+    "Sesi `open` dengan `expires_at <= now()` dianggap `closed` dengan closed_at = expires_at; `now() > expires_at + 10 menit` dianggap `ended`",
+    "Fungsi menyediakan `submit_allowed`: true bila open; bila closed hanya sampai closed_at + 10 menit; false bila ended",
+    "Sesi yang ditutup manual tidak otomatis menjadi `ended` (OQ-08 default); join tetap `SESSION_CLOSED` tetapi submit setelah grace mendapat `SESSION_ENDED`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis app_internal.effective_status",
+      "details": "Fungsi menerima baris sessions dan mengembalikan (status_efektif, closed_at_efektif, submit_allowed) memakai `clock_timestamp()`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP state machine",
+      "details": "`supabase/tests/state_machine.sql` bagian pertama: skenario FR-SES-06 (expires_at 10:00, now 10:01 → join ditolak, peserta mulai 09:55 boleh submit sampai 10:10) dengan waktu disimulasikan lewat argumen/override.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-24"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Gunakan parameter waktu `p_now` opsional agar mudah diuji deterministik.",
+    "Sweeper pg_cron hanya menyimpan hasilnya (task cron)."
+  ]
+}

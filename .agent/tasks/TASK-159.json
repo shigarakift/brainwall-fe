@@ -1,0 +1,40 @@
+{
+  "id": "TASK-159",
+  "title": "Tab Analisis Soal: soal tersulit dan distribusi pengecoh (Should)",
+  "category": "functional",
+  "description": "Laporan akurasi per soal untuk membahas soal yang paling banyak salah (FR-SCO-06).",
+  "acceptanceCriteria": [
+    "Daftar soal terurut dari persentase benar terendah ke tertinggi dengan distribusi opsi dipilih dan rata-rata waktu jawab",
+    "Sesi non-Kuis menampilkan penjelasan bahwa analisis per soal belum tersedia",
+    "Lima kondisi layar; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ItemAnalysisTab",
+      "details": "`src/components/results/ItemAnalysisTab.tsx` memanggil `get_item_analysis` dan menampilkan DataTable/Card.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Visualisasi distribusi",
+      "details": "Batang sederhana CSS dengan ikon + angka (bukan hanya warna).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "30 peserta simulasi: soal tersulit di atas.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-150",
+    "TASK-82",
+    "TASK-56"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Prioritas Should."
+  ]
+}

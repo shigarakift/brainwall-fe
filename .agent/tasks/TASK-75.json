@@ -1,0 +1,38 @@
+{
+  "id": "TASK-75",
+  "title": "Kamus microcopy: error_code ke teks Indonesia dan label CTA baku",
+  "category": "functional",
+  "description": "Satu tempat untuk seluruh pesan error dan label tombol sesuai tone of voice DESIGN §1.3 dan taksonomi error PRD §9.3.",
+  "acceptanceCriteria": [
+    "Setiap `error_code` TECH_SPEC §4.5 memiliki pesan Bahasa Indonesia ramah (siswa) atau ringkas profesional (guru) tanpa istilah teknis",
+    "Konstanta CTA baku: Mulai Bermain, Lanjut, Buat Aktivitas, Simpan Perubahan, Terbitkan Aktivitas, Ekspor CSV",
+    "Istilah dilarang (Kuis/Game sebagai nama entitas, PIN, Token, Kode Room) tidak muncul di kamus"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis kamus error",
+      "details": "`src/lib/microcopy/errors.ts` map ErrorCode → {siswa, guru}; contoh siswa: 'Belum tepat, yuk perhatikan petunjuknya dan lanjut ke soal berikutnya!' untuk umpan balik jawaban.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis konstanta label",
+      "details": "`src/lib/microcopy/labels.ts` berisi CTA baku dan istilah resmi (Aktivitas, Hasil, Kode Aktivitas).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Tes memastikan semua ErrorCode terpetakan dan tidak ada kata terlarang.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-71"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Kode sesi di UI disebut 'Kode Aktivitas' (DESIGN §1.3) walau entitas teknisnya sesi."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "TASK-99",
+  "title": "Duplikasi aktivitas (Should)",
+  "category": "functional",
+  "description": "Tombol Duplikasi memanggil RPC-18 dan membuka salinan draft di Creator Studio (FR-ACT-04).",
+  "acceptanceCriteria": [
+    "Aksi menghasilkan aktivitas baru berjudul 'Salinan - <judul>' berstatus draft dengan konten identik",
+    "Setelah sukses pengguna diarahkan ke `/creator/:id` baru; toast sukses",
+    "Error FORBIDDEN/ACTIVITY_NOT_FOUND ditampilkan sebagai pesan ramah"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tambah aksi duplikasi",
+      "details": "Panggil `rpc('duplicate_activity')` lewat wrapper; tombol loading.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Navigasi dan cache",
+      "details": "Invalidasi daftar; navigate ke creator baru.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Duplikasi dan periksa judul serta status draft.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-96",
+    "TASK-58",
+    "TASK-73"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Prioritas Should."
+  ]
+}

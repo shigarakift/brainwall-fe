@@ -1,0 +1,38 @@
+{
+  "id": "TASK-117",
+  "title": "Panel bagikan sesi: kode besar, tautan, dan salin",
+  "category": "ui-ux",
+  "description": "Tampilkan kode 6 karakter dan tautan `/join/:kode` dengan tombol salin satu ketukan.",
+  "acceptanceCriteria": [
+    "Kode ditampilkan besar (token display) dan tautan memakai `VITE_APP_BASE_URL`; tombol 'Salin Link' menyalin dan menampilkan Toast sukses",
+    "Fallback salin bila Clipboard API tidak tersedia (pilih teks otomatis)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis SharePanel",
+      "details": "`src/features/sessions/SharePanel.tsx` dengan kode, tautan, tombol salin.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis util salin",
+      "details": "`navigator.clipboard.writeText` dengan fallback `execCommand`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Buka sesi lalu salin link: toast muncul dan URL memuat kode yang benar.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-116"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Pesan sebutan: 'Kode Aktivitas' (DESIGN §1.3)."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "TASK-100",
+  "title": "Creator Studio: muat dan simpan aktivitas serta metadata",
+  "category": "functional",
+  "description": "Rute `/creator/new` dan `/creator/:activityId` untuk memilih jenis konten, mengisi judul 3-120 dan deskripsi <= 500, serta menyimpan ke tabel activities (FR-ACT-01).",
+  "acceptanceCriteria": [
+    "Aktivitas baru tersimpan dengan `content_schema_version = 1`, status `draft`, dan muncul di daftar guru",
+    "Judul < 3 atau > 120 karakter dan deskripsi > 500 ditolak inline; tombol Simpan Perubahan menampilkan loading",
+    "Memuat aktivitas milik guru lain menghasilkan halaman tidak ditemukan (RLS 0 baris)",
+    "Lima kondisi layar; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis CreatorPage dan state editor",
+      "details": "`src/features/activities/CreatorPage.tsx` dengan state aktivitas (useReducer) dan loader TanStack Query untuk `/:activityId`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis metadata form",
+      "details": "Pilihan jenis konten (qa/pairs/groups) saat baru (terkunci setelah ada item), judul, deskripsi dengan Zod.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis simpan",
+      "details": "INSERT/UPDATE `activities` dengan `konten`, `pengaturan`, `jenis_konten`; tangani error RLS.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis E2E",
+      "details": "`e2e/creator.spec.ts`: buat aktivitas, simpan, muncul di daftar.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-96",
+    "TASK-77",
+    "TASK-70",
+    "TASK-81"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Area kepemilikan: src/features/* milik Nama B (TECH_SPEC §10.2)."
+  ]
+}

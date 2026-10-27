@@ -1,0 +1,29 @@
+{
+  "id": "TASK-57",
+  "title": "RPC-17 archive_attempt (Should)",
+  "category": "api-endpoint",
+  "description": "Guru menyembunyikan attempt tidak valid dari hasil dan leaderboard tanpa menghapus data (FR-SCO-07, TR-10).",
+  "acceptanceCriteria": [
+    "`archive_attempt(p_attempt_id, p_archived boolean DEFAULT true)` mengisi atau mengosongkan `archived_at` hanya untuk pemilik sesi",
+    "Attempt arsip tidak muncul di get_leaderboard maupun get_session_results dan tidak masuk rata-rata kelas"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis fungsi archive_attempt",
+      "details": "Verifikasi pemilik lewat session; UPDATE `archived_at = CASE WHEN p_archived THEN now() ELSE NULL END`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `leaderboard.sql`: setelah arsip entri hilang dari leaderboard dan hasil.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-50"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": []
+}

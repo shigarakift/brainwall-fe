@@ -1,0 +1,40 @@
+{
+  "id": "TASK-12",
+  "title": "Migrasi 1: ekstensi pgcrypto dan skema app_internal",
+  "category": "data-model",
+  "description": "Buat migrasi `foundation` yang menyiapkan ekstensi dan skema helper non-publik (TECH_SPEC §3.4 urutan 1). Task berikutnya menambah tabel ke berkas migrasi yang sama atau berkas bernomor berurutan.",
+  "acceptanceCriteria": [
+    "Berkas `supabase/migrations/<timestamp>_foundation.sql` ada dan `supabase db reset` berjalan tanpa error",
+    "Ekstensi `pgcrypto` aktif di skema `extensions`",
+    "Skema `app_internal` ada, tidak masuk daftar exposed schemas PostgREST, dan `anon`/`authenticated` tidak memiliki USAGE padanya"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Buat berkas migrasi",
+      "details": "`pnpm exec supabase migration new foundation`. Isi: `CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;` dan `CREATE SCHEMA IF NOT EXISTS app_internal;`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Kunci akses skema internal",
+      "details": "Tambahkan `REVOKE ALL ON SCHEMA app_internal FROM PUBLIC, anon, authenticated;`. Fungsi `SECURITY DEFINER` di skema public tetap dapat memanggil helper karena berjalan sebagai pemilik.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Jalankan `supabase db reset`, lalu `\\dn` untuk memastikan skema ada dan `config.toml` tidak mengekspos `app_internal`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-1",
+    "TASK-8"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Perubahan skema hanya lewat berkas migrasi, tidak lewat dashboard (TECH_SPEC §3.4).",
+    "pg_cron diaktifkan pada migrasi cron (urutan 9)."
+  ]
+}

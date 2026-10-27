@@ -1,0 +1,46 @@
+{
+  "id": "TASK-153",
+  "title": "Tabel hasil siswa: sorting, filter, pagination, dan badge verifikasi",
+  "category": "functional",
+  "description": "Tabel nilai lengkap untuk guru dengan badge transparan tingkat verifikasi (FR-SCO-04, FR-SCO-08).",
+  "acceptanceCriteria": [
+    "Kolom nama asli, nickname, skor mentah, nilai 0-100, durasi, badge verifikasi ('Terverifikasi Penuh (Server)' untuk Kuis; 'Terverifikasi Sebagian (Log Aksi)' dengan tooltip untuk game lain), bobot flag, status",
+    "Dapat diurutkan menurut nama, skor, durasi, dan jumlah flag; pencarian nama; filter Semua/Tuntas/Perlu Bimbingan; pagination 10/25/50 di klien",
+    "Badge 'Perlu Ditinjau' untuk flag reaksi tak wajar, 'Ketat terbatas (iOS)', dan 'IAB' ditampilkan dengan ikon + teks; kolom nama sticky di < 600px; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis ResultsTable",
+      "details": "`src/components/results/ResultsTable.tsx` berbasis DataTable dengan definisi kolom.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis badge dan tooltip",
+      "details": "Komponen `VerificationBadge`, `FlagBadge` dengan teks tooltip penjelas batas kepercayaan game aksi.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis filter dan sorting",
+      "details": "Filter status ketuntasan dan pencarian di klien; sorting terkontrol `aria-sort`.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis E2E",
+      "details": "`e2e/results.spec.ts`: urut skor/nama, badge sebagian untuk Whack-a-Mole, nama sticky di 360px.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-150",
+    "TASK-82",
+    "TASK-78"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Hasil `perlu_ditinjau` dari RPC-03; keputusan akhir ada di guru (FR-INT-05)."
+  ]
+}

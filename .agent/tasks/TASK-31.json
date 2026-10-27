@@ -1,0 +1,38 @@
+{
+  "id": "TASK-31",
+  "title": "app_internal.finalize_attempt (skor_mentah, score_percent, accuracy, durasi server)",
+  "category": "api-endpoint",
+  "description": "Finalisasi attempt dengan durasi otoritatif server dan konversi nilai rapor 0-100 (FR-SCO-02, KEP-05).",
+  "acceptanceCriteria": [
+    "`finalize_attempt` mengisi status (submitted/auto_submitted), skor_mentah, score_percent = round(skor/max x 100, 2) dibatasi 100.00, accuracy_percent, duration_ms = finished_at - started_at, finished_at",
+    "Untuk Kuis skor_mentah = jumlah `attempt_answers.poin`; untuk game lain skor datang dari fungsi skor game",
+    "Attempt yang sudah final tidak dapat difinalisasi ulang"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis finalize_attempt",
+      "details": "Argumen (attempt_id, status, skor opsional, accuracy opsional). Hitung durasi dari `clock_timestamp()` dan `started_at`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Hitung accuracy dan persen",
+      "details": "accuracy_percent = round(item benar / total item x 100, 2); score_percent dibatasi 100.00.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes pgTAP",
+      "details": "Tambah ke `score_quiz.sql`: finalisasi Kuis, finalisasi ganda ditolak, durasi dari server.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-30"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Durasi dari klien hanya dipakai sanity check dugaan_spoofing, bukan skor."
+  ]
+}

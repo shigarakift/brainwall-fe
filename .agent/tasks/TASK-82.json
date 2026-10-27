@@ -1,0 +1,41 @@
+{
+  "id": "TASK-82",
+  "title": "Komponen DataTable dan Pagination",
+  "category": "ui-ux",
+  "description": "Tabel nilai padat dengan baris 48px, Inter tabular, kolom pertama sticky di mobile, dan sorting aksesibel (DESIGN §7.4).",
+  "acceptanceCriteria": [
+    "Tinggi baris dan header 48px, font Inter 14px dengan `tabular-nums`; kolom pertama `position: sticky; left: 0` di < 600px dengan bayangan kanan tipis",
+    "Header kolom dapat diurutkan dengan `aria-sort=ascending|descending`; Pagination memilih 10/25/50 baris dengan target sentuh >= 44px",
+    "Tabel bebas horizontal scroll pada body halaman (scroll hanya di kontainer tabel)",
+    "Tidak ada nilai hex/px/durasi mentah di kode; semua gaya memakai token tokens.css atau utilitas Tailwind (DESIGN §11)",
+    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis DataTable.tsx",
+      "details": "Generik berbasis definisi kolom; sorting terkontrol; sticky first column dengan z-index token.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis Pagination.tsx",
+      "details": "Kontrol halaman, ukuran halaman 10/25/50, label Bahasa Indonesia.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verifikasi",
+      "details": "Uji di 360x800 bahwa nama tetap terlihat saat tabel digeser; jalankan axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-78",
+    "TASK-79"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "Pagination dilakukan di klien karena hasil <= sekitar 200 baris (TECH_SPEC §4.1)."
+  ]
+}

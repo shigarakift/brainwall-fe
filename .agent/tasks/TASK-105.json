@@ -1,0 +1,39 @@
+{
+  "id": "TASK-105",
+  "title": "Creator pairs: editor pasangan kiri-kanan",
+  "category": "ui-ux",
+  "description": "Editor konten `pairs` untuk Matching Pairs: minimal 3 dan maksimal 100 pasang (PRD §7 M3).",
+  "acceptanceCriteria": [
+    "Baris pasangan memiliki Input kiri dan kanan; tambah baris hingga 100 dan hapus baris dengan konfirmasi; minimal 3 untuk terbit",
+    "Sel kosong menampilkan error inline; urutan dapat dipindah; setiap pasang memiliki `pair_id` unik",
+    "Slot gambar kiri/kanan disediakan (aktif bila fitur gambar aktif); Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis PairsEditor",
+      "details": "`src/components/creator/PairsEditor.tsx` dengan daftar baris dan tombol '+ Tambah Pasangan'.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis reducer pasangan",
+      "details": "Aksi tambah, hapus, pindah dengan batas 3-100.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "Buat aktivitas pairs dengan 3 pasangan lalu simpan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-100",
+    "TASK-77"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Batching 6-8 pasang dilakukan di game, bukan editor."
+  ]
+}

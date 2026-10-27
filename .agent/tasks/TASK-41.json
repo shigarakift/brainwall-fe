@@ -1,0 +1,48 @@
+{
+  "id": "TASK-41",
+  "title": "RPC-05 join_session: rate limit, status sesi, dan validasi input",
+  "category": "api-endpoint",
+  "description": "Bagian pertama join_session: rate limit per (kode, device_id) dan plafon per kode, pemeriksaan status sesi, validasi input dan persetujuan privasi (FR-AUTH-04, FR-ID-01, FR-ID-03, FR-SEC-04, FR-SEC-08).",
+  "acceptanceCriteria": [
+    "Argumen: `p_code, p_nama_asli, p_nickname, p_device_id, p_consent, p_capabilities`; `p_capabilities` difilter ke subset `no_fullscreen`, `lingkungan_terbatas`",
+    "10 percobaan per menit per (kode, device_id) dan 200 per menit per kode; terlampaui → `RATE_LIMIT_EXCEEDED`",
+    "Kode tak ada → `SESSION_NOT_FOUND`; efektif closed → `SESSION_CLOSED`; ended → `SESSION_ENDED`",
+    "`nama_asli` 1-60 karakter (wajib bila `wajib_nama_asli`), `nickname` 2-20 karakter setelah trim dan perataan spasi, `p_consent=true`; pelanggaran → `VALIDATION_ERROR` dengan `details.fields`; kata kasar → `PROFANITY_DETECTED`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis kerangka join_session",
+      "details": "Fungsi `public.join_session(...)` mengembalikan envelope. Panggil `hit_rate_limit('join', code||':'||device_id, 10)` dan `hit_rate_limit('join_total', code, 200)`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Periksa status sesi",
+      "details": "Gunakan `effective_status`; petakan ke SESSION_NOT_FOUND/CLOSED/ENDED.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Validasi input",
+      "details": "Trim dan ratakan spasi pada nickname; kumpulkan error per field ke `details.fields`; panggil `contains_profanity` untuk kedua teks; periksa `p_consent`.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Tulis tes pgTAP awal",
+      "details": "`supabase/tests/rpc_join.sql`: rate limit, tiga status sesi, validasi, profanity (FR-ID-03), consent wajib (FR-SEC-08).",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-26",
+    "TASK-28",
+    "TASK-25",
+    "TASK-39"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "`device_id` adalah UUID acak buatan klien, bukan fingerprinting (KEP-04, FR-SEC-07)."
+  ]
+}

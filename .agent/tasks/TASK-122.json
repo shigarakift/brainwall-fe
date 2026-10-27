@@ -1,0 +1,41 @@
+{
+  "id": "TASK-122",
+  "title": "Halaman /join: input kode 6 karakter dan validasi sesi",
+  "category": "functional",
+  "description": "Siswa memasukkan kode atau membuka tautan `/join/:code`; sistem memvalidasi lewat get_session_public (FR-SES-03).",
+  "acceptanceCriteria": [
+    "Input kode otomatis huruf besar, menyaring ke alfabet `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, panjang 6; tautan `/join/:code` mengisi otomatis",
+    "Kode tak terdaftar menampilkan `SESSION_NOT_FOUND` dan sesi tutup `SESSION_CLOSED`/`SESSION_ENDED` dengan pesan Indonesia jelas; spinner validasi ke server",
+    "Entry chunk halaman ini minimal (tanpa game/creator/results); Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis JoinPage",
+      "details": "`src/features/join/JoinPage.tsx`: state kode, panggilan `get_session_public`, kondisi lima layar.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis input kode",
+      "details": "Komponen dengan `inputMode='text'`, `autocapitalize='characters'`, tanpa auto-zoom iOS (16px).",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis E2E",
+      "details": "`e2e/join.spec.ts`: kode salah, sesi closed, tautan langsung; axe.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-86",
+    "TASK-73",
+    "TASK-77",
+    "TASK-75"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Jaga LCP join <= 3,0 detik: komponen minimal dan font di-subset."
+  ]
+}

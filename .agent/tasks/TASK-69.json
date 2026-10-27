@@ -1,0 +1,40 @@
+{
+  "id": "TASK-69",
+  "title": "Validasi environment (Zod) dan klien supabase-js",
+  "category": "setup",
+  "description": "Satu modul untuk membaca variabel VITE_* dengan validasi dan satu klien Supabase yang hanya memakai kunci anon (FR-SEC-02).",
+  "acceptanceCriteria": [
+    "`src/lib/env.ts` memvalidasi VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_APP_BASE_URL, VITE_USE_MOCK dengan Zod dan gagal jelas bila hilang (kecuali pada mode mock)",
+    "`src/lib/supabase/client.ts` mengekspor satu klien dengan sesi Auth tersimpan; tidak ada referensi `service_role` di source",
+    "`pnpm build` lalu `pnpm check:secrets` lulus"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis env.ts",
+      "details": "Parse `import.meta.env` dengan skema Zod; ekspor objek `env` bertipe; `VITE_USE_MOCK` menjadi boolean.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis klien supabase",
+      "details": "`createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } })`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Uji env valid, env tidak lengkap, dan mode mock tanpa URL.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-4",
+    "TASK-8",
+    "TASK-5"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Jangan pernah mengimpor kunci dari berkas selain env Vite."
+  ]
+}

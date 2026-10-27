@@ -1,0 +1,38 @@
+{
+  "id": "TASK-111",
+  "title": "Template CSV bahasa Indonesia (UTF-8 BOM, titik koma)",
+  "category": "functional",
+  "description": "Unduh template untuk qa, pairs, groups yang terbuka rapi di Excel Windows berlokal Indonesia (FR-IMP-01).",
+  "acceptanceCriteria": [
+    "Berkas diawali BOM UTF-8, pemisah `;`, dan berisi baris contoh; qa: `pertanyaan;jawaban_benar;salah_1;salah_2;salah_3;salah_4;salah_5`, pairs: `kiri;kanan`, groups: `grup;item`",
+    "Dibuka di Excel Windows lokal Indonesia, kolom A sampai G terpisah rapi (uji manual terdokumentasi)",
+    "Unit test memverifikasi BOM, pemisah, dan header"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis generator template",
+      "details": "`src/lib/csv/template.ts` mengembalikan string dengan `\\uFEFF` dan CRLF; fungsi `downloadTemplate(jenis)` memakai Blob dan anchor.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Tulis tes Vitest",
+      "details": "`src/lib/csv/template.test.ts`: BOM, delimiter, header tiap jenis.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Uji manual Excel",
+      "details": "Buka ketiga berkas di Excel Windows Indonesia dan catat hasil di QA_PILOT_REPORT.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-2"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Kolom dalam kurung siku di PRD opsional: sel kosong diabaikan sehingga mendukung 2-6 opsi."
+  ]
+}

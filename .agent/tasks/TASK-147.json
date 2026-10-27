@@ -1,0 +1,39 @@
+{
+  "id": "TASK-147",
+  "title": "Buffer event integritas dan pengiriman berkelompok",
+  "category": "security",
+  "description": "Kumpulkan event di memori dan sessionStorage, kirim bersama submit_answer/submit_attempt tanpa heartbeat (PRD §7.8.1 butir 4).",
+  "acceptanceCriteria": [
+    "Event disimpan di memori dan `bw:ev:<attempt_id>`; `drain()` mengambil maksimal 50 event dengan metadata <= 256 byte per event",
+    "Mode Off tidak mengumpulkan event; tidak ada panggilan jaringan khusus integritas",
+    "Event tidak hilang saat refresh dan tidak terkirim dua kali"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Tulis buffer",
+      "details": "`src/lib/integrity/buffer.ts` dengan `push`, `drain(max=50)`, `persist`, `restore`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Sediakan IntegrityProvider",
+      "details": "Isi `IntegrityContext.drain` dengan buffer nyata dan hubungkan detector.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Tulis tes Vitest",
+      "details": "Batas 50, metadata dipangkas, pemulihan dari sessionStorage, Off tidak mengumpulkan.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-145",
+    "TASK-128"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Jenis `reaksi_tak_wajar` dan `dugaan_spoofing` tidak pernah dibuat klien."
+  ]
+}
