@@ -24,7 +24,9 @@ supabase/.temp
 *.dump
 backups/
 
-# Editor directories and files
+HANDOFF.md
+PROGRESS.md
+
 .vscode/*
 !.vscode/extensions.json
 .idea
