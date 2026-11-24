@@ -5,9 +5,9 @@
 
 BEGIN;
 
-SELECT plan(32);
+SELECT plan(34);
 
--- 1. app_internal.validate_content (10 cek) -----------------------------------
+-- 1. app_internal.validate_content (12 cek) -----------------------------------
 SELECT is(
   app_internal.validate_content(
     'qa',
@@ -118,6 +118,30 @@ SELECT is(
   ),
   'ACTIVITY_NOT_READY'::text,
   'validate_content groups menolak total item < 4'
+);
+
+SELECT is(
+  app_internal.validate_content(
+    'qa',
+    '[
+      {"item_id":"q1","opsi":[{"choice_id":"a","teks":"2","is_correct":true},{"choice_id":"b","teks":"3","is_correct":false}]},
+      {"item_id":"q2","pertanyaan":"2+2?","opsi":[{"choice_id":"a","teks":"4","is_correct":true},{"choice_id":"b","teks":"5","is_correct":false}]}
+    ]'::jsonb
+  ),
+  'ACTIVITY_NOT_READY'::text,
+  'validate_content qa menolak soal tanpa key pertanyaan'
+);
+
+SELECT is(
+  app_internal.validate_content(
+    'groups',
+    '[
+      {"group_id":"g1","items":[{"item_id":"i1","teks":"Apel"},{"item_id":"i2","teks":"Jeruk"}]},
+      {"group_id":"g2","nama_grup":"Sayur","items":[{"item_id":"i3","teks":"Bayam"},{"item_id":"i4","teks":"Wortel"}]}
+    ]'::jsonb
+  ),
+  'ACTIVITY_NOT_READY'::text,
+  'validate_content groups menolak grup tanpa key nama_grup'
 );
 
 -- 2. app_internal.validate_settings (7 cek) -----------------------------------

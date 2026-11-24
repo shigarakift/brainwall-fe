@@ -35,7 +35,7 @@ DECLARE
   v_has_kiri boolean;
   v_has_kanan boolean;
 BEGIN
-  IF p_konten IS NULL OR jsonb_typeof(p_konten) <> 'array' THEN
+  IF p_konten IS NULL OR jsonb_typeof(p_konten) IS DISTINCT FROM 'array' THEN
     RETURN 'ACTIVITY_NOT_READY';
   END IF;
   v_n := jsonb_array_length(p_konten);
@@ -44,41 +44,41 @@ BEGIN
     IF v_n < 2 OR v_n > 100 THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
     FOR v_soal IN SELECT * FROM jsonb_array_elements(p_konten) LOOP
-      IF jsonb_typeof(v_soal) <> 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_soal) IS DISTINCT FROM 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
       -- item_id wajib string non-kosong dan unik
-      IF jsonb_typeof(v_soal->'item_id') <> 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_soal->'item_id') IS DISTINCT FROM 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_id := btrim(v_soal->>'item_id');
-      IF v_id = '' OR v_id = ANY (v_seen_items) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF v_id IS NULL OR v_id = '' OR v_id = ANY (v_seen_items) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_seen_items := array_append(v_seen_items, v_id);
 
       -- pertanyaan wajib string non-kosong
-      IF jsonb_typeof(v_soal->'pertanyaan') <> 'string'
+      IF jsonb_typeof(v_soal->'pertanyaan') IS DISTINCT FROM 'string'
          OR btrim(v_soal->>'pertanyaan') = '' THEN
         RETURN 'ACTIVITY_NOT_READY';
       END IF;
 
       -- opsi wajib array 2..6 dengan tepat 1 is_correct = true
-      IF jsonb_typeof(v_soal->'opsi') <> 'array' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_soal->'opsi') IS DISTINCT FROM 'array' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_nopsi := jsonb_array_length(v_soal->'opsi');
       IF v_nopsi < 2 OR v_nopsi > 6 THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
       v_seen_choices := ARRAY[]::text[];
       v_nbenar := 0;
       FOR v_opsi IN SELECT * FROM jsonb_array_elements(v_soal->'opsi') LOOP
-        IF jsonb_typeof(v_opsi) <> 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF jsonb_typeof(v_opsi) IS DISTINCT FROM 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
-        IF jsonb_typeof(v_opsi->'choice_id') <> 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF jsonb_typeof(v_opsi->'choice_id') IS DISTINCT FROM 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
         v_id := btrim(v_opsi->>'choice_id');
-        IF v_id = '' OR v_id = ANY (v_seen_choices) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF v_id IS NULL OR v_id = '' OR v_id = ANY (v_seen_choices) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
         v_seen_choices := array_append(v_seen_choices, v_id);
 
-        IF jsonb_typeof(v_opsi->'teks') <> 'string'
+        IF jsonb_typeof(v_opsi->'teks') IS DISTINCT FROM 'string'
            OR btrim(v_opsi->>'teks') = '' THEN
           RETURN 'ACTIVITY_NOT_READY';
         END IF;
 
-        IF jsonb_typeof(v_opsi->'is_correct') <> 'boolean' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF jsonb_typeof(v_opsi->'is_correct') IS DISTINCT FROM 'boolean' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
         IF (v_opsi->>'is_correct') = 'true' THEN
           v_nbenar := v_nbenar + 1;
         END IF;
@@ -91,21 +91,25 @@ BEGIN
     IF v_n < 3 OR v_n > 100 THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
     FOR v_pair IN SELECT * FROM jsonb_array_elements(p_konten) LOOP
-      IF jsonb_typeof(v_pair) <> 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_pair) IS DISTINCT FROM 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
-      IF jsonb_typeof(v_pair->'pair_id') <> 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_pair->'pair_id') IS DISTINCT FROM 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_id := btrim(v_pair->>'pair_id');
-      IF v_id = '' OR v_id = ANY (v_seen_pairs) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF v_id IS NULL OR v_id = '' OR v_id = ANY (v_seen_pairs) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_seen_pairs := array_append(v_seen_pairs, v_id);
 
-      v_has_kiri :=
+      v_has_kiri := COALESCE(
         (jsonb_typeof(v_pair->'kiri_teks') = 'string' AND btrim(v_pair->>'kiri_teks') <> '')
-        OR (jsonb_typeof(v_pair->'kiri_gambar_url') = 'string' AND btrim(v_pair->>'kiri_gambar_url') <> '');
-      v_has_kanan :=
+        OR (jsonb_typeof(v_pair->'kiri_gambar_url') = 'string' AND btrim(v_pair->>'kiri_gambar_url') <> ''),
+        false
+      );
+      v_has_kanan := COALESCE(
         (jsonb_typeof(v_pair->'kanan_teks') = 'string' AND btrim(v_pair->>'kanan_teks') <> '')
-        OR (jsonb_typeof(v_pair->'kanan_gambar_url') = 'string' AND btrim(v_pair->>'kanan_gambar_url') <> '');
+        OR (jsonb_typeof(v_pair->'kanan_gambar_url') = 'string' AND btrim(v_pair->>'kanan_gambar_url') <> ''),
+        false
+      );
 
-      IF NOT v_has_kiri OR NOT v_has_kanan THEN
+      IF v_has_kiri IS NOT TRUE OR v_has_kanan IS NOT TRUE THEN
         RETURN 'ACTIVITY_NOT_READY';
       END IF;
     END LOOP;
@@ -115,29 +119,29 @@ BEGIN
     IF v_n < 2 OR v_n > 6 THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
     FOR v_grup IN SELECT * FROM jsonb_array_elements(p_konten) LOOP
-      IF jsonb_typeof(v_grup) <> 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_grup) IS DISTINCT FROM 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
-      IF jsonb_typeof(v_grup->'group_id') <> 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_grup->'group_id') IS DISTINCT FROM 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_id := btrim(v_grup->>'group_id');
-      IF v_id = '' OR v_id = ANY (v_seen_groups) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF v_id IS NULL OR v_id = '' OR v_id = ANY (v_seen_groups) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
       v_seen_groups := array_append(v_seen_groups, v_id);
 
-      IF jsonb_typeof(v_grup->'nama_grup') <> 'string'
+      IF jsonb_typeof(v_grup->'nama_grup') IS DISTINCT FROM 'string'
          OR btrim(v_grup->>'nama_grup') = '' THEN
         RETURN 'ACTIVITY_NOT_READY';
       END IF;
 
-      IF jsonb_typeof(v_grup->'items') <> 'array' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+      IF jsonb_typeof(v_grup->'items') IS DISTINCT FROM 'array' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
       FOR v_item IN SELECT * FROM jsonb_array_elements(v_grup->'items') LOOP
-        IF jsonb_typeof(v_item) <> 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF jsonb_typeof(v_item) IS DISTINCT FROM 'object' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
 
-        IF jsonb_typeof(v_item->'item_id') <> 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF jsonb_typeof(v_item->'item_id') IS DISTINCT FROM 'string' THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
         v_id := btrim(v_item->>'item_id');
-        IF v_id = '' OR v_id = ANY (v_seen_items) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
+        IF v_id IS NULL OR v_id = '' OR v_id = ANY (v_seen_items) THEN RETURN 'ACTIVITY_NOT_READY'; END IF;
         v_seen_items := array_append(v_seen_items, v_id);
 
-        IF jsonb_typeof(v_item->'teks') <> 'string'
+        IF jsonb_typeof(v_item->'teks') IS DISTINCT FROM 'string'
            OR btrim(v_item->>'teks') = '' THEN
           RETURN 'ACTIVITY_NOT_READY';
         END IF;
