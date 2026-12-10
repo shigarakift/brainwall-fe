@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main, development]
   push:
-    branches: [main, development, 'dev/**']
+    branches: [main, development]
 
 concurrency:
   group: frontend-ci-${{ github.ref }}
