@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25.85" height="38.85" viewBox="0 0 25.85 38.85" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lightning">
+<path id="Vector" opacity="0.45" d="M8.65 1.95H21.85L15.95 16.05H25.85L7.65 38.85L10.75 22.65H2.65L8.65 1.95Z" fill="#D97A13"/>
+<path id="Vector_2" d="M7.35 0.35H20.45L21.25 2.05L15.55 13.65H24.35L25.15 15.55L6.55 37.25L5.85 35.05L8.85 20.05H1.05L0.350002 18.35L7.35 0.35Z" fill="#EAA027"/>
+<path id="Vector_3" d="M7.35 0.35H20.45L14.15 13.65H24.35L5.85 35.05L9.45 18.35H0.350002L7.35 0.35Z" fill="url(#paint0_linear_0_129)" stroke-width="0.7" stroke-linejoin="round" stroke="#FFE99A"/>
+<path id="Vector_4" d="M7.35 0.35H20.45L18.95 1.95H8.45L2.55 16.85L0.350002 18.35L7.35 0.35Z" fill="#FFFBD0"/>
+<path id="Vector_5" d="M14.15 13.65H24.35L21.25 15.55H13.15L14.15 13.65Z" fill="#FFF3A6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_129" x1="5.35" y1="-0.45" x2="20.35" y2="33.55" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF9BA"/>
+<stop offset="0.43" stop-color="#FFF18C"/>
+<stop offset="1" stop-color="#FFD15A"/>
+</linearGradient>
+</defs>
+</svg>
