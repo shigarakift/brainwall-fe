@@ -1,0 +1,68 @@
+:root {
+  /* Fonts */
+  --bw-font-display: 'Quicksand Variable', 'Quicksand', sans-serif;
+  --bw-font-sans: 'Quicksand Variable', 'Quicksand', sans-serif;
+  --bw-font-jakarta: 'Quicksand Variable', 'Quicksand', sans-serif;
+  --bw-font-inter: 'Quicksand Variable', 'Quicksand', sans-serif;
+
+  /* Brand Palette (Extracted from Figma) */
+  --bw-brand: #246bfd;
+  --bw-brand-bright: #2866ff;
+  --bw-brand-dash: #2d64ff;
+  --bw-brand-hover: #1b58db;
+  --bw-brand-tint: #edf3ff;
+  --bw-brand-tint-soft: #e8f1ff;
+  --bw-brand-border: #c9d9f8;
+
+  /* Ink / Text Colors */
+  --bw-ink: #062377;
+  --bw-ink-dash: #172977;
+  --bw-ink-auth: #082976;
+  --bw-ink-404: #17365d;
+  --bw-ink-secondary: #526580;
+  --bw-ink-muted: #71829e;
+  --bw-ink-dash-muted: #8197bd;
+
+  /* Surfaces & Backgrounds */
+  --bw-surface: #ffffff;
+  --bw-bg-landing: #f9f9f9;
+  --bw-bg-dash: #f7f7fc;
+  --bw-bg-panel: #f8fbff;
+  --bw-bg-404: #f7faff;
+  --bw-bg-footer: #edf3ff;
+
+  /* Borders */
+  --bw-border-subtle: #e5ebf5;
+  --bw-border-dash: #e0e4f2;
+  --bw-border-soft: #e6ecf6;
+
+  /* Semantic Status */
+  --bw-success: #27beab;
+  --bw-success-bg: #def7f0;
+  --bw-danger: #ff4263;
+  --bw-danger-bg: #fff0f3;
+
+  /* Radii */
+  --bw-radius-sm: 8px;
+  --bw-radius-md: 12px;
+  --bw-radius-lg: 16px;
+  --bw-radius-xl: 24px;
+  --bw-radius-2xl: 29px;
+
+  /* Shadows */
+  --bw-shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 3px 6px 1px rgba(0, 0, 0, 0.05);
+  --bw-shadow-soft: 0 5px 6px rgba(17, 56, 117, 0.07);
+  --bw-shadow-auth: 0 10px 30px rgba(143, 199, 238, 0.14);
+  --bw-shadow-float: 0 6.84px 9.57px rgba(10, 33, 89, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

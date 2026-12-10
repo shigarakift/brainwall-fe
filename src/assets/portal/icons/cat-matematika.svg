@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16.000" height="16.000" viewBox="0 0 16.000 16.000" fill="none">
+  <path d="M1.333 0.000 L9.333 0.000 C10.070 0.000 10.667 0.597 10.667 1.333 L10.667 12.000 C10.667 12.736 10.070 13.333 9.333 13.333 L1.333 13.333 C0.597 13.333 0.000 12.736 0.000 12.000 L0.000 1.333 C0.000 0.597 0.597 0.000 1.333 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.667,1.333)"/>
+  <path d="M0.000 0.000 L5.333 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,4.000)"/>
+  <path d="M0.000 0.000 L0.000 2.667" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(10.667,9.333)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(10.667,6.667)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.000,6.667)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,6.667)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.000,9.333)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,9.333)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.000,12.000)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#246bfd" stroke-width="2.000" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,12.000)"/>
+</svg>

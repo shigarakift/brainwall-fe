@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="79" height="79" viewBox="0 0 79 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Container" filter="url(#filter0_d_0_90)">
+<path d="M12 22C12 14.268 18.268 8 26 8H53C60.732 8 67 14.268 67 22V49C67 56.732 60.732 63 53 63H26C18.268 63 12 56.732 12 49V22Z" fill="#246BFD" shape-rendering="crispEdges"/>
+<path id="Vector" d="M31.6192 38.4445V37.4559L31.8986 37.3197L39.5 41.0154L57 32.5077L39.5 24L22 32.5077L29.9508 36.3725C29.9054 36.4967 29.8813 36.6286 29.8797 36.7619V37.5989L28.4913 36.9241V39.7841C28.4913 40.631 28.7054 41.3912 29.0729 42.0747V48.433C29.0729 50.5223 32.4271 50.5223 32.4271 48.433V44.9935C38.7574 47.978 50.5081 46.2465 50.5081 39.7835V36.9235L39.5 42.2752L31.6192 38.4445ZM31.8438 48.4336C31.8438 48.6546 31.7084 48.8533 31.4949 48.9933V41.1454L31.38 41.2284V49.0607L31.0358 49.1728V41.3714L30.9221 41.3931V49.1907H30.5779V41.3931L30.463 41.3714V49.1734L30.12 49.0614V41.2284L30.0051 41.1454V48.9933C29.7922 48.8527 29.6562 48.6546 29.6562 48.4336V41.0154C29.6562 40.306 29.9992 39.7142 30.463 39.5353V36.7619C30.463 36.5731 30.5517 36.4319 30.6736 36.3731L39.4236 32.1183C39.4535 32.1032 39.4861 32.0949 39.5193 32.0942C39.7981 32.0942 39.8891 32.7442 39.5764 32.8965L31.0358 37.0479V39.5353C31.5002 39.7129 31.8438 40.3048 31.8438 41.0154V48.4336Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_90" x="0" y="0" width="79" height="79" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_90"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_90" result="shape"/>
+</filter>
+</defs>
+</svg>

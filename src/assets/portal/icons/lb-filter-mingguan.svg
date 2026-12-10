@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16.000" height="16.000" viewBox="0 0 16.000 16.000" fill="none">
+  <path d="M0.000 0.000 L0.000 2.667" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,1.333)"/>
+  <path d="M0.000 0.000 L0.000 2.667" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(10.667,1.333)"/>
+  <path d="M1.333 0.000 L10.667 0.000 C11.403 0.000 12.000 0.597 12.000 1.333 L12.000 10.667 C12.000 11.403 11.403 12.000 10.667 12.000 L1.333 12.000 C0.597 12.000 0.000 11.403 0.000 10.667 L0.000 1.333 C0.000 0.597 0.597 0.000 1.333 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.000,2.667)"/>
+  <path d="M0.000 0.000 L12.000 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.000,6.667)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,9.333)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.000,9.333)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(10.667,9.333)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.333,12.000)"/>
+  <path d="M0.000 0.000 L0.007 0.000" fill="none" stroke="#8197bd" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.000,12.000)"/>
+</svg>

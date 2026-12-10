@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34.000" height="34.000" viewBox="0 0 34.000 34.000" fill="none">
+  <defs>
+  <linearGradient id="grad_8669" x1="0.000" y1="0.000" x2="0.400" y2="1.000" gradientUnits="objectBoundingBox"><stop offset="0.0%" stop-color="#6297ff" stop-opacity="1.000"/><stop offset="100.0%" stop-color="#1756ff" stop-opacity="1.000"/></linearGradient>
+</defs>
+  <path d="M28.000 14.000 C28.000 21.732 21.732 28.000 14.000 28.000 C6.268 28.000 0.000 21.732 0.000 14.000 C0.000 6.268 6.268 0.000 14.000 0.000 C21.732 0.000 28.000 6.268 28.000 14.000" fill="url(#grad_8669)" stroke="#c9dbff" stroke-width="1.500" stroke-linecap="butt" stroke-linejoin="miter" transform="translate(2.000,4.000)"/>
+  <path d="M18.800 9.400 C18.800 14.591 14.591 18.800 9.400 18.800 C4.209 18.800 0.000 14.591 0.000 9.400 C0.000 4.209 4.209 0.000 9.400 0.000 C14.591 0.000 18.800 4.209 18.800 9.400" fill="none" stroke="#ffffff" stroke-width="1.500" stroke-linecap="butt" stroke-linejoin="miter" transform="translate(6.600,8.600)"/>
+  <path d="M9.400 4.700 C9.400 7.296 7.296 9.400 4.700 9.400 C2.104 9.400 0.000 7.296 0.000 4.700 C0.000 2.104 2.104 0.000 4.700 0.000 C7.296 0.000 9.400 2.104 9.400 4.700" fill="none" stroke="#ffffff" stroke-width="1.500" stroke-linecap="butt" stroke-linejoin="miter" transform="translate(11.300,13.300)"/>
+</svg>
