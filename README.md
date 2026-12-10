@@ -109,4 +109,62 @@ brainwall/
    - `pnpm typecheck`, `pnpm lint`, dan `pnpm build` lolos tanpa error.
    - `pnpm run test:db` lolos jika ada perubahan pada folder `supabase/`.
 
-> *Catatan: Bagian alur branch kerja tim (`main` / `development` / branch fitur atau personal) akan dilengkapi setelah kesepakatan tim difinalisasi.*
+---
+
+## Alur Git & Branching Tim
+
+### Branch Utama (Terkunci — Dilarang Push Langsung)
+
+- **`main`** — Khusus kode **production / siap server**. Hanya menerima Pull Request dari `development` (atau `hotfix/*` saat darurat).
+- **`development`** — Branch **integrasi / staging** tempat menggabungkan seluruh pekerjaan tim sebelum naik ke `main`.
+
+Keduanya dilindungi **Branch Protection**: wajib lewat Pull Request, minimal **1 approval** (bukan pembuat PR), persetujuan **Code Owners** (`.github/CODEOWNERS`), serta lolos kedua CI (**Lint, Typecheck & Build** dan **pgTAP Database Tests**).
+
+### Konvensi Penamaan Branch Kerja
+
+Setiap tugas/fitur dikerjakan di **branch sementara** yang dibuat dari `development` terbaru dan **otomatis terhapus** setelah di-merge:
+
+| Pola | Kegunaan | Contoh |
+| :--- | :--- | :--- |
+| `feat/<area>-<deskripsi>` | Fitur baru (`fe`, `db`, `rpc`, `e2e`) | `feat/fe-quiz-page`, `feat/db-leaderboard-rpc` |
+| `fix/<area>-<deskripsi>` | Perbaikan bug | `fix/fe-login-redirect`, `fix/db-scoring-rls` |
+| `chore/<deskripsi>` | Konfigurasi, dependency, tooling, CI | `chore/ci-cache-tuning` |
+| `docs/<deskripsi>` | Perubahan dokumentasi | `docs/git-workflow-rules` |
+| `hotfix/<deskripsi>` | Perbaikan darurat langsung dari `main` | `hotfix/rpc-join-session` |
+
+### Alur Kerja Harian
+
+```bash
+# 1. Selalu mulai dari branch development terbaru
+git checkout development
+git pull origin development
+
+# 2. Buat branch baru untuk 1 task/fitur
+git checkout -b feat/fe-nama-fitur
+
+# 3. Kerjakan perubahan lalu commit (Conventional Commits)
+git add <file-yang-diubah>
+git commit -m "feat(fe): add quiz result summary card"
+
+# 4. Pastikan build & check lokal lolos sebelum push
+pnpm run lint
+pnpm run typecheck
+pnpm run build
+# (Jika menyentuh folder supabase/, wajib jalankan: pnpm run test:db)
+
+# 5. Push branch fitur lalu buka Pull Request ke `development` di GitHub
+git push -u origin feat/fe-nama-fitur
+```
+
+### Aturan Merge Pull Request
+
+- **Branch fitur → `development`**: gunakan **Squash and merge** agar histori `development` rapi per fitur (branch fitur otomatis terhapus setelah merge).
+- **`development` → `main` (rilis)**: gunakan **Create a merge commit** *(jangan squash)* agar histori sinkronisasi `development` dan `main` tidak memicu konflik berulang.
+
+### Pembagian Area Review (`.github/CODEOWNERS`)
+
+- **Backend, Database & CI/Config** (`/supabase/`, `/.github/`, config root): **Bagas (`@shigarakift`)**
+- **Frontend & UI/UX** (`/src/components/`, `/src/pages/`, `/src/features/`, `/src/styles/`, `/src/games/`, `design.md`): **Padli (`@IamFyhys`)**
+- **Full-stack & Integrasi** (`/src/lib/`, `/src/games/whackamole/`, `/e2e/`, `/scripts/`, `vercel.json`, `PRD.md`): **Fahmi (`@digitaldeveloperinfo`)**
+- **Kontrak RPC & `TECH_SPEC.md`**: **Bagas & Fahmi**
+
