@@ -109,4 +109,4 @@ brainwall/
    - `pnpm typecheck`, `pnpm lint`, dan `pnpm build` lolos tanpa error.
    - `pnpm run test:db` lolos jika ada perubahan pada folder `supabase/`.
 
-> *Catatan: Bagian alur branch kerja tim (`main` / `develop` / branch fitur atau personal) akan dilengkapi setelah kesepakatan tim difinalisasi.*
+> *Catatan: Bagian alur branch kerja tim (`main` / `development` / branch fitur atau personal) akan dilengkapi setelah kesepakatan tim difinalisasi.*

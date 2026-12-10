@@ -3,9 +3,9 @@ name: DB Migrations & pgTAP Tests
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, develop]
+    branches: [main, development]
   push:
-    branches: [main, develop, "dev/**"]
+    branches: [main, development, "dev/**"]
     paths:
       - "supabase/**"
       - ".github/workflows/db-test.yml"
