@@ -11,11 +11,17 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+
+# Test & coverage outputs
+coverage/
+playwright-report/
+test-results/
 
 # Environment (JANGAN commit kunci apa pun)
-.env.local
-.env*.local
 .env
+.env.*
+!.env.example
 
 # Supabase CLI (berisi link project & token)
 supabase/.temp
@@ -24,6 +30,12 @@ supabase/.temp
 *.dump
 backups/
 
+# File desain biner mentah (jangan commit ke repo)
+*.figcraft
+*.fig
+*.psd
+*.sketch
+
 HANDOFF.md
 PROGRESS.md
 
@@ -31,6 +43,7 @@ PROGRESS.md
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj

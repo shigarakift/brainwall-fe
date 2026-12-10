@@ -1,0 +1,61 @@
+# Code Owners Brainwall
+# Mengacu pada pembagian peran & area kepemilikan di TECH_SPEC.md (§10.1 - §10.2)
+# Catatan: di GitHub CODEOWNERS, aturan yang lebih bawah menimpa aturan di atasnya.
+#
+# Tim:
+# - @shigarakift          (Bagas) : Backend / Database Migration Owner & CI/Infra
+# - @IamFyhys             (Padli) : Frontend + UI/UX
+# - @digitaldeveloperinfo (Fahmi) : Full-stack / Integrator
+
+# =============================================================================
+# 1. Backend, Database & Keamanan Server (wajib review Bagas)
+# =============================================================================
+/supabase/                  @shigarakift
+/.github/                   @shigarakift
+/.gitignore                 @shigarakift
+/.editorconfig              @shigarakift
+/.nvmrc                     @shigarakift
+/.prettierrc                @shigarakift
+/.prettierignore            @shigarakift
+/eslint.config.js           @shigarakift
+/package.json               @shigarakift
+/pnpm-lock.yaml             @shigarakift
+/tsconfig.json              @shigarakift
+/tsconfig.app.json          @shigarakift
+/tsconfig.node.json         @shigarakift
+/vite.config.ts             @shigarakift
+
+# =============================================================================
+# 2. Frontend & UI/UX (wajib review Padli)
+# =============================================================================
+/src/assets/                @IamFyhys
+/src/components/            @IamFyhys
+/src/features/              @IamFyhys
+/src/pages/                 @IamFyhys
+/src/routes/                @IamFyhys
+/src/styles/                @IamFyhys
+/src/games/                 @IamFyhys
+/tailwind.config.ts         @IamFyhys
+/postcss.config.js          @IamFyhys
+/design.md                  @IamFyhys
+/docs/DESIGN.md             @IamFyhys
+
+# =============================================================================
+# 3. Full-stack, Integrasi, Testing E2E & Deploy (wajib review Fahmi)
+#    (ditempatkan setelah /src/games/ agar /src/games/whackamole/ menimpa aturan di atas)
+# =============================================================================
+/src/games/whackamole/      @digitaldeveloperinfo
+/src/lib/                   @digitaldeveloperinfo
+/e2e/                       @digitaldeveloperinfo
+/scripts/                   @digitaldeveloperinfo
+/vercel.json                @digitaldeveloperinfo
+/PRD.md                     @digitaldeveloperinfo
+/docs/PRD.md                @digitaldeveloperinfo
+/SUMMARY.md                 @digitaldeveloperinfo
+
+# =============================================================================
+# 4. Kontrak RPC & Spesifikasi Teknis Bersama (Bagas & Fahmi)
+# =============================================================================
+/src/lib/rpc/               @digitaldeveloperinfo @shigarakift
+/TECH_SPEC.md               @shigarakift @digitaldeveloperinfo
+/docs/TECH_SPEC.md          @shigarakift @digitaldeveloperinfo

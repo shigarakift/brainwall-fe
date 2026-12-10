@@ -1,75 +1,112 @@
-# React + TypeScript + Vite
+# Brainwall
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Platform kuis dan permainan edukasi interaktif untuk guru dan siswa.  
+Dibangun sebagai SPA statis (**React + TypeScript + Vite**) yang terhubung langsung ke **Supabase** (PostgreSQL 15+, Auth, Storage) melalui `supabase-js`, dengan seluruh logika server otoritatif berada di **PL/pgSQL `SECURITY DEFINER` RPC** yang dilindungi **Row Level Security (RLS)**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Prasyarat
 
-## React Compiler
+- **Node.js `24.x`** (lihat [.nvmrc](.nvmrc), constraint `>=24 <25` di `package.json`)
+- **pnpm `9.15.9`** (repo ini mengunci package manager melalui `only-allow pnpm`; jangan gunakan `npm install` atau `yarn`)
+- **Docker** *(opsional, wajib hanya jika ingin menjalankan Supabase lokal dan tes database `pgTAP`)*
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Setup Lokal Cepat
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. **Siapkan environment lokal**
+   Salin `.env.example` menjadi `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Isi variabel di `.env.local`:
+   - `VITE_SUPABASE_URL` — URL project Supabase (dev/staging atau lokal)
+   - `VITE_SUPABASE_ANON_KEY` — anon/public key Supabase
+   - `VITE_APP_BASE_URL` — default `http://localhost:5173`
+   - `VITE_USE_MOCK` — set `true` jika ingin mengerjakan UI dengan data mock tanpa koneksi Supabase
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. **Jalankan dev server**
+   ```bash
+   pnpm dev
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## Database Lokal & Testing (`supabase/`)
+
+Untuk mengerjakan atau menguji migrasi, RLS, dan RPC secara lokal (memerlukan Docker berjalan):
+
+```bash
+# Menyalakan instance Supabase lokal & menerapkan semua migrasi
+pnpm exec supabase start
+
+# Menjalankan seluruh unit test pgTAP di supabase/tests/
+pnpm run test:db
+
+# Menghentikan instance Supabase lokal
+pnpm exec supabase stop
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Daftar Perintah
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Perintah | Fungsi |
+| :--- | :--- |
+| `pnpm dev` | Menjalankan Vite dev server |
+| `pnpm build` | Type-check (`tsc -b`) dan build production |
+| `pnpm preview` | Menjalankan preview hasil build lokal |
+| `pnpm typecheck` | Mengecek tipe TypeScript tanpa menghasilkan output build |
+| `pnpm lint` | Menjalankan ESLint |
+| `pnpm format` | Memformat kode dengan Prettier |
+| `pnpm format:check` | Mengecek format kode tanpa mengubah file |
+| `pnpm test` | Menjalankan unit test frontend (Vitest) |
+| `pnpm test:watch` | Menjalankan Vitest dalam mode watch |
+| `pnpm test:db` | Menjalankan pgTAP database tests |
+| `pnpm e2e` | Menjalankan end-to-end tests (Playwright) |
 
+---
+
+## Struktur Proyek
+
+```text
+brainwall/
+├── .github/workflows/     # CI GitHub Actions (pgTAP DB tests, dll.)
+├── public/                # Aset publik statis
+├── src/                   # Kode aplikasi frontend (React + TypeScript)
+├── supabase/
+│   ├── config.toml        # Konfigurasi Supabase CLI lokal
+│   ├── migrations/        # SQL migrations (tabel, RLS, fungsi internal, RPC)
+│   ├── rollback/          # Script rollback per migrasi
+│   ├── tests/             # Test suite pgTAP
+│   └── seed.sql           # Data seed lokal
+├── .env.example           # Template environment variables
+├── TECH_SPEC.md           # Spesifikasi teknis & arsitektur sistem
+└── package.json
 ```
+
+---
+
+## Aturan Kerja Tim & Keamanan Repo
+
+1. **Jangan pernah commit secret atau `.env`**  
+   Repositori ini bersifat **Public**. Hanya `VITE_SUPABASE_ANON_KEY` yang boleh dipakai di klien. **Jangan pernah** menaruh `SUPABASE_SERVICE_ROLE_KEY` di kode frontend, `.env.example`, log, atau riwayat Git.
+2. **Jangan copy-paste menimpa root folder proyek**  
+   Selalu kerjakan perubahan di dalam branch Git yang sudah sinkron. Menimpa folder root secara manual berisiko menghapus folder `supabase/`, `.github/`, dan konfigurasi linter/formatter tim.
+3. **Aturan migrasi database (`supabase/migrations/`)**  
+   - Jangan mengubah file migrasi lama yang sudah masuk ke branch utama atau sudah diterapkan ke server; selalu buat file migrasi baru untuk revisi.
+   - Setiap perubahan di `supabase/` wajib lolos `pnpm run test:db` dan di-review PIC Backend/DB sebelum di-merge.
+4. **Jangan commit file biner desain mentah atau cache build**  
+   File seperti `*.figcraft`, `*.psd`, `*.tsbuildinfo`, dan hasil test/coverage sudah diabaikan di `.gitignore` — jangan dipaksa masuk dengan `git add -f`.
+5. **Checklist wajib sebelum membuka Pull Request**  
+   - Sudah sinkron dengan branch target terbaru.
+   - `pnpm typecheck`, `pnpm lint`, dan `pnpm build` lolos tanpa error.
+   - `pnpm run test:db` lolos jika ada perubahan pada folder `supabase/`.
+
+> *Catatan: Bagian alur branch kerja tim (`main` / `develop` / branch fitur atau personal) akan dilengkapi setelah kesepakatan tim difinalisasi.*
