@@ -34,7 +34,7 @@ VALUES
     '72000000-0000-0000-0000-000000000001',
     '71000000-0000-0000-0000-000000000001',
     '70000000-0000-0000-0000-000000000001',
-    'OPEN23',
+    'APEN23',
     'quiz',
     'open',
     'standar',
@@ -47,7 +47,7 @@ VALUES
     '72000000-0000-0000-0000-000000000002',
     '71000000-0000-0000-0000-000000000001',
     '70000000-0000-0000-0000-000000000001',
-    'CLSD23',
+    'CTUP23',
     'matching',
     'closed',
     'off',
@@ -173,14 +173,14 @@ DECLARE
   v_reuse jsonb;
 BEGIN
   SET LOCAL ROLE anon;
-  v_open      := public.get_session_public('OPEN23');
-  v_norm      := public.get_session_public('  open23  ');
-  v_nope      := public.get_session_public('NOPE99');
+  v_open      := public.get_session_public('APEN23');
+  v_norm      := public.get_session_public('  apen23  ');
+  v_nope      := public.get_session_public('NAPE99');
   v_empty     := public.get_session_public('   ');
   v_null      := public.get_session_public(NULL);
   v_short     := public.get_session_public('ABC');
-  v_long      := public.get_session_public('OPEN2399');
-  v_closed    := public.get_session_public('CLSD23');
+  v_long      := public.get_session_public('APEN2399');
+  v_closed    := public.get_session_public('CTUP23');
   v_ended     := public.get_session_public('ENDD23');
   v_exp_grace := public.get_session_public('EXPGR2');
   v_exp_past  := public.get_session_public('EXPPD2');
