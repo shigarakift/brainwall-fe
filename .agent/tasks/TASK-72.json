@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis skema payload game",
       "details": "Ikuti tabel TECH_SPEC §4.4 untuk setiap game; `taps[{item_id,choice_id,spawn_t,hit_t}]`, `flips[{left,right,t}]`, `placements[{item_id,group_id,t}]`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis skema respons RPC",
       "details": "Respons sesuai Bagian 4.3: submit_answer (`is_correct, poin, correct_choice_id, finished, next, summary`), submit_attempt, leaderboard (tanpa nama_asli).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Pastikan skema leaderboard menolak field `nama_asli` dan fixture contoh lolos.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

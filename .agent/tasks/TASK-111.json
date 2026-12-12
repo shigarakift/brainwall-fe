@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis generator template",
       "details": "`src/lib/csv/template.ts` mengembalikan string dengan `\\uFEFF` dan CRLF; fungsi `downloadTemplate(jenis)` memakai Blob dan anchor.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes Vitest",
       "details": "`src/lib/csv/template.test.ts`: BOM, delimiter, header tiap jenis.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,

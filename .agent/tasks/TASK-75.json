@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis kamus error",
       "details": "`src/lib/microcopy/errors.ts` map ErrorCode → {siswa, guru}; contoh siswa: 'Belum tepat, yuk perhatikan petunjuknya dan lanjut ke soal berikutnya!' untuk umpan balik jawaban.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis konstanta label",
       "details": "`src/lib/microcopy/labels.ts` berisi CTA baku dan istilah resmi (Aktivitas, Hasil, Kode Aktivitas).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Tes memastikan semua ErrorCode terpetakan dan tidak ada kata terlarang.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

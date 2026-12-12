@@ -501,28 +501,28 @@
     "title": "contract.ts: skema RPC bermain, hasil, dan payload 4 game",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-72.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-73",
     "title": "Wrapper rpc(): parse envelope, peta error, dan retry idempoten",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-73.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-74",
     "title": "Strategi mock: MSW, fixture, dan VITE_USE_MOCK",
     "category": "integration",
     "specFilePath": ".agent/tasks/TASK-74.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-75",
     "title": "Kamus microcopy: error_code ke teks Indonesia dan label CTA baku",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-75.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-76",
@@ -760,7 +760,7 @@
     "title": "Utilitas kompresi gambar klien ke WebP <= 80 KB (Should)",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-109.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-110",
@@ -774,7 +774,7 @@
     "title": "Template CSV bahasa Indonesia (UTF-8 BOM, titik koma)",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-111.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-112",
