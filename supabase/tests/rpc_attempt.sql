@@ -8,7 +8,7 @@
 
 BEGIN;
 
-SELECT plan(28);
+SELECT plan(38);
 
 -- Fixture guru, aktivitas Kuis 10 soal, 2 sesi via create_session, & peserta --
 INSERT INTO auth.users (id, raw_user_meta_data)
@@ -389,6 +389,171 @@ SELECT ok(
   AND jsonb_typeof(current_setting('test.at_p1_gas_ended')::jsonb->'data'->'current') = 'null'
   AND current_setting('test.at_p1_gas_ended')::jsonb->'data'->'summary'->>'status' = 'submitted',
   'get_attempt_state tetap boleh dibaca setelah sesi ended dan mengembalikan summary skor'
+);
+
+-- ============================================================================
+-- BAGIAN 5: public.submit_attempt (RPC-09, TASK-47 — 10 cek)
+-- Menguji hak akses, durasi server & dugaan_spoofing (> 3 dtk),
+-- validasi auto_integrity (ditolak vs diterima), & idempotensi.
+-- ============================================================================
+
+SELECT ok(has_function_privilege('anon', 'public.submit_attempt(text,uuid,jsonb,uuid,jsonb,text)', 'EXECUTE'), 'anon memiliki EXECUTE pada submit_attempt');
+SELECT ok(has_function_privilege('authenticated', 'public.submit_attempt(text,uuid,jsonb,uuid,jsonb,text)', 'EXECUTE'), 'authenticated memiliki EXECUTE pada submit_attempt');
+
+DO $$
+DECLARE
+  v_s_ketat jsonb;
+  v_pa jsonb;
+  v_pb jsonb;
+  v_pc jsonb;
+  v_aa jsonb;
+  v_ab jsonb;
+  v_ac jsonb;
+  v_key_a uuid := 'b9000000-0000-0000-0000-000000000001';
+  v_sub_a jsonb;
+  v_sub_a_retry jsonb;
+  v_sub_a_dup jsonb;
+  v_sub_b jsonb;
+  v_sub_c jsonb;
+BEGIN
+  -- Buka sesi Kuis mode ketat untuk uji spoofing & auto_integrity
+  PERFORM set_config('request.jwt.claim.sub', 'b0000000-0000-0000-0000-000000000001', true);
+  PERFORM set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-000000000001","role":"authenticated"}', true);
+  SET LOCAL ROLE authenticated;
+  v_s_ketat := public.create_session(
+    'b1000000-0000-0000-0000-000000000001',
+    'quiz',
+    '{"timer_detik":null,"izinkan_main_ulang":false}'::jsonb,
+    'ketat'
+  );
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '{}', true);
+
+  SET LOCAL ROLE anon;
+  v_pa := public.join_session(v_s_ketat->'data'->>'kode', 'Siswa Spoof', 'SpoofA', 'b6000000-0000-0000-0000-000000000001', true);
+  v_pb := public.join_session(v_s_ketat->'data'->>'kode', 'Siswa Auto Tolak', 'AutoTolak', 'b6000000-0000-0000-0000-000000000002', true);
+  v_pc := public.join_session(v_s_ketat->'data'->>'kode', 'Siswa Auto Sah', 'AutoSah', 'b6000000-0000-0000-0000-000000000003', true);
+
+  v_aa := public.start_attempt(v_pa->'data'->>'participant_token');
+  v_ab := public.start_attempt(v_pb->'data'->>'participant_token');
+  v_ac := public.start_attempt(v_pc->'data'->>'participant_token');
+  RESET ROLE;
+
+  -- Mundurkan started_at attempt A ke 20 detik lalu untuk menguji selisih client_duration_ms = 5000 ms (> 3 dtk)
+  UPDATE public.attempts
+  SET started_at = clock_timestamp() - interval '20 seconds'
+  WHERE id = (v_aa->'data'->>'attempt_id')::uuid;
+
+  SET LOCAL ROLE anon;
+  -- A: normal dengan client_duration_ms 5000 (selisih ~15 detik -> dugaan_spoofing)
+  v_sub_a := public.submit_attempt(
+    v_pa->'data'->>'participant_token',
+    (v_aa->'data'->>'attempt_id')::uuid,
+    '{"client_duration_ms":5000}'::jsonb,
+    v_key_a,
+    '[]'::jsonb,
+    'normal'
+  );
+  v_sub_a_retry := public.submit_attempt(
+    v_pa->'data'->>'participant_token',
+    (v_aa->'data'->>'attempt_id')::uuid,
+    '{"client_duration_ms":5000}'::jsonb,
+    v_key_a
+  );
+  v_sub_a_dup := public.submit_attempt(
+    v_pa->'data'->>'participant_token',
+    (v_aa->'data'->>'attempt_id')::uuid,
+    '{}'::jsonb,
+    gen_random_uuid()
+  );
+
+  -- B: auto_integrity tapi bobot keras baru 2 (multi_tab) tanpa grace_warning_shown -> dipaksa submitted
+  v_sub_b := public.submit_attempt(
+    v_pb->'data'->>'participant_token',
+    (v_ab->'data'->>'attempt_id')::uuid,
+    '{}'::jsonb,
+    gen_random_uuid(),
+    '[{"jenis":"multi_tab"}]'::jsonb,
+    'auto_integrity'
+  );
+
+  -- C: auto_integrity dengan bobot keras = 5 (2x multi_tab + 1x tab_tersembunyi) + grace_warning_shown -> auto_submitted
+  v_sub_c := public.submit_attempt(
+    v_pc->'data'->>'participant_token',
+    (v_ac->'data'->>'attempt_id')::uuid,
+    '{}'::jsonb,
+    gen_random_uuid(),
+    '[
+      {"jenis":"multi_tab"},
+      {"jenis":"multi_tab"},
+      {"jenis":"tab_tersembunyi"},
+      {"jenis":"grace_warning_shown"}
+    ]'::jsonb,
+    'auto_integrity'
+  );
+  RESET ROLE;
+
+  PERFORM set_config('test.sa_aa_id', v_aa->'data'->>'attempt_id', true);
+  PERFORM set_config('test.sa_a', v_sub_a::text, true);
+  PERFORM set_config('test.sa_a_retry', v_sub_a_retry::text, true);
+  PERFORM set_config('test.sa_a_dup', v_sub_a_dup::text, true);
+  PERFORM set_config('test.sa_b', v_sub_b::text, true);
+  PERFORM set_config('test.sa_c', v_sub_c::text, true);
+END;
+$$;
+
+SELECT ok(
+  (current_setting('test.sa_a')::jsonb->>'ok')::boolean IS TRUE
+  AND (current_setting('test.sa_a')::jsonb->'data'->>'duration_ms')::int >= 18000,
+  'submit_attempt memakai durasi otoritatif server (~20.000 ms), bukan client_duration_ms (5.000 ms)'
+);
+
+SELECT is(
+  (
+    SELECT count(*)::int
+    FROM public.integrity_events
+    WHERE attempt_id = current_setting('test.sa_aa_id')::uuid
+      AND jenis = 'dugaan_spoofing'
+  ),
+  1,
+  'selisih client_duration_ms dan durasi server > 3 detik mencatat event dugaan_spoofing'
+);
+
+SELECT is(
+  current_setting('test.sa_b')::jsonb->'data'->>'status',
+  'submitted'::text,
+  'auto_integrity ditolak bila bobot keras < 5 atau tanpa grace_warning_shown (status tetap submitted)'
+);
+
+SELECT is(
+  (current_setting('test.sa_b')::jsonb->>'ok')::boolean,
+  true,
+  'penolakan auto_integrity tetap memfinalisasi attempt sebagai normal (ok = true)'
+);
+
+SELECT is(
+  current_setting('test.sa_c')::jsonb->'data'->>'status',
+  'auto_submitted'::text,
+  'auto_integrity diterima bila bobot keras >= 5 dan ada grace_warning_shown (status auto_submitted)'
+);
+
+SELECT is(
+  (SELECT penalty_weight_total FROM public.attempts WHERE id = (current_setting('test.sa_c')::jsonb->'data'->>'attempt_id')::uuid),
+  5,
+  'penalty_weight_total terakumulasi tepat 5 dari batch integritas'
+);
+
+SELECT is(
+  current_setting('test.sa_a_retry')::jsonb,
+  current_setting('test.sa_a')::jsonb,
+  'retry submit_attempt dengan idempotency_key sama mengembalikan respons identik'
+);
+
+SELECT is(
+  current_setting('test.sa_a_dup')::jsonb->>'error_code',
+  'ATTEMPT_ALREADY_SUBMITTED'::text,
+  'submit_attempt dengan key baru pada attempt yang sudah final ditolak ATTEMPT_ALREADY_SUBMITTED'
 );
 
 SELECT * FROM finish();
