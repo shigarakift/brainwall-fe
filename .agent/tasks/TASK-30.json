@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Tulis app_internal.quiz_points",
       "details": "Argumen (is_correct, timer_detik, elapsed_ms) → poin sesuai rumus; gunakan `floor`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis app_internal.max_score_for",
       "details": "Argumen (game_type, snapshot, pengaturan) → max_score per game sesuai TECH_SPEC §4.4.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/score_quiz.sql`: kasus 125 poin (elapsed 10.5 s dari 20 s), kasus terlambat, tanpa timer, dan kasus FR-SCO-02 (80.00).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

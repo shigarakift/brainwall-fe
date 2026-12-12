@@ -14,25 +14,25 @@
       "step": 1,
       "description": "Buat migrasi support_tables",
       "details": "`supabase migration new support_tables`; buat `audit_logs` (DDL PRD §9.2) dan `ALTER TABLE ... ADD COLUMN session_id`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Buat idempotency_keys dan rate_limits",
       "details": "Gunakan DDL TECH_SPEC §3.2 M0004 (tabel UNLOGGED untuk rate_limits; PK komposit untuk idempotency).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Buat analytics_events dan index",
       "details": "Salin DDL PRD §9.2 dan tambahkan dua index dari TECH_SPEC §3.3.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Verifikasi",
       "details": "`supabase db reset`; cek tipe UNLOGGED lewat `pg_class.relpersistence = 'u'` dan cascade audit_logs saat sesi dihapus.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

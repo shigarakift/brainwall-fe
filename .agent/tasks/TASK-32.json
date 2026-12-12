@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Tulis app_internal.score_matching",
       "details": "Argumen (snapshot, payload, duration_ms_server) → (skor, n_mismatch, flags). Petakan card_id ke pair_id dari snapshot.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Validasi log",
       "details": "Tolak pasangan yang dibuka dua kali setelah cocok, card_id tidak dikenal, dan log tidak lengkap.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/score_matching.sql`: kasus 570, log tak lengkap, durasi mustahil.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tambah DDL sessions",
       "details": "Salin DDL M0001 `public.sessions` dan index unik parsial dari TECH_SPEC §3.2.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tambah index daftar sesi guru",
       "details": "`CREATE INDEX ix_sessions_teacher ON public.sessions(teacher_id, opened_at DESC);`",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Verifikasi constraint",
       "details": "Pastikan kode berisi karakter `0`, `O`, `1`, `I`, atau `L` ditolak, dan dua sesi aktif dengan kode sama ditolak sedangkan kode yang sudah `ended` boleh dipakai ulang.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

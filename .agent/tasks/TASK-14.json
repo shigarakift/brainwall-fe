@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tambah DDL activities",
       "details": "Salin DDL M0001 `public.activities` dari TECH_SPEC §3.2 (content_schema_version SMALLINT default 1). Tidak ada DELETE fisik; penghapusan = isi `deleted_at`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Buat trigger updated_at",
       "details": "Fungsi `app_internal.touch_updated_at()` mengisi `new.updated_at = now()`; pasang `BEFORE UPDATE` pada activities.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tambah index dan verifikasi",
       "details": "`CREATE INDEX ix_activities_teacher ON public.activities(teacher_id, updated_at DESC) WHERE deleted_at IS NULL;` lalu `supabase db reset` dan cek `EXPLAIN` dasar.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

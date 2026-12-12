@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis finalize_attempt",
       "details": "Argumen (attempt_id, status, skor opsional, accuracy opsional). Hitung durasi dari `clock_timestamp()` dan `started_at`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Hitung accuracy dan persen",
       "details": "accuracy_percent = round(item benar / total item x 100, 2); score_percent dibatasi 100.00.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "Tambah ke `score_quiz.sql`: finalisasi Kuis, finalisasi ganda ditolak, durasi dari server.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

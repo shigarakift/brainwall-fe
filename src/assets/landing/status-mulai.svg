@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="68.3594" height="68.3594" viewBox="0 0 68.3594 68.3594" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ikon status" filter="url(#filter0_d_0_4)">
+<rect x="10.9375" y="8.20312" width="46.4844" height="46.4844" rx="12.3047" fill="white"/>
+<rect x="11.6211" y="8.88672" width="45.1172" height="45.1172" rx="11.6211" stroke="#DCE3F0" stroke-width="1.36719"/>
+<path id="Face &#226;&#128;&#162; Sedih" d="M30.0781 28.7109V30.0781M38.2812 28.7109V30.0781M30.0781 36.9141C32.8125 34.1797 35.5469 34.1797 38.2812 36.9141M43.75 31.4453C43.75 33.9835 42.7417 36.4178 40.9469 38.2125C39.1521 40.0073 36.7179 41.0156 34.1797 41.0156C31.6415 41.0156 29.2072 40.0073 27.4125 38.2125C25.6177 36.4178 24.6094 33.9835 24.6094 31.4453C24.6094 28.9071 25.6177 26.4729 27.4125 24.6781C29.2072 22.8833 31.6415 21.875 34.1797 21.875C36.7179 21.875 39.1521 22.8833 40.9469 24.6781C42.7417 26.4729 43.75 28.9071 43.75 31.4453Z" stroke-width="1.50391" stroke="#71829E"/>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="0" width="68.3594" height="68.3594" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2.73438"/>
+<feGaussianBlur stdDeviation="5.46875"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.04 0 0 0 0 0.13 0 0 0 0 0.35 0 0 0 0.09 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+</defs>
+</svg>

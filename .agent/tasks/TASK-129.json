@@ -1,42 +1,42 @@
 {
-  "id": "TASK-129",
-  "title": "Rute /play/:sessionId: guard token dan pemuatan attempt",
-  "category": "functional",
-  "description": "Rute arena memeriksa token peserta, memulihkan attempt bila ada, dan menangani status sesi (FR-GAME-00, FR-GAME-08, FR-ID-06).",
-  "acceptanceCriteria": [
-    "Tanpa token peserta pengguna diarahkan ke `/join/:kode`; token valid memuat meta sesi dari sessionStorage",
-    "`MAX_ATTEMPTS_REACHED` mengarahkan ke layar hasil/leaderboard; `SESSION_ENDED` menampilkan pesan dan papan akhir; error lain tampil sebagai ErrorState",
-    "Attempt tersimpan dipulihkan lewat `get_attempt_state`; engine yang sesuai dimuat dari registri",
-    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis PlayPage",
-      "details": "`src/features/play/PlayPage.tsx` yang membaca `bw:sess:<sessionId>` dan `bw:pt:<kode>`.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tangani status",
-      "details": "Peta error_code ke layar; simpan `attempt_id` di `bw:attid:<sessionId>`.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis E2E",
-      "details": "`e2e/game-common.spec.ts`: tanpa token redirect, MAX_ATTEMPTS_REACHED.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-128",
-    "TASK-121",
-    "TASK-73",
-    "TASK-86"
-  ],
-  "estimatedComplexity": "high",
-  "technicalNotes": [
-    "Pemanggilan `start_attempt` terjadi setelah hitung mundur selesai (task berikutnya)."
-  ]
+    "id":  "TASK-129",
+    "title":  "Rute /play/:sessionId: guard token dan pemuatan attempt",
+    "category":  "functional",
+    "description":  "Rute arena memeriksa token peserta, memulihkan attempt bila ada, dan menangani status sesi (FR-GAME-00, FR-GAME-08, FR-ID-06).",
+    "acceptanceCriteria":  [
+                               "Tanpa token peserta pengguna diarahkan ke `/join/:kode`; token valid memuat meta sesi dari sessionStorage",
+                               "`MAX_ATTEMPTS_REACHED` mengarahkan ke layar hasil/leaderboard; `SESSION_ENDED` menampilkan pesan dan papan akhir; error lain tampil sebagai ErrorState",
+                               "Attempt tersimpan dipulihkan lewat `get_attempt_state`; engine yang sesuai dimuat dari registri",
+                               "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis PlayPage",
+                      "details":  "`src/features/play/PlayPage.tsx` yang membaca `bw:sess:\u003csessionId\u003e` dan `bw:pt:\u003ckode\u003e`.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tangani status",
+                      "details":  "Peta error_code ke layar; simpan `attempt_id` di `bw:attid:\u003csessionId\u003e`.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis E2E",
+                      "details":  "`e2e/game-common.spec.ts`: tanpa token redirect, MAX_ATTEMPTS_REACHED.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-128",
+                         "TASK-121",
+                         "TASK-73",
+                         "TASK-86"
+                     ],
+    "estimatedComplexity":  "high",
+    "technicalNotes":  [
+                           "Pemanggilan `start_attempt` terjadi setelah hitung mundur selesai (task berikutnya)."
+                       ]
 }

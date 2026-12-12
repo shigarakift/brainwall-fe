@@ -1,34 +1,34 @@
 {
-  "id": "TASK-168",
-  "title": "Panduan pengguna guru dan siswa serta panduan impor CSV",
-  "category": "documentation",
-  "description": "Panduan singkat Bahasa Indonesia untuk guru (buat aktivitas, buka sesi, hasil, ekspor) dan siswa (gabung, bermain) beserta panduan impor CSV (PRD §17 Bundel 1).",
-  "acceptanceCriteria": [
-    "Panduan guru mencakup membuat aktivitas, impor CSV dengan template, membuka sesi, membagikan link/kode/QR, memantau hasil, mengoreksi nama, mengekspor CSV ke Excel",
-    "Panduan siswa mencakup bergabung dari WhatsApp (buka di Chrome/Safari), mengisi identitas, bermain empat game, melihat skor",
-    "Panduan impor CSV menjelaskan kolom template, 2-6 opsi, batas 100 baris, dan arti error merah/peringatan kuning"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis docs/PANDUAN_GURU.md dan PANDUAN_SISWA.md",
-      "details": "Gunakan istilah resmi DESIGN §1.3 dan tangkapan layar dari staging.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tulis docs/PANDUAN_IMPOR_CSV.md",
-      "details": "Contoh baris untuk qa, pairs, groups dan pesan error yang muncul.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-165",
-    "TASK-115",
-    "TASK-156"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "Bagian dari Bundel 1 (PRD §17)."
-  ]
+    "id":  "TASK-168",
+    "title":  "Panduan pengguna guru dan siswa serta panduan impor CSV",
+    "category":  "documentation",
+    "description":  "Panduan singkat Bahasa Indonesia untuk guru (buat aktivitas, buka sesi, hasil, ekspor) dan siswa (gabung, bermain) beserta panduan impor CSV (PRD §17 Bundel 1).",
+    "acceptanceCriteria":  [
+                               "Panduan guru mencakup membuat aktivitas, impor CSV dengan template, membuka sesi, membagikan link/kode/QR, memantau hasil, mengoreksi nama, mengekspor CSV ke Excel",
+                               "Panduan siswa mencakup bergabung dari WhatsApp (buka di Chrome/Safari), mengisi identitas, bermain empat game, melihat skor",
+                               "Panduan impor CSV menjelaskan kolom template, 2-6 opsi, batas 100 baris, dan arti error merah/peringatan kuning"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis docs/PANDUAN_GURU.md dan PANDUAN_SISWA.md",
+                      "details":  "Gunakan istilah resmi DESIGN §1.3 dan tangkapan layar dari staging.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tulis docs/PANDUAN_IMPOR_CSV.md",
+                      "details":  "Contoh baris untuk qa, pairs, groups dan pesan error yang muncul.",
+                      "pass":  true
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-165",
+                         "TASK-115",
+                         "TASK-156"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "Bagian dari Bundel 1 (PRD §17)."
+                       ]
 }

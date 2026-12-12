@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="67.0444" height="37.4579" viewBox="0 0 67.0444 37.4579" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Book-rays">
+<path id="Vector" d="M26.1944 28.4245L24.1944 7.42455C23.1944 -1.57545 36.1944 -2.57545 37.1944 5.42455L32.1944 28.4245C31.1944 32.4245 27.1944 32.4245 26.1944 28.4245Z" fill="url(#paint0_linear_0_106)"/>
+<path id="Vector_2" d="M43.1944 30.4245L55.1944 13.4245C61.1944 6.42453 71.1944 15.4245 65.1944 21.4245L48.1944 36.4245C44.1944 39.4245 40.1944 35.4245 43.1944 30.4245Z" fill="url(#paint1_linear_0_106)"/>
+<path id="Vector_3" d="M11.1944 35.4246L1.19435 24.4246C-2.80565 18.4246 4.19436 13.4246 8.19436 19.4246L16.1944 32.4246C18.1944 36.4246 14.1944 39.4246 11.1944 35.4246Z" fill="url(#paint2_linear_0_106)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_106" x1="24.1395" y1="9.77621e-08" x2="42.0745" y2="5.21556" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA62"/>
+<stop offset="0.5" stop-color="#FFD043"/>
+<stop offset="1" stop-color="#F5BD31"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_106" x1="42.1469" y1="10.8753" x2="68.0919" y2="27.8855" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA62"/>
+<stop offset="0.5" stop-color="#FFD043"/>
+<stop offset="1" stop-color="#F5BD31"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_106" x1="0" y1="16.7161" x2="18.8395" y2="27.4293" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA62"/>
+<stop offset="0.5" stop-color="#FFD043"/>
+<stop offset="1" stop-color="#F5BD31"/>
+</linearGradient>
+</defs>
+</svg>

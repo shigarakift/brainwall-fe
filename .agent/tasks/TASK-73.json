@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis rpc()",
       "details": "`src/lib/rpc/index.ts`: `rpc(name, args, schema)` memanggil `supabase.rpc`, mem-parse envelope, mengembalikan Result.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tambah retry backoff",
       "details": "Parameter `idempotent: boolean`; gunakan jeda `[1000,2000,4000]` ms dan hentikan pada error bisnis (ok:false).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Dengan fake timers: tiga retry berurutan memakai key sama, join tidak diulang, error bisnis tidak diulang.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

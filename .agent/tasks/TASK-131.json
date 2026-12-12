@@ -1,37 +1,39 @@
 {
-  "id": "TASK-131",
-  "title": "Konfirmasi keluar (Back, tombol Keluar) dan rotasi layar aman",
-  "category": "functional",
-  "description": "Back browser dan tombol Keluar memunculkan modal konfirmasi; rotasi layar tidak mereset state (FR-GAME-00).",
-  "acceptanceCriteria": [
-    "Back browser/popstate dan tombol Keluar menampilkan 'Tinggalkan permainan? Progres saat ini akan disimpan'; Batal tetap di arena, Keluar kembali ke beranda",
-    "Memutar orientasi layar tidak mereset state permainan",
-    "Menutup tab saat attempt berjalan menampilkan `beforeunload`"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis hook useLeaveGuard",
-      "details": "`src/features/play/useLeaveGuard.ts` dengan blocker router dan `beforeunload`.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Hubungkan ke GameShell",
-      "details": "Tombol Keluar memicu modal yang sama.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis E2E",
-      "details": "`e2e/game-common.spec.ts`: Back memunculkan modal; ubah viewport 360x800 ke 800x360 tidak mereset soal.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-129",
-    "TASK-80"
-  ],
-  "estimatedComplexity": "medium",
-  "technicalNotes": []
+    "id":  "TASK-131",
+    "title":  "Konfirmasi keluar (Back, tombol Keluar) dan rotasi layar aman",
+    "category":  "functional",
+    "description":  "Back browser dan tombol Keluar memunculkan modal konfirmasi; rotasi layar tidak mereset state (FR-GAME-00).",
+    "acceptanceCriteria":  [
+                               "Back browser/popstate dan tombol Keluar menampilkan \u0027Tinggalkan permainan? Progres saat ini akan disimpan\u0027; Batal tetap di arena, Keluar kembali ke beranda",
+                               "Memutar orientasi layar tidak mereset state permainan",
+                               "Menutup tab saat attempt berjalan menampilkan `beforeunload`"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis hook useLeaveGuard",
+                      "details":  "`src/features/play/useLeaveGuard.ts` dengan blocker router dan `beforeunload`.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Hubungkan ke GameShell",
+                      "details":  "Tombol Keluar memicu modal yang sama.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis E2E",
+                      "details":  "`e2e/game-common.spec.ts`: Back memunculkan modal; ubah viewport 360x800 ke 800x360 tidak mereset soal.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-129",
+                         "TASK-80"
+                     ],
+    "estimatedComplexity":  "medium",
+    "technicalNotes":  [
+
+                       ]
 }

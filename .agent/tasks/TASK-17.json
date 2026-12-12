@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Buat migrasi participants",
       "details": "`supabase migration new participants`; salin DDL PRD §9.2 untuk `participants` dan `participant_identities` apa adanya.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tambah index Δ",
       "details": "Tambahkan dua index unik dari TECH_SPEC §3.2 (M0002).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Verifikasi cascade",
       "details": "Insert sesi, peserta, identitas lalu hapus sesi; pastikan semua baris turunan terhapus (mekanisme retensi FR-SEC-06).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

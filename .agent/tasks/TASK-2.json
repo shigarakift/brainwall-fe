@@ -14,25 +14,25 @@
       "step": 1,
       "description": "Buat proyek Vite template react-ts",
       "details": "Di root repo jalankan `pnpm create vite . --template react-ts`. Hapus file contoh (App.css, logo). Pastikan struktur `src/` mengikuti TECH_SPEC §5.1 (folder diisi pada task lain).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Kunci toolchain",
       "details": "Buat `.nvmrc` berisi `24`. Di package.json set `engines` (node >=24 <25) dan `packageManager` pnpm dengan versi tetap; jalankan `corepack enable`. Larang npm/yarn dengan skrip `preinstall` `npx only-allow pnpm`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Pasang dependensi runtime",
       "details": "`pnpm add react-router-dom @tanstack/react-query zod @supabase/supabase-js motion lucide-react papaparse qrcode.react browser-image-compression` dan `pnpm add -D @types/papaparse`. Jangan pasang pustaka ikon lain (DESIGN §2.8) dan jangan pasang GSAP/Lenis.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Atur tsconfig strict dan alias",
       "details": "Aktifkan `strict`, `noUncheckedIndexedAccess`; tambahkan `paths: {\"@/*\": [\"src/*\"]}` di tsconfig dan `resolve.alias` di vite.config.ts. Tambahkan `<title>Brainwall</title>` dan `lang=\"id\"` di index.html (kata EduPlay dilarang).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

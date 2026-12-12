@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Buat tabel dan seed",
       "details": "Tabel `profanity_words(word text primary key)` dan INSERT awal dari berkas yang disiapkan tim di luar dokumen ini; minta tim mereview daftar sebelum merge.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis contains_profanity",
       "details": "Normalisasi input, lalu cocokkan substring untuk kata >= 4 huruf dan kata utuh untuk kata lebih pendek.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "Tambahkan kasus ke `rpc_join.sql` nanti; di sini buat `profanity.sql` dengan kasus aman (nama umum Indonesia lolos) dan kasus blokir memakai satu kata uji dari tabel.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis fungsi hit_rate_limit",
       "details": "`INSERT ... ON CONFLICT (scope, bucket_key, window_start) DO UPDATE SET hits = rate_limits.hits + 1 RETURNING hits`; bandingkan dengan max.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/rate_limit.sql`: 10 panggilan lolos dan ke-11 ditolak untuk satu key; key lain tidak terpengaruh; scope `answer` 60 per menit.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

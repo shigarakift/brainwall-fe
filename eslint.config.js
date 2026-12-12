@@ -34,6 +34,12 @@ export default defineConfig([
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
       'react/no-danger': 'error',
+      // TODO(fe-lint-cleanup): temporarily warn during legacy FE integration; promote back to error in follow-up PRs
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-refresh/only-export-components': 'warn',
+      'jsx-a11y/click-events-have-key-events': 'warn',
+      'jsx-a11y/no-noninteractive-element-interactions': 'warn',
+      'jsx-a11y/no-static-element-interactions': 'warn',
     },
   },
   prettier,

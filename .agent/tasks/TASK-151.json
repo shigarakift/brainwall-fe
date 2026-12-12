@@ -1,41 +1,41 @@
 {
-  "id": "TASK-151",
-  "title": "Kontrol sesi: tutup, buka kembali, akhiri, dan bagikan",
-  "category": "functional",
-  "description": "Bar kontrol di halaman hasil untuk transisi status sesi dengan konfirmasi (FR-SES-04, FR-SES-06).",
-  "acceptanceCriteria": [
-    "Tombol 'Tutup Sesi' (memberi grace 10 menit bagi yang masih bermain), 'Buka Kembali' (hanya bila belum ended), dan 'Akhiri Sesi Sekarang' dengan modal konfirmasi",
-    "Teks penjelas menyebut grace 10 menit; `INVALID_TRANSITION` dari server ditampilkan sebagai pesan jelas; status dan waktu kedaluwarsa tampil",
-    "SharePanel dan QR dapat dibuka dari bar ini; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis SessionControls",
-      "details": "`src/features/results/SessionControls.tsx` memanggil `set_session_status` lewat wrapper.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tulis modal konfirmasi akhiri",
-      "details": "Tombol danger dengan penjelasan bahwa attempt aktif langsung ditutup sebagai auto_submitted.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis E2E",
-      "details": "Tutup lalu buka kembali; akhiri membuat tombol lain nonaktif.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-150",
-    "TASK-117",
-    "TASK-80",
-    "TASK-40"
-  ],
-  "estimatedComplexity": "medium",
-  "technicalNotes": [
-    "Sesi `ended` bersifat terminal (OQ-08 default)."
-  ]
+    "id":  "TASK-151",
+    "title":  "Kontrol sesi: tutup, buka kembali, akhiri, dan bagikan",
+    "category":  "functional",
+    "description":  "Bar kontrol di halaman hasil untuk transisi status sesi dengan konfirmasi (FR-SES-04, FR-SES-06).",
+    "acceptanceCriteria":  [
+                               "Tombol \u0027Tutup Sesi\u0027 (memberi grace 10 menit bagi yang masih bermain), \u0027Buka Kembali\u0027 (hanya bila belum ended), dan \u0027Akhiri Sesi Sekarang\u0027 dengan modal konfirmasi",
+                               "Teks penjelas menyebut grace 10 menit; `INVALID_TRANSITION` dari server ditampilkan sebagai pesan jelas; status dan waktu kedaluwarsa tampil",
+                               "SharePanel dan QR dapat dibuka dari bar ini; Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis SessionControls",
+                      "details":  "`src/features/results/SessionControls.tsx` memanggil `set_session_status` lewat wrapper.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tulis modal konfirmasi akhiri",
+                      "details":  "Tombol danger dengan penjelasan bahwa attempt aktif langsung ditutup sebagai auto_submitted.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis E2E",
+                      "details":  "Tutup lalu buka kembali; akhiri membuat tombol lain nonaktif.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-150",
+                         "TASK-117",
+                         "TASK-80",
+                         "TASK-40"
+                     ],
+    "estimatedComplexity":  "medium",
+    "technicalNotes":  [
+                           "Sesi `ended` bersifat terminal (OQ-08 default)."
+                       ]
 }

@@ -1,40 +1,40 @@
 {
-  "id": "TASK-119",
-  "title": "Telemetri teacher_flow_completed (KPI-03)",
-  "category": "integration",
-  "description": "Stopwatch klien dari klik 'Buat Aktivitas' sampai sesi terbuka, dikirim lewat log_event (TECH_SPEC §8.2).",
-  "acceptanceCriteria": [
-    "Stopwatch dimulai saat klik 'Buat Aktivitas' dan disimpan di sessionStorage per aktivitas baru",
-    "Setelah `create_session` sukses, event `teacher_flow_completed` dikirim dengan `elapsed_ms`, `via_import`, dan `item_count` tanpa data pribadi",
-    "Kegagalan telemetri tidak mengganggu alur guru"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis util stopwatch",
-      "details": "`src/lib/telemetry/teacherFlow.ts` mulai/baca/hapus stopwatch.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Kirim event",
-      "details": "Panggil `log_event` setelah create_session sukses; tandai `via_import` bila impor CSV dipakai.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis tes Vitest",
-      "details": "Uji perhitungan elapsed dan penghapusan setelah kirim.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-116",
-    "TASK-114",
-    "TASK-73"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "Pengganti `activity_create_started` karena klik hanya diketahui klien (TECH_SPEC §8.2 Δ)."
-  ]
+    "id":  "TASK-119",
+    "title":  "Telemetri teacher_flow_completed (KPI-03)",
+    "category":  "integration",
+    "description":  "Stopwatch klien dari klik \u0027Buat Aktivitas\u0027 sampai sesi terbuka, dikirim lewat log_event (TECH_SPEC §8.2).",
+    "acceptanceCriteria":  [
+                               "Stopwatch dimulai saat klik \u0027Buat Aktivitas\u0027 dan disimpan di sessionStorage per aktivitas baru",
+                               "Setelah `create_session` sukses, event `teacher_flow_completed` dikirim dengan `elapsed_ms`, `via_import`, dan `item_count` tanpa data pribadi",
+                               "Kegagalan telemetri tidak mengganggu alur guru"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis util stopwatch",
+                      "details":  "`src/lib/telemetry/teacherFlow.ts` mulai/baca/hapus stopwatch.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Kirim event",
+                      "details":  "Panggil `log_event` setelah create_session sukses; tandai `via_import` bila impor CSV dipakai.",
+                      "pass":  false
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis tes Vitest",
+                      "details":  "Uji perhitungan elapsed dan penghapusan setelah kirim.",
+                      "pass":  true
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-116",
+                         "TASK-114",
+                         "TASK-73"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "Pengganti `activity_create_started` karena klik hanya diketahui klien (TECH_SPEC §8.2 Δ)."
+                       ]
 }

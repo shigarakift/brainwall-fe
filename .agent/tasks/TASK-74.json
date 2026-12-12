@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Pasang MSW",
       "details": "`pnpm add -D msw`; buat `src/mocks/browser.ts` dan `src/mocks/handlers.ts`; aktifkan hanya bila `env.VITE_USE_MOCK` di `main.tsx` dengan dynamic import.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis fixture dan handler",
       "details": "Handler per RPC mengembalikan envelope dari fixture contoh TECH_SPEC; sediakan varian error (SESSION_CLOSED, PROFANITY_DETECTED).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Validasi fixture dengan Zod",
       "details": "Tes Vitest memastikan setiap fixture lolos skema kontrak.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

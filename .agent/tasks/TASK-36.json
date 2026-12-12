@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Tulis fungsi log_event",
       "details": "Argumen `p_event_name text, p_code text DEFAULT NULL, p_device_id uuid DEFAULT NULL, p_metadata jsonb DEFAULT '{}'`. Validasi allowlist dan `pg_column_size`/`octet_length` metadata.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Hitung properti dev dan rate limit",
       "details": "`dev = left(encode(digest(device_id || session_id, 'sha256'),'hex'), 12)`; terapkan `hit_rate_limit('log', device_id, 20)` untuk event rpc_error.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/rpc_log_event.sql`: event valid, event di luar allowlist, metadata besar, `nama_asli` tidak pernah masuk analytics_events.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

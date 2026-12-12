@@ -1,39 +1,39 @@
 {
-  "id": "TASK-125",
-  "title": "Telemetri halaman gabung: student_landing dan web_vital_lcp",
-  "category": "integration",
-  "description": "Kirim event pengukuran KPI-02 dan KPI-04 dari halaman gabung (PRD §4.2).",
-  "acceptanceCriteria": [
-    "`student_landing` dikirim saat halaman `/join` selesai termuat dengan `device_id` tanpa data pribadi",
-    "`web_vital_lcp` mengirim `value_ms` dari `PerformanceObserver` (largest-contentful-paint) saat visibilitychange/pagehide, sekali per halaman",
-    "Kegagalan telemetri tidak mengganggu pengguna dan tidak diulang agresif"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis modul telemetri",
-      "details": "`src/lib/telemetry/index.ts` dengan `logEvent(name, meta)` ke `log_event` (fire-and-forget).",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Pasang PerformanceObserver",
-      "details": "Observer LCP di JoinPage; kirim nilai terakhir saat halaman disembunyikan.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis tes Vitest",
-      "details": "Uji bahwa LCP dikirim sekali dan student_landing sekali.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-122",
-    "TASK-73"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "Event rpc_error dikirim dari wrapper rpc(): maksimal 20 per menit per perangkat."
-  ]
+    "id":  "TASK-125",
+    "title":  "Telemetri halaman gabung: student_landing dan web_vital_lcp",
+    "category":  "integration",
+    "description":  "Kirim event pengukuran KPI-02 dan KPI-04 dari halaman gabung (PRD §4.2).",
+    "acceptanceCriteria":  [
+                               "`student_landing` dikirim saat halaman `/join` selesai termuat dengan `device_id` tanpa data pribadi",
+                               "`web_vital_lcp` mengirim `value_ms` dari `PerformanceObserver` (largest-contentful-paint) saat visibilitychange/pagehide, sekali per halaman",
+                               "Kegagalan telemetri tidak mengganggu pengguna dan tidak diulang agresif"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis modul telemetri",
+                      "details":  "`src/lib/telemetry/index.ts` dengan `logEvent(name, meta)` ke `log_event` (fire-and-forget).",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Pasang PerformanceObserver",
+                      "details":  "Observer LCP di JoinPage; kirim nilai terakhir saat halaman disembunyikan.",
+                      "pass":  false
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis tes Vitest",
+                      "details":  "Uji bahwa LCP dikirim sekali dan student_landing sekali.",
+                      "pass":  true
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-122",
+                         "TASK-73"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "Event rpc_error dikirim dari wrapper rpc(): maksimal 20 per menit per perangkat."
+                       ]
 }

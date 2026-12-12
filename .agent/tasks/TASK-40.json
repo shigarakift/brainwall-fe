@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Tulis fungsi set_session_status",
       "details": "Argumen `(p_session_id uuid, p_status text)`; periksa pemilik dan tabel transisi dari TECH_SPEC §4.3 RPC-02; kembalikan status baru.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Finalisasi attempt saat ended",
       "details": "Loop attempt in_progress pada sesi dan panggil `finalize_attempt(…, 'auto_submitted')`; catat integrity bila perlu.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "Lengkapi `state_machine.sql`: semua transisi legal dan ilegal, grace 10 menit (FR-SES-04), ended → auto_submitted (OQ-03).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

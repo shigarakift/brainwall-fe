@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis mapper per jenis",
       "details": "`src/features/import/mapper.ts` dengan fungsi `mapQa`, `mapPairs`, `mapGroups` yang menghasilkan `{row, item?, errors[], warnings[]}`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Bangkitkan id",
       "details": "Buat `item_id`, `choice_id`, `pair_id`, `group_id` unik; acak posisi benar tidak diperlukan (urutan kolom dipertahankan).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Kasus FR-IMP-04: baris ke-4 tanpa jawaban benar = error, baris ke-9 > 80 karakter = peringatan, 15 baris.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

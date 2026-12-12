@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="132.2" height="124.2" viewBox="0 0 132.2 124.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="quiz-window">
+<path id="Vector" d="M0.600106 23.6L124.6 0.600005L131.6 4.6V100.6L7.60011 123.6L0.600106 119.6V23.6Z" fill="#EDF3FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_2" d="M0.600106 23.6L124.6 0.600005V96.6L0.600106 119.6V23.6Z" fill="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_3" d="M0.600106 36.6L124.6 13.6M124.6 96.6L131.6 100.6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_4" d="M8.60011 29.9C9.31808 29.9 9.90011 29.318 9.90011 28.6C9.90011 27.882 9.31808 27.3 8.60011 27.3C7.88214 27.3 7.3001 27.882 7.3001 28.6C7.3001 29.318 7.88214 29.9 8.60011 29.9Z" fill="#246BFD" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_5" d="M15.6001 28.6C16.3181 28.6 16.9001 28.018 16.9001 27.3C16.9001 26.582 16.3181 26 15.6001 26C14.8821 26 14.3001 26.582 14.3001 27.3C14.3001 28.018 14.8821 28.6 15.6001 28.6Z" fill="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_6" d="M22.6001 27.3C23.3181 27.3 23.9001 26.718 23.9001 26C23.9001 25.282 23.3181 24.7 22.6001 24.7C21.8821 24.7 21.3001 25.282 21.3001 26C21.3001 26.718 21.8821 27.3 22.6001 27.3Z" fill="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<g id="answer-rows">
+<path id="Vector_7" d="M15.6001 48.6L109.6 31.2V44.2L15.6001 61.6V48.6Z" fill="white" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_8" d="M15.6001 68.6L109.6 51.2V64.2L15.6001 81.6V68.6Z" fill="white" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_9" d="M15.6001 88.6L109.6 71.2V84.2L15.6001 101.6V88.6Z" fill="white" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_10" d="M20.6001 51.6L27.6001 50.3V57.3L20.6001 58.6V51.6Z" fill="white" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_11" d="M20.6001 71.6L27.6001 70.3V77.3L20.6001 78.6V71.6Z" fill="#246BFD" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+<path id="Vector_12" d="M20.6001 91.6L27.6001 90.3V97.3L20.6001 98.6V91.6Z" fill="white" stroke-linecap="round" stroke-linejoin="round" stroke="#062377"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34.000" height="38.000" viewBox="0 0 34.000 38.000" fill="none">
+  <defs>
+  <linearGradient id="grad_8388" x1="0.000" y1="0.000" x2="1.000" y2="1.000" gradientUnits="objectBoundingBox"><stop offset="0.0%" stop-color="#ffe36b" stop-opacity="1.000"/><stop offset="100.0%" stop-color="#ff9e09" stop-opacity="1.000"/></linearGradient>
+</defs>
+  <path d="M5.000 0.000 L0.000 0.000 L0.000 9.000 C0.000 13.667 3.333 16.000 10.000 16.000 M23.000 0.000 L28.000 0.000 L28.000 9.000 C28.000 13.667 24.667 16.000 18.000 16.000" fill="none" stroke="#ffb72d" stroke-width="3.000" stroke-linecap="butt" stroke-linejoin="miter" transform="translate(3.000,7.000)"/>
+  <path d="M0.000 0.000 L18.000 0.000 L18.000 14.000 C18.000 20.000 15.333 23.667 10.000 25.000 L10.000 29.000 L16.000 29.000 L16.000 33.000 L2.000 33.000 L2.000 29.000 L8.000 29.000 L8.000 25.000 C2.667 23.667 0.000 20.000 0.000 14.000 L0.000 0.000 Z" fill="url(#grad_8388)" transform="translate(8.000,3.000)"/>
+  <path d="M0.000 0.000 L0.000 10.000 Z" fill="#000000" stroke="#fff1b0" stroke-width="3.000" stroke-linecap="round" stroke-linejoin="miter" transform="translate(11.000,6.000)"/>
+</svg>
