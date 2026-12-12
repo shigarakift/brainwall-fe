@@ -1,16 +1,20 @@
 -- ============================================================================
--- Tes pgTAP: public.get_session_public (RPC-04, TASK-37)
--- Menguji akses role anon, normalisasi kode, status open/closed/ended,
--- effective_status (grace & expired), reuse kode, dan nol kebocoran data.
+-- Tes pgTAP: public.get_session_public (RPC-04, TASK-37) &
+--            public.join_session (RPC-05, TASK-41 & TASK-42)
+-- Menguji akses role anon/authenticated, normalisasi kode, status sesi,
+-- rate limit, validasi + details.fields, profanity, 40 nickname kembar (#N),
+-- token 256-bit hash, identitas privat + consent, analitik tanpa PII, & RLS.
 -- ============================================================================
 
 BEGIN;
 
-SELECT plan(30);
+SELECT plan(58);
 
--- Fixture guru, aktivitas, 7 skenario sesi, dan 1 peserta privat --------------
+-- Fixture guru, siswa akun, aktivitas, skenario sesi, dan peserta awal --------
 INSERT INTO auth.users (id, raw_user_meta_data)
-VALUES ('70000000-0000-0000-0000-000000000001', '{"role":"guru","nama":"Guru Join"}'::jsonb);
+VALUES
+  ('70000000-0000-0000-0000-000000000001', '{"role":"guru","nama":"Guru Join"}'::jsonb),
+  ('70000000-0000-0000-0000-000000000002', '{"role":"siswa","nama":"Siswa Akun"}'::jsonb);
 
 INSERT INTO public.activities (id, teacher_id, judul, jenis_konten, konten, status)
 VALUES (
@@ -126,6 +130,19 @@ VALUES
     '{}'::jsonb,
     '{}'::jsonb,
     clock_timestamp() - interval '1 hour',
+    NULL, NULL, NULL
+  ),
+  (
+    '72000000-0000-0000-0000-000000000008',
+    '71000000-0000-0000-0000-000000000001',
+    '70000000-0000-0000-0000-000000000001',
+    'JNWB23',
+    'quiz',
+    'open',
+    'standar',
+    '{"timer_detik":30,"izinkan_main_ulang":false,"wajib_nama_asli":true}'::jsonb,
+    '{"jenis_konten":"qa","konten":[]}'::jsonb,
+    clock_timestamp() - interval '5 minutes',
     NULL, NULL, NULL
   );
 
@@ -382,6 +399,289 @@ SELECT ok(
   AND position('Budi Rahasia' IN current_setting('test.gsp_open')) = 0,
   'respons get_session_public bebas dari snapshot, kunci jawaban, dan PII peserta'
 );
+
+-- ============================================================================
+-- BAGIAN B: public.join_session (RPC-05, TASK-41 & TASK-42 — 28 cek)
+-- ============================================================================
+
+-- 6. Hak akses EXECUTE & status sesi (6 cek) ----------------------------------
+SELECT ok(
+  has_function_privilege('anon', 'public.join_session(text,text,text,uuid,boolean,text[])', 'EXECUTE'),
+  'anon memiliki hak EXECUTE pada public.join_session'
+);
+
+SELECT ok(
+  has_function_privilege('authenticated', 'public.join_session(text,text,text,uuid,boolean,text[])', 'EXECUTE'),
+  'authenticated memiliki hak EXECUTE pada public.join_session'
+);
+
+DO $$
+DECLARE
+  v_dev uuid := '75000000-0000-0000-0000-000000000001';
+  v_notfound jsonb;
+  v_closed jsonb;
+  v_ended jsonb;
+  v_exp_grace jsonb;
+  v_req_nama jsonb;
+  v_bad_multi jsonb;
+  v_opt_nama jsonb;
+  v_prof_nick jsonb;
+  v_prof_nama jsonb;
+  v_null_dev jsonb;
+BEGIN
+  SET LOCAL ROLE anon;
+  v_notfound  := public.join_session('NAPE99', 'Dimas', 'Dimas', v_dev, true);
+  v_closed    := public.join_session('CTUP23', 'Dimas', 'Dimas', v_dev, true);
+  v_ended     := public.join_session('ENDD23', 'Dimas', 'Dimas', v_dev, true);
+  v_exp_grace := public.join_session('EXPGR2', 'Dimas', 'Dimas', v_dev, true);
+
+  v_req_nama  := public.join_session('JNWB23', '   ', 'Dimas', '75000000-0000-0000-0000-000000000002', true);
+  v_bad_multi := public.join_session('JNWB23', 'Dimas', 'A', '75000000-0000-0000-0000-000000000003', false);
+  v_opt_nama  := public.join_session('APEN23', '', 'Tanpa Nama', '75000000-0000-0000-0000-000000000004', true);
+  v_prof_nick := public.join_session('JNWB23', 'Budi', 'g0bl0k', '75000000-0000-0000-0000-000000000005', true);
+  v_prof_nama := public.join_session('JNWB23', 'a n j i n g', 'Budi Baik', '75000000-0000-0000-0000-000000000006', true);
+  v_null_dev  := public.join_session('JNWB23', 'Budi', 'Budi', NULL, true);
+  RESET ROLE;
+
+  PERFORM set_config('test.js_notfound', v_notfound::text, true);
+  PERFORM set_config('test.js_closed', v_closed::text, true);
+  PERFORM set_config('test.js_ended', v_ended::text, true);
+  PERFORM set_config('test.js_exp_grace', v_exp_grace::text, true);
+  PERFORM set_config('test.js_req_nama', v_req_nama::text, true);
+  PERFORM set_config('test.js_bad_multi', v_bad_multi::text, true);
+  PERFORM set_config('test.js_opt_nama', v_opt_nama::text, true);
+  PERFORM set_config('test.js_prof_nick', v_prof_nick::text, true);
+  PERFORM set_config('test.js_prof_nama', v_prof_nama::text, true);
+  PERFORM set_config('test.js_null_dev', v_null_dev::text, true);
+END;
+$$;
+
+SELECT is(current_setting('test.js_notfound')::jsonb->>'error_code', 'SESSION_NOT_FOUND'::text, 'join kode tak terdaftar -> SESSION_NOT_FOUND');
+SELECT is(current_setting('test.js_closed')::jsonb->>'error_code', 'SESSION_CLOSED'::text, 'join sesi closed -> SESSION_CLOSED');
+SELECT is(current_setting('test.js_ended')::jsonb->>'error_code', 'SESSION_ENDED'::text, 'join sesi ended -> SESSION_ENDED');
+SELECT is(current_setting('test.js_exp_grace')::jsonb->>'error_code', 'SESSION_CLOSED'::text, 'join sesi expired dalam masa grace -> SESSION_CLOSED');
+
+-- 7. Validasi input + details.fields & anti-profanity (7 cek) -----------------
+SELECT is(current_setting('test.js_req_nama')::jsonb->>'error_code', 'VALIDATION_ERROR'::text, 'nama_asli kosong saat wajib_nama_asli=true -> VALIDATION_ERROR');
+SELECT is(current_setting('test.js_req_nama')::jsonb->'details'->'fields'->0->>'field', 'nama_asli'::text, 'details.fields menyebut field nama_asli');
+SELECT ok(
+  current_setting('test.js_bad_multi')::jsonb->>'error_code' = 'VALIDATION_ERROR'
+  AND EXISTS (
+    SELECT 1 FROM jsonb_array_elements(current_setting('test.js_bad_multi')::jsonb->'details'->'fields') f
+    WHERE f->>'field' = 'nickname'
+  )
+  AND EXISTS (
+    SELECT 1 FROM jsonb_array_elements(current_setting('test.js_bad_multi')::jsonb->'details'->'fields') f
+    WHERE f->>'field' = 'consent'
+  ),
+  'nickname < 2 char & consent=false menghasilkan VALIDATION_ERROR untuk kedua field'
+);
+SELECT is((current_setting('test.js_opt_nama')::jsonb->>'ok')::boolean, true, 'nama_asli boleh kosong bila wajib_nama_asli=false');
+SELECT is(current_setting('test.js_prof_nick')::jsonb->>'error_code', 'PROFANITY_DETECTED'::text, 'nickname mengandung kata kasar -> PROFANITY_DETECTED');
+SELECT is(current_setting('test.js_prof_nama')::jsonb->>'error_code', 'PROFANITY_DETECTED'::text, 'nama_asli mengandung kata kasar -> PROFANITY_DETECTED');
+SELECT is(current_setting('test.js_null_dev')::jsonb->'details'->'fields'->0->>'field', 'device_id'::text, 'p_device_id NULL ditolak dengan field device_id');
+
+-- 8. Join sukses, kapabilitas, token hash, identitas privat, & user_id (9 cek)
+DO $$
+DECLARE
+  v_ok1 jsonb;
+  v_ok2 jsonb;
+  v_auth jsonb;
+BEGIN
+  SET LOCAL ROLE anon;
+  v_ok1 := public.join_session(
+    '  jnwb23 ',
+    '  Dimas   Pratama ',
+    '  Dimas  ',
+    '75000000-0000-0000-0000-000000000010',
+    true,
+    ARRAY['no_fullscreen', 'hack_flag', 'lingkungan_terbatas', 'no_fullscreen']
+  );
+  -- Nickname sama (case-insensitive) -> Dimas #2
+  v_ok2 := public.join_session(
+    'JNWB23',
+    'Dimas Kedua',
+    'dimas',
+    '75000000-0000-0000-0000-000000000011',
+    true
+  );
+  RESET ROLE;
+
+  -- Siswa login (authenticated) -> mengisi participants.user_id
+  PERFORM set_config('request.jwt.claim.sub', '70000000-0000-0000-0000-000000000002', true);
+  PERFORM set_config('request.jwt.claims', '{"sub":"70000000-0000-0000-0000-000000000002","role":"authenticated"}', true);
+  SET LOCAL ROLE authenticated;
+  v_auth := public.join_session(
+    'JNWB23',
+    'Siswa Akun Asli',
+    'AkunSatu',
+    '75000000-0000-0000-0000-000000000012',
+    true
+  );
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '{}', true);
+
+  PERFORM set_config('test.js_ok1', v_ok1::text, true);
+  PERFORM set_config('test.js_ok2', v_ok2::text, true);
+  PERFORM set_config('test.js_auth', v_auth::text, true);
+END;
+$$;
+
+SELECT is((current_setting('test.js_ok1')::jsonb->>'ok')::boolean, true, 'join_session valid sebagai anon berhasil');
+
+SELECT ok(
+  (current_setting('test.js_ok1')::jsonb->'data'->>'participant_token') ~ '^[A-Za-z0-9_-]{43}$',
+  'join_session mengembalikan participant_token 43 karakter base64url'
+);
+
+SELECT is(
+  (SELECT participant_token_hash FROM public.participants WHERE id = (current_setting('test.js_ok1')::jsonb->'data'->>'participant_id')::uuid),
+  app_internal.hash_token(current_setting('test.js_ok1')::jsonb->'data'->>'participant_token'),
+  'hanya hash SHA-256 token yang disimpan di public.participants'
+);
+
+SELECT is(
+  (SELECT capability_flags FROM public.participants WHERE id = (current_setting('test.js_ok1')::jsonb->'data'->>'participant_id')::uuid),
+  ARRAY['lingkungan_terbatas', 'no_fullscreen']::text[],
+  'p_capabilities difilter ke subset resmi tanpa duplikat atau flag asing'
+);
+
+SELECT ok(
+  (
+    SELECT nama_asli = 'Dimas Pratama' AND consent_accepted_at IS NOT NULL
+    FROM public.participant_identities
+    WHERE participant_id = (current_setting('test.js_ok1')::jsonb->'data'->>'participant_id')::uuid
+  ),
+  'participant_identities menyimpan nama_asli ternormalisasi & consent_accepted_at'
+);
+
+SELECT ok(
+  (current_setting('test.js_ok1')::jsonb->'data'->'session'->>'kode') = 'JNWB23'
+  AND (current_setting('test.js_ok1')::jsonb->'data'->'session'->'pengaturan_publik'->>'timer_detik')::int = 30,
+  'respons join_session memuat ringkasan session & pengaturan_publik sesuai kontrak'
+);
+
+SELECT ok(
+  (
+    SELECT count(*) = 1
+       AND position('Dimas' IN string_agg(metadata::text, ',')) = 0
+       AND position('Pratama' IN string_agg(metadata::text, ',')) = 0
+    FROM public.analytics_events
+    WHERE event_name = 'student_joined'
+      AND participant_id = (current_setting('test.js_ok1')::jsonb->'data'->>'participant_id')::uuid
+  ),
+  'event student_joined tercatat di analytics_events tanpa PII nama_asli'
+);
+
+SELECT is(
+  (SELECT user_id FROM public.participants WHERE id = (current_setting('test.js_auth')::jsonb->'data'->>'participant_id')::uuid),
+  '70000000-0000-0000-0000-000000000002'::uuid,
+  'pemanggil authenticated otomatis mengisi participants.user_id'
+);
+
+SELECT ok(
+  NOT has_table_privilege('anon', 'public.participants', 'SELECT')
+  AND NOT has_table_privilege('anon', 'public.participant_identities', 'SELECT'),
+  'role anon tidak memiliki izin SELECT langsung ke participants maupun participant_identities'
+);
+
+-- 9. Nickname kembar #N, 40 join berurutan, & rate limit (6 cek) --------------
+SELECT is(
+  current_setting('test.js_ok2')::jsonb->'data'->>'nickname',
+  'dimas #2'::text,
+  'nickname kembar case-insensitive otomatis diberi sufiks #2'
+);
+
+-- 40 join berurutan dengan nickname panjang 20 karakter yang sama
+CREATE TEMP TABLE _bulk40 (
+  ok boolean,
+  pid uuid,
+  tok text,
+  nick text
+);
+
+DO $$
+DECLARE
+  i int;
+  v_res jsonb;
+  v_dev uuid;
+BEGIN
+  SET LOCAL ROLE anon;
+  FOR i IN 1..40 LOOP
+    v_dev := ('76000000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid;
+    v_res := public.join_session(
+      'JNWB23',
+      'Siswa Ke ' || i,
+      'NamaPanjangDuaPuluhX',
+      v_dev,
+      true
+    );
+    INSERT INTO _bulk40 (ok, pid, tok, nick)
+    VALUES (
+      (v_res->>'ok')::boolean,
+      (v_res->'data'->>'participant_id')::uuid,
+      v_res->'data'->>'participant_token',
+      v_res->'data'->>'nickname'
+    );
+  END LOOP;
+  RESET ROLE;
+END;
+$$;
+
+SELECT ok(
+  (SELECT count(*) = 40 AND count(*) FILTER (WHERE ok IS TRUE) = 40 AND count(DISTINCT tok) = 40 FROM _bulk40),
+  '40 join berurutan dengan nickname sama semuanya sukses dan mendapat 40 token unik'
+);
+
+SELECT ok(
+  (SELECT count(DISTINCT lower(nick)) = 40 AND max(char_length(nick)) <= 24 FROM _bulk40),
+  'seluruh 40 nickname unik (case-insensitive) dan panjang <= 24 karakter'
+);
+
+-- Uji rate limit 10/menit per (kode, device_id) & isolasi antar device_id
+DO $$
+DECLARE
+  i int;
+  v_10 jsonb;
+  v_11 jsonb;
+  v_other jsonb;
+BEGIN
+  SET LOCAL ROLE anon;
+  FOR i IN 1..10 LOOP
+    v_10 := public.join_session(
+      'JNWB23',
+      'Spam ' || i,
+      'Spammer',
+      '77000000-0000-0000-0000-000000000001',
+      true
+    );
+  END LOOP;
+  v_11 := public.join_session(
+    'JNWB23',
+    'Spam 11',
+    'Spammer',
+    '77000000-0000-0000-0000-000000000001',
+    true
+  );
+  v_other := public.join_session(
+    'JNWB23',
+    'Perangkat Lain',
+    'AmanNAT',
+    '77000000-0000-0000-0000-000000000002',
+    true
+  );
+  RESET ROLE;
+
+  PERFORM set_config('test.js_rl10', v_10::text, true);
+  PERFORM set_config('test.js_rl11', v_11::text, true);
+  PERFORM set_config('test.js_rl_other', v_other::text, true);
+END;
+$$;
+
+SELECT is((current_setting('test.js_rl10')::jsonb->>'ok')::boolean, true, 'join ke-10 dalam 1 menit dari device_id sama masih lolos');
+SELECT is(current_setting('test.js_rl11')::jsonb->>'error_code', 'RATE_LIMIT_EXCEEDED'::text, 'join ke-11 dalam 1 menit dari device_id sama ditolak RATE_LIMIT_EXCEEDED');
+SELECT is((current_setting('test.js_rl_other')::jsonb->>'ok')::boolean, true, 'device_id lain pada sesi sama tetap lolos (aman 1 IP Wi-Fi sekolah)');
 
 SELECT * FROM finish();
 
