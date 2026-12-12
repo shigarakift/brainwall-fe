@@ -607,9 +607,9 @@ DECLARE
   v_res jsonb;
   v_dev uuid;
 BEGIN
-  SET LOCAL ROLE anon;
   FOR i IN 1..40 LOOP
     v_dev := ('76000000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid;
+    SET LOCAL ROLE anon;
     v_res := public.join_session(
       'JNWB23',
       'Siswa Ke ' || i,
@@ -617,15 +617,15 @@ BEGIN
       v_dev,
       true
     );
+    RESET ROLE;
     INSERT INTO _bulk40 (ok, pid, tok, nick)
     VALUES (
       (v_res->>'ok')::boolean,
       (v_res->'data'->>'participant_id')::uuid,
-      v_res->'data'->>'participant_token',
-      v_res->'data'->>'nickname'
+      (v_res->'data'->>'participant_token'),
+      (v_res->'data'->>'nickname')
     );
   END LOOP;
-  RESET ROLE;
 END;
 $$;
 
