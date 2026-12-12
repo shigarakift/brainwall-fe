@@ -1,42 +1,42 @@
 {
-  "id": "TASK-116",
-  "title": "Modal Buka Sesi: pilih game, pengaturan, dan Mode Integritas",
-  "category": "functional",
-  "description": "Guru membuka sesi dari aktivitas siap: game kompatibel, pengaturan sesi yang menimpa template, Mode Integritas default Standar, kedaluwarsa opsional (FR-SES-01, FR-ACT-03, FR-INT-01).",
-  "acceptanceCriteria": [
-    "Hanya game kompatibel yang dapat dipilih (pairs: Matching saja; qa: Kuis dan Whack-a-Mole; groups: Group Sort); pilihan lain dinonaktifkan dengan alasan",
-    "Mode Integritas default `Standar` dengan pilihan Off/Standar/Ketat; toggle wajib_nama_asli (default aktif) dan izinkan_main_ulang; `expires_at` opsional dikonversi WIB ke UTC",
-    "Sukses mengarahkan ke `/results/:sessionId` dengan kode dan tautan; error ACTIVITY_NOT_READY dan lainnya ditampilkan ramah",
-    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis CreateSessionModal",
-      "details": "`src/features/sessions/CreateSessionModal.tsx` memakai Modal, Select, Switch, radio Mode Integritas.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Panggil create_session",
-      "details": "Gabungkan hanya override yang diubah dari template; panggil RPC via wrapper; petakan error.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis E2E",
-      "details": "`e2e/creator.spec.ts`: buka sesi qa, default Standar, game tidak kompatibel nonaktif, draft ditolak.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-108",
-    "TASK-71",
-    "TASK-73",
-    "TASK-80"
-  ],
-  "estimatedComplexity": "high",
-  "technicalNotes": [
-    "Menampilkan integrity default Standar memenuhi FR-INT-01."
-  ]
+    "id":  "TASK-116",
+    "title":  "Modal Buka Sesi: pilih game, pengaturan, dan Mode Integritas",
+    "category":  "functional",
+    "description":  "Guru membuka sesi dari aktivitas siap: game kompatibel, pengaturan sesi yang menimpa template, Mode Integritas default Standar, kedaluwarsa opsional (FR-SES-01, FR-ACT-03, FR-INT-01).",
+    "acceptanceCriteria":  [
+                               "Hanya game kompatibel yang dapat dipilih (pairs: Matching saja; qa: Kuis dan Whack-a-Mole; groups: Group Sort); pilihan lain dinonaktifkan dengan alasan",
+                               "Mode Integritas default `Standar` dengan pilihan Off/Standar/Ketat; toggle wajib_nama_asli (default aktif) dan izinkan_main_ulang; `expires_at` opsional dikonversi WIB ke UTC",
+                               "Sukses mengarahkan ke `/results/:sessionId` dengan kode dan tautan; error ACTIVITY_NOT_READY dan lainnya ditampilkan ramah",
+                               "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis CreateSessionModal",
+                      "details":  "`src/features/sessions/CreateSessionModal.tsx` memakai Modal, Select, Switch, radio Mode Integritas.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Panggil create_session",
+                      "details":  "Gabungkan hanya override yang diubah dari template; panggil RPC via wrapper; petakan error.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis E2E",
+                      "details":  "`e2e/creator.spec.ts`: buka sesi qa, default Standar, game tidak kompatibel nonaktif, draft ditolak.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-108",
+                         "TASK-71",
+                         "TASK-73",
+                         "TASK-80"
+                     ],
+    "estimatedComplexity":  "high",
+    "technicalNotes":  [
+                           "Menampilkan integrity default Standar memenuhi FR-INT-01."
+                       ]
 }

@@ -92,16 +92,52 @@ export function buildCsv(rows: readonly SessionResultRow[]): string {
   return `${EXPORT_CSV_BOM}${[headerLine, ...dataLines].join(EXPORT_CSV_CRLF)}${EXPORT_CSV_CRLF}`
 }
 
+export interface ExportCsvRow extends SessionResultRow {
+  session_id?: string
+  is_archived?: boolean
+  archived_at?: string | null
+}
+
+export const CSV_EXPORT_SUCCESS_MESSAGE = 'Berkas CSV nilai kelas berhasil diunduh'
+
+/**
+ * Menyaring baris hasil agar hanya memuat peserta dari sesi terkait dan bukan attempt arsip.
+ */
+export function filterSessionExportRows(
+  rows: readonly ExportCsvRow[],
+  sessionId: string,
+): ExportCsvRow[] {
+  return rows.filter((row) => {
+    if (row.session_id !== undefined && row.session_id !== sessionId) {
+      return false
+    }
+    if (row.is_archived === true || Boolean(row.archived_at)) {
+      return false
+    }
+    return true
+  })
+}
+
+export function buildExportCsvFilename(kode: string, date: Date = new Date()): string {
+  const wib = new Date(date.getTime() + 7 * 60 * 60 * 1000)
+  const year = wib.getUTCFullYear()
+  const month = String(wib.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(wib.getUTCDate()).padStart(2, '0')
+  const cleanKode = kode.trim().toUpperCase() || 'SESI'
+  return `hasil-${cleanKode}-${year}-${month}-${day}.csv`
+}
+
 export function downloadSessionResultsCsv(
   kode: string,
   rows: readonly SessionResultRow[],
+  filename?: string,
 ): void {
   const csv = buildCsv(rows)
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = `hasil-brainwall-${kode.toUpperCase()}.csv`
+  anchor.download = filename ?? `hasil-brainwall-${kode.toUpperCase()}.csv`
   document.body.appendChild(anchor)
   anchor.click()
   document.body.removeChild(anchor)
