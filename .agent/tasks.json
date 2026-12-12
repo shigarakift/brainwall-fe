@@ -1173,7 +1173,7 @@
     "title": "Panduan pengguna guru dan siswa serta panduan impor CSV",
     "category": "documentation",
     "specFilePath": ".agent/tasks/TASK-168.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-169",
@@ -1187,14 +1187,14 @@
     "title": "Kerangka QA_PILOT_REPORT.md dengan pemetaan AC ke tes",
     "category": "documentation",
     "specFilePath": ".agent/tasks/TASK-170.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-171",
     "title": "CHANGELOG.md dan skrip demo/presentasi",
     "category": "documentation",
     "specFilePath": ".agent/tasks/TASK-171.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-172",

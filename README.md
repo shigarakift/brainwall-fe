@@ -8,8 +8,8 @@ Dibangun sebagai SPA statis (**React + TypeScript + Vite**) yang terhubung langs
 ## Prasyarat
 
 - **Node.js `24.x`** (lihat [.nvmrc](.nvmrc), constraint `>=24 <25` di `package.json`)
-- **pnpm `9.15.9`** (repo ini mengunci package manager melalui `only-allow pnpm`; jangan gunakan `npm install` atau `yarn`)
-- **Docker** *(opsional, wajib hanya jika ingin menjalankan Supabase lokal dan tes database `pgTAP`)*
+- **Corepack / pnpm `9.15.9`** (`corepack enable`; repo ini mengunci package manager melalui `only-allow pnpm` — jangan gunakan `npm install` atau `yarn`)
+- **Docker** *(opsional untuk pekerjaan UI dengan mock; wajib untuk menjalankan Supabase lokal dan tes database `pgTAP`)*
 
 ---
 
@@ -46,12 +46,17 @@ Untuk mengerjakan atau menguji migrasi, RLS, dan RPC secara lokal (memerlukan Do
 # Menyalakan instance Supabase lokal & menerapkan semua migrasi
 pnpm exec supabase start
 
+# Reset database lokal dan jalankan seed akun/data demo dari supabase/seed.sql
+pnpm exec supabase db reset
+
 # Menjalankan seluruh unit test pgTAP di supabase/tests/
 pnpm run test:db
 
 # Menghentikan instance Supabase lokal
 pnpm exec supabase stop
 ```
+
+> **Catatan Mock UI tanpa Supabase:** Untuk mengembangkan komponen antarmuka tanpa menyalakan Docker/Supabase, aktifkan `VITE_USE_MOCK=true` di `.env.local` lalu jalankan `pnpm dev`. Data mock tidak boleh dipakai sebagai pengganti uji RLS/RPC server.
 
 ---
 
@@ -86,17 +91,27 @@ brainwall/
 │   ├── rollback/          # Script rollback per migrasi
 │   ├── tests/             # Test suite pgTAP
 │   └── seed.sql           # Data seed lokal
+├── docs/                  # Dokumen PRD, DESIGN, TECH_SPEC, dan panduan
 ├── .env.example           # Template environment variables
-├── TECH_SPEC.md           # Spesifikasi teknis & arsitektur sistem
 └── package.json
 ```
+
+### Dokumen Acuan
+- [PRD (Product Requirements Document)](docs/PRD.md)
+- [TECH_SPEC (Spesifikasi Teknis & Arsitektur)](docs/TECH_SPEC.md)
+- [Panduan Pengguna Guru](docs/PANDUAN_GURU.md)
+- [Panduan Pengguna Siswa](docs/PANDUAN_SISWA.md)
+- [Panduan Impor CSV](docs/PANDUAN_IMPOR_CSV.md)
+- [Kerangka QA & Pilot Report](docs/QA_PILOT_REPORT.md)
+- [Skrip Demo Sidang](docs/SKRIP_DEMO.md)
+- [Changelog](CHANGELOG.md)
 
 ---
 
 ## Aturan Kerja Tim & Keamanan Repo
 
-1. **Jangan pernah commit secret atau `.env`**  
-   Repositori ini bersifat **Public**. Hanya `VITE_SUPABASE_ANON_KEY` yang boleh dipakai di klien. **Jangan pernah** menaruh `SUPABASE_SERVICE_ROLE_KEY` di kode frontend, `.env.example`, log, atau riwayat Git.
+1. **Jangan pernah commit `.env.local`, dump database, atau kunci rahasia**  
+   Repositori ini bersifat **Public**. Hanya `VITE_SUPABASE_ANON_KEY` yang boleh dipakai di klien. **Dilarang keras** melakukan commit file `.env.local`, dump SQL (`backups/*.sql`), `SUPABASE_SERVICE_ROLE_KEY`, token privat, atau kata sandi di kode frontend, `.env.example`, log, maupun riwayat Git.
 2. **Jangan copy-paste menimpa root folder proyek**  
    Selalu kerjakan perubahan di dalam branch Git yang sudah sinkron. Menimpa folder root secara manual berisiko menghapus folder `supabase/`, `.github/`, dan konfigurasi linter/formatter tim.
 3. **Aturan migrasi database (`supabase/migrations/`)**  
