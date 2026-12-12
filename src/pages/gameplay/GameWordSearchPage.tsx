@@ -162,40 +162,42 @@ export function GameWordSearchPage() {
       onTogglePause={() => setPaused((p) => !p)}
       helperHint="Cari kata, temukan jawabannya!"
     >
-      <div className="mx-auto grid max-w-[1592px] items-start gap-6 pt-1 lg:grid-cols-[310px_minmax(0,1fr)_408px]">
-        {/* Left: Cara Main & Progres Game */}
-        <div className="flex flex-col gap-6 lg:pt-7">
-          <section className="relative overflow-hidden flex flex-col gap-5 rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.2)]">
+      <div className="mx-auto grid max-w-[1592px] items-start gap-4 pt-1 sm:gap-6 lg:grid-cols-[310px_minmax(0,1fr)_408px]">
+        {/* Left: Cara Main & Progres Game (appears last on mobile so clue + grid are immediately visible) */}
+        <div className="order-3 flex flex-col gap-3 sm:gap-6 lg:order-1 lg:pt-7">
+          <section className="relative overflow-hidden flex flex-col gap-4 rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.2)] sm:gap-5 sm:rounded-[24px] sm:p-6">
             <img
               src={openBookGameSvg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2 -right-2 h-[72px] w-auto opacity-30"
+              className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[72px] w-auto opacity-30 sm:block"
             />
             <div className="relative z-10">
-              <h2 className="font-display text-[24px] font-extrabold text-[#102678]">Cara Main</h2>
+              <h2 className="font-display text-[17px] font-extrabold text-[#102678] sm:text-[24px]">
+                Cara Main
+              </h2>
 
-              <ol className="mt-6 space-y-5 font-display text-[14px] font-bold leading-snug text-[#102678]">
-                <li className="flex items-start gap-3.5">
-                  <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+              <ol className="mt-3 space-y-2.5 font-display text-[13px] font-bold leading-snug text-[#102678] sm:mt-6 sm:space-y-5 sm:text-[14px]">
+                <li className="flex items-start gap-2.5 sm:gap-3.5">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[13px]">
                     1
                   </span>
                   <span>Baca pertanyaan aktif di sebelah kanan.</span>
                 </li>
-                <li className="flex items-start gap-3.5">
-                  <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+                <li className="flex items-start gap-2.5 sm:gap-3.5">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[13px]">
                     2
                   </span>
                   <span>Cari jawabannya di dalam kumpulan huruf.</span>
                 </li>
-                <li className="flex items-start gap-3.5">
-                  <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+                <li className="flex items-start gap-2.5 sm:gap-3.5">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[13px]">
                     3
                   </span>
                   <span>Tarik dari huruf pertama sampai huruf terakhir.</span>
                 </li>
-                <li className="flex items-start gap-3.5">
-                  <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+                <li className="flex items-start gap-2.5 sm:gap-3.5">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[13px]">
                     4
                   </span>
                   <span>Temukan semua jawaban untuk menyelesaikan game.</span>
@@ -203,7 +205,7 @@ export function GameWordSearchPage() {
               </ol>
             </div>
 
-            <div className="relative z-10 mt-6">
+            <div className="relative z-10 mt-3 sm:mt-6">
               <GameHintButton
                 onClick={handleUseHint}
                 label="Petunjuk"
@@ -214,29 +216,29 @@ export function GameWordSearchPage() {
             </div>
           </section>
 
-          <section className="relative overflow-hidden min-h-[260px] rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-6 pt-7 shadow-[0_20px_44px_rgba(9,36,119,0.2)]">
+          <section className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.2)] sm:min-h-[260px] sm:rounded-[24px] sm:p-6 sm:pt-7">
             <img
               src={lightGameSvg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-2 right-2 h-[74px] w-auto opacity-55"
+              className="pointer-events-none absolute bottom-2 right-2 hidden h-[74px] w-auto opacity-55 sm:block"
             />
-            <h3 className="relative z-10 font-display text-[23px] font-extrabold text-[#102678]">
+            <h3 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[23px]">
               Progres Game
             </h3>
-            <p className="relative z-10 mt-2 font-display text-[62px] font-extrabold leading-none text-[#246bfd]">
+            <p className="relative z-10 mt-1.5 font-display text-[34px] font-extrabold leading-none text-[#246bfd] sm:mt-2 sm:text-[62px]">
               {foundIds.length}{' '}
-              <span className="text-[20px] font-bold text-[#102678]">
+              <span className="text-[14px] font-bold text-[#102678] sm:text-[20px]">
                 / {WORD_SEARCH_ITEMS.length} terjawab
               </span>
             </p>
-            <div className="relative z-10 mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#d5e2ff]">
+            <div className="relative z-10 mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#d5e2ff] sm:mt-4">
               <div
                 className="h-full rounded-full bg-[#246bfd] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <p className="relative z-10 mt-4 font-display text-[15px] font-semibold leading-snug text-[#52658d]">
+            <p className="relative z-10 mt-2.5 font-display text-[13px] font-semibold leading-snug text-[#52658d] sm:mt-4 sm:text-[15px]">
               {remainingWords > 0
                 ? `Tinggal ${remainingWords} kata lagi! Tetap fokus, kamu pasti bisa.`
                 : 'Semua 6 kata berhasil ditemukan! Luar biasa!'}
@@ -246,7 +248,7 @@ export function GameWordSearchPage() {
 
         {/* Center: Papan Huruf */}
         <section
-          className="flex flex-col justify-between rounded-[24px] bg-[#f4f7ff] p-6 shadow-[0_22px_48px_rgba(9,36,119,0.24)] select-none sm:p-7 lg:mt-7"
+          className="order-2 flex flex-col justify-between rounded-[20px] bg-[#f4f7ff] p-3.5 shadow-[0_22px_48px_rgba(9,36,119,0.24)] select-none sm:rounded-[24px] sm:p-7 lg:order-2 lg:mt-7"
           onMouseLeave={() => {
             if (dragStart) {
               setDragStart(null)
@@ -255,16 +257,26 @@ export function GameWordSearchPage() {
           }}
         >
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="font-display text-[24px] font-extrabold text-[#102678] sm:text-[26px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+              <h1 className="font-display text-[17px] font-extrabold text-[#102678] sm:text-[26px]">
                 Cari Kata • Jaringan Komputer
               </h1>
-              <span className="inline-flex h-[34px] items-center rounded-[10px] bg-[#e1eaff] px-4 font-display text-[14px] font-extrabold text-[#1647ad]">
-                {WORD_SEARCH_ITEMS.length} kata
-              </span>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={handleUseHint}
+                  disabled={hintsLeft <= 0}
+                  className="inline-flex h-[28px] items-center gap-1 rounded-[8px] bg-[#fff0b3] px-2.5 font-display text-[11.5px] font-extrabold text-[#76581a] ring-1 ring-[#ffc53d] disabled:opacity-50 lg:hidden"
+                >
+                  <span>Hint ({hintsLeft})</span>
+                </button>
+                <span className="inline-flex h-[28px] items-center rounded-[8px] bg-[#e1eaff] px-3 font-display text-[12px] font-extrabold text-[#1647ad] sm:h-[34px] sm:rounded-[10px] sm:px-4 sm:text-[14px]">
+                  {foundIds.length}/{WORD_SEARCH_ITEMS.length} kata
+                </span>
+              </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-9 gap-2 sm:gap-3">
+            <div className="mt-3 grid grid-cols-9 gap-1 sm:mt-6 sm:gap-3">
               {WORD_SEARCH_GRID.map((rowArr, r) =>
                 rowArr.map((letter, c) => {
                   const key = coordKey(r, c)
@@ -286,7 +298,7 @@ export function GameWordSearchPage() {
                         if (dragStart) setHoverCoord({ row: r, col: c })
                       }}
                       onMouseUp={() => finishSelection({ row: r, col: c })}
-                      className={`flex aspect-[70/66] w-full items-center justify-center rounded-[10px] font-display text-[22px] font-extrabold transition-all sm:text-[26px] ${
+                      className={`flex aspect-square w-full items-center justify-center rounded-[6px] font-display text-[14px] font-extrabold transition-all sm:aspect-[70/66] sm:rounded-[10px] sm:text-[26px] ${
                         isSelected
                           ? 'bg-[#246bfd] text-white shadow-sm scale-[1.03]'
                           : isActiveGreen
@@ -306,28 +318,28 @@ export function GameWordSearchPage() {
             </div>
           </div>
 
-          <p className="mt-6 font-display text-[14px] font-semibold text-[#52658d]">
+          <p className="mt-3 font-display text-[12px] font-semibold text-[#52658d] sm:mt-6 sm:text-[14px]">
             Tarik mendatar, menurun, atau diagonal. Kata bisa dibaca dua arah.
           </p>
         </section>
 
-        {/* Right: Pertanyaan Cari Kata */}
+        {/* Right: Pertanyaan Cari Kata (shown first on mobile) */}
         <GameQuestionBanner
           badgeLabel="Pertanyaan Aktif"
           showMascot={false}
           illustration="question"
-          className="h-full"
+          className="order-1 h-full lg:order-3"
           sectionClassName="h-full"
-          cardClassName="flex h-full flex-col justify-between p-6 pt-10"
+          cardClassName="flex h-full flex-col justify-between px-4 pb-4 pt-7 sm:p-6 sm:pt-10"
         >
           <div>
-            <h2 className="mt-2 font-display text-[22px] font-extrabold leading-snug text-[#102678]">
+            <h2 className="mt-1 font-display text-[16px] font-extrabold leading-snug text-[#102678] sm:mt-2 sm:text-[22px]">
               {activeItem.clue}
             </h2>
 
             {/* Active Word Answer Box */}
-            <div className="mt-5 rounded-[16px] bg-white p-5 text-center shadow-xs">
-              <p className="font-display text-[30px] font-extrabold tracking-[0.28em] text-[#102678]">
+            <div className="mt-3 rounded-[12px] bg-white p-3 text-center shadow-xs sm:mt-5 sm:rounded-[16px] sm:p-5">
+              <p className="font-display text-[20px] font-extrabold tracking-[0.22em] text-[#102678] sm:text-[30px] sm:tracking-[0.28em]">
                 {activeSolved
                   ? activeItem.word
                   : activeItem.word
@@ -378,7 +390,7 @@ export function GameWordSearchPage() {
               />
             </div>
 
-            <div className="mt-7">
+            <div className="mt-4 hidden lg:block">
               <p className="font-display text-[13px] font-extrabold tracking-wider text-[#52658d]">
                 KATA DITEMUKAN
               </p>
@@ -417,7 +429,7 @@ export function GameWordSearchPage() {
             </div>
           </div>
 
-          <p className="mt-6 font-display text-[14px] font-semibold text-[#52658d]">
+          <p className="mt-3 font-display text-[12px] font-semibold text-[#52658d] sm:mt-6 sm:text-[14px]">
             {foundIds.length} dari {WORD_SEARCH_ITEMS.length} kata berhasil kamu temukan.
           </p>
         </GameQuestionBanner>

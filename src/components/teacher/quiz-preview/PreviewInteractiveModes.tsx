@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, Lock } from 'lucide-react'
 import lightGameSvg from '@/assets/gameplay/light-game.svg'
 import openBookGameSvg from '@/assets/gameplay/open-book-game.svg'
@@ -38,8 +38,6 @@ interface ScoreCallbackProps {
   }) => void
 }
 
-const ROW_TOP_CENTERS = [44, 156, 268] // Centers for SVG line connectors across 3 rows
-
 export function CocokkanPasanganBoard({
   onAddScore,
   onFeedback,
@@ -48,6 +46,12 @@ export function CocokkanPasanganBoard({
   const { triggerAnswerFeedback } = usePreview()
   const [selectedLeft, setSelectedLeft] = useState<string | null>('1')
   const [connections, setConnections] = useState<Record<string, string>>({}) // leftId -> rightPairId
+  const boardRef = useRef<HTMLDivElement | null>(null)
+  const leftDotRefs = useRef<Record<string, HTMLSpanElement | null>>({})
+  const rightDotRefs = useRef<Record<string, HTMLSpanElement | null>>({})
+  const [wires, setWires] = useState<
+    Array<{ key: string; x1: number; y1: number; x2: number; y2: number; ok: boolean }>
+  >([])
 
   const rightPairs = MATCHING_RIGHT_ORDER_IDS.map(
     (id) => INITIAL_MATCHING_PAIRS.find((p) => p.id === id)!,
@@ -55,6 +59,38 @@ export function CocokkanPasanganBoard({
   const rightLetters = ['A', 'B', 'C'] as const
 
   const correctCount = Object.entries(connections).filter(([l, r]) => l === r).length
+
+  const measureWires = useCallback(() => {
+    const board = boardRef.current
+    if (!board) return
+    const boardRect = board.getBoundingClientRect()
+    const nextWires: Array<{ key: string; x1: number; y1: number; x2: number; y2: number; ok: boolean }> = []
+    for (const [leftId, rightId] of Object.entries(connections)) {
+      const lDot = leftDotRefs.current[leftId]
+      const rDot = rightDotRefs.current[rightId]
+      if (!lDot || !rDot) continue
+      const lRect = lDot.getBoundingClientRect()
+      const rRect = rDot.getBoundingClientRect()
+      nextWires.push({
+        key: `${leftId}-${rightId}`,
+        x1: lRect.left - boardRect.left + lRect.width / 2,
+        y1: lRect.top - boardRect.top + lRect.height / 2,
+        x2: rRect.left - boardRect.left + rRect.width / 2,
+        y2: rRect.top - boardRect.top + rRect.height / 2,
+        ok: leftId === rightId,
+      })
+    }
+    setWires(nextWires)
+  }, [connections])
+
+  useLayoutEffect(() => {
+    measureWires()
+  }, [measureWires])
+
+  useEffect(() => {
+    window.addEventListener('resize', measureWires)
+    return () => window.removeEventListener('resize', measureWires)
+  }, [measureWires])
 
   const handleRightClick = (rightPairId: string) => {
     if (!selectedLeft) {
@@ -71,80 +107,56 @@ export function CocokkanPasanganBoard({
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1452px] pb-4 pt-2">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto flex w-full max-w-[1452px] flex-1 flex-col justify-between gap-2.5 lg:block lg:pb-4 lg:pt-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 sm:gap-4">
         <button
           type="button"
           onClick={onOpenModeMenu}
-          className="inline-flex h-[52px] items-center rounded-[12px] bg-[#e1eaff] px-5 font-display text-[17px] font-bold text-[#1647ad] transition-colors hover:bg-white"
+          className="inline-flex h-[38px] items-center rounded-[10px] bg-[#e1eaff] px-3.5 font-display text-[13px] font-bold text-[#1647ad] transition-colors hover:bg-white sm:h-[52px] sm:rounded-[12px] sm:px-5 sm:text-[17px]"
         >
           ‹  Kembali ke mode
         </button>
 
-        <span className="rounded-[10px] bg-[#246bfd] px-8 py-2 font-display text-[17px] font-bold text-white shadow">
+        <span className="rounded-[10px] bg-[#246bfd] px-4 py-1.5 font-display text-[13px] font-bold text-white shadow sm:px-8 sm:py-2 sm:text-[17px]">
           Cocokkan Pasangan
         </span>
 
-        <div className="w-[180px] hidden sm:block" />
+        <div className="hidden w-[180px] sm:block" />
       </div>
 
-      <p className="mt-4 text-center font-display text-[22px] font-extrabold text-white sm:text-[26px]">
+      <p className="mt-1 shrink-0 text-center font-display text-[14px] font-extrabold text-white sm:mt-4 sm:text-[26px]">
         Pasangkan istilah di kiri dengan penjelasan yang tepat di kanan.
       </p>
 
-      <div className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,1120px)_308px]">
+      <div className="my-auto grid items-start gap-3 py-1 sm:my-0 sm:mt-4 sm:gap-5 sm:py-0 lg:grid-cols-[minmax(0,1120px)_308px]">
         {/* Interactive Pairing Board wrapped with Mascot Banner */}
         <GameQuestionBanner
           badgeLabel="Cocokkan Pasangan"
           illustration="book"
-          cardClassName="px-6 pb-7 pt-16 sm:px-6 sm:pb-7 sm:pt-16"
+          cardClassName="px-2.5 pb-4 pt-8 sm:px-6 sm:pb-7 sm:pt-16"
         >
-          <div className="relative">
-            {/* Desktop SVG Connector Lines */}
+          <div ref={boardRef} className="relative">
+            {/* Responsive SVG Connector Lines (visible on mobile & desktop!) */}
             <svg
-              viewBox="0 0 1072 312"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
               aria-hidden="true"
             >
-              {Object.entries(connections).map(([leftId, rightId]) => {
-                const li = INITIAL_MATCHING_PAIRS.findIndex((p) => p.id === leftId)
-                const ri = rightPairs.findIndex((p) => p.id === rightId)
-                if (li < 0 || ri < 0) return null
-                const y1 = ROW_TOP_CENTERS[li]
-                const y2 = ROW_TOP_CENTERS[ri]
-                const ok = leftId === rightId
+              {wires.map((w) => {
+                const midX = (w.x1 + w.x2) / 2
                 return (
                   <path
-                    key={`${leftId}-${rightId}`}
-                    d={`M 382 ${y1} C 434 ${y1}, 486 ${y2}, 538 ${y2}`}
-                    stroke={ok ? '#167450' : '#d83c5d'}
-                    strokeWidth="4"
+                    key={w.key}
+                    d={`M ${w.x1} ${w.y1} C ${midX} ${w.y1}, ${midX} ${w.y2}, ${w.x2} ${w.y2}`}
+                    stroke={w.ok ? '#167450' : '#d83c5d'}
+                    strokeWidth="3.5"
                     strokeLinecap="round"
                     fill="none"
                   />
                 )
               })}
-              {selectedLeft && !connections[selectedLeft] && (() => {
-                const li = INITIAL_MATCHING_PAIRS.findIndex((p) => p.id === selectedLeft)
-                const startY = ROW_TOP_CENTERS[li] ?? 44
-                return (
-                  <g>
-                    <path
-                      d={`M 382 ${startY} Q 430 132 475 180`}
-                      stroke="#246bfd"
-                      strokeWidth="4"
-                      strokeDasharray="8 6"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <circle cx="475" cy="180" r="8" fill="#ffffff" stroke="#246bfd" strokeWidth="3.5" />
-                  </g>
-                )
-              })()}
             </svg>
 
-            <div className="relative z-10 space-y-6">
+            <div className="relative z-20 space-y-2.5 sm:space-y-6">
               {INITIAL_MATCHING_PAIRS.map((leftItem, rowIdx) => {
                 const rightItem = rightPairs[rowIdx]!
                 const isSelected = selectedLeft === leftItem.id
@@ -154,12 +166,12 @@ export function CocokkanPasanganBoard({
                 return (
                   <div
                     key={leftItem.id}
-                    className="grid items-center gap-4 lg:grid-cols-[340px_1fr_492px]"
+                    className="grid grid-cols-[minmax(0,0.88fr)_38px_minmax(0,1.26fr)] items-center gap-1 sm:grid-cols-[minmax(0,0.95fr)_64px_minmax(0,1.35fr)] sm:gap-2 lg:grid-cols-[340px_1fr_492px] lg:gap-4"
                   >
                     <button
                       type="button"
                       onClick={() => setSelectedLeft(leftItem.id)}
-                      className={`flex h-[88px] items-center gap-5 rounded-[16px] px-5 text-left transition-all ${
+                      className={`flex min-h-[54px] items-center gap-2 rounded-[12px] px-2.5 py-2 text-left transition-all sm:h-[88px] sm:gap-5 sm:rounded-[16px] sm:px-5 ${
                         isSelected
                           ? 'bg-[#e4edff] ring-2 ring-[#246bfd]'
                           : linkedRight
@@ -167,27 +179,33 @@ export function CocokkanPasanganBoard({
                             : 'bg-white/95 hover:bg-white'
                       }`}
                     >
-                      <span className="font-display text-[22px] font-extrabold text-[#246bfd]">
+                      <span className="font-display text-[13px] font-extrabold text-[#246bfd] sm:text-[22px]">
                         {rowIdx + 1}
                       </span>
-                      <span className="font-display text-[23px] font-extrabold text-[#102678]">
+                      <span className="truncate font-display text-[12.5px] font-extrabold text-[#102678] sm:text-[23px]">
                         {leftItem.term}
                       </span>
                     </button>
 
-                    <div className="hidden items-center justify-between px-4 lg:flex">
+                    <div className="flex items-center justify-between px-0.5 sm:px-2 lg:px-4">
                       <span
-                        className={`size-5 rounded-full ${
+                        ref={(el) => {
+                          leftDotRefs.current[leftItem.id] = el
+                        }}
+                        className={`size-3 rounded-full border-2 border-white shadow-xs sm:size-4 lg:size-5 ${
                           isSelected || linkedRight ? 'bg-[#246bfd]' : 'bg-[#a9c4fa]'
                         }`}
                       />
                       {isSelected && (
-                        <span className="rounded-[10px] bg-[#e1eaff] px-3 py-1 font-display text-[12px] font-bold text-[#1647ad]">
+                        <span className="hidden rounded-[10px] bg-[#e1eaff] px-3 py-1 font-display text-[12px] font-bold text-[#1647ad] lg:inline">
                           Sedang menarik…
                         </span>
                       )}
                       <span
-                        className={`size-5 rounded-full ${
+                        ref={(el) => {
+                          rightDotRefs.current[rightItem.id] = el
+                        }}
+                        className={`size-3 rounded-full border-2 border-white shadow-xs sm:size-4 lg:size-5 ${
                           isRightMatched ? 'bg-[#246bfd]' : 'bg-[#a9c4fa]'
                         }`}
                       />
@@ -196,16 +214,16 @@ export function CocokkanPasanganBoard({
                     <button
                       type="button"
                       onClick={() => handleRightClick(rightItem.id)}
-                      className={`flex min-h-[88px] items-center gap-4 rounded-[16px] px-5 py-3 text-left transition-all ${
+                      className={`flex min-h-[54px] items-center gap-2 rounded-[12px] px-2.5 py-2 text-left transition-all sm:min-h-[88px] sm:gap-4 sm:rounded-[16px] sm:px-5 sm:py-3 ${
                         isRightMatched
                           ? 'bg-[#dbe8ff] ring-2 ring-[#246bfd]'
                           : 'bg-white/95 hover:bg-white'
                       }`}
                     >
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#246bfd] font-display text-[20px] font-extrabold text-white">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#246bfd] font-display text-[12px] font-extrabold text-white sm:size-11 sm:text-[20px]">
                         {rightLetters[rowIdx]}
                       </span>
-                      <span className="whitespace-pre-line font-display text-[17px] font-bold leading-snug text-[#102678]">
+                      <span className="whitespace-pre-line font-display text-[11.5px] font-bold leading-snug text-[#102678] sm:text-[17px]">
                         {rightItem.meaning}
                       </span>
                     </button>
@@ -217,31 +235,34 @@ export function CocokkanPasanganBoard({
         </GameQuestionBanner>
 
         {/* Right Progress Sidebar */}
-        <aside className="relative overflow-hidden flex flex-col justify-between rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.22)] lg:mt-10">
+        <aside className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-3.5 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[24px] sm:p-6 lg:mt-10">
           <img
             src={lightGameSvg}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -right-2 h-[78px] w-auto opacity-55"
+            className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[78px] w-auto opacity-55 lg:block"
           />
           <div className="relative z-10">
-            <h2 className="font-display text-[22px] font-extrabold text-[#102678]">
-              Progres Game
-            </h2>
-            <p className="mt-4 font-display text-[48px] font-extrabold leading-none text-[#246bfd]">
-              {correctCount} / 3
-            </p>
-            <p className="mt-1 font-display text-[16px] font-semibold text-[#52658d]">
+            <div className="flex items-baseline justify-between gap-2 lg:block">
+              <h2 className="font-display text-[15px] font-extrabold text-[#102678] sm:text-[22px]">
+                Progres Game
+              </h2>
+              <p className="font-display text-[24px] font-extrabold leading-none text-[#246bfd] sm:mt-4 sm:text-[48px]">
+                {correctCount} / 3{' '}
+                <span className="text-[12px] font-semibold text-[#52658d] lg:hidden">pasangan</span>
+              </p>
+            </div>
+            <p className="mt-1 hidden font-display text-[16px] font-semibold text-[#52658d] lg:block">
               pasangan benar
             </p>
-            <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-[#d5e2ff]">
+            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#d5e2ff] sm:mt-5">
               <div
                 className="h-full rounded-full bg-[#246bfd] transition-all"
                 style={{ width: `${(correctCount / 3) * 100}%` }}
               />
             </div>
 
-            <div className="mt-7">
+            <div className="mt-7 hidden lg:block">
               <p className="font-display text-[12px] font-bold tracking-wider text-[#52658d]">
                 ATURAN SKOR
               </p>
@@ -258,15 +279,16 @@ export function CocokkanPasanganBoard({
             </div>
           </div>
 
-          <p className="relative z-10 mt-6 font-display text-[13px] font-semibold text-[#52658d]">
+          <p className="relative z-10 mt-6 hidden font-display text-[13px] font-semibold text-[#52658d] lg:block">
             Klik titik kiri lalu klik jawaban di kanan.
           </p>
         </aside>
       </div>
 
       {/* Bottom Action Bar */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-1 flex shrink-0 flex-wrap items-center justify-between gap-2.5 sm:mt-6 sm:gap-4">
         <GameSurrenderButton
+          className="flex-1 sm:flex-none"
           onClick={() => {
             setConnections({ '1': '1', '2': '2', '3': '3' })
             setSelectedLeft(null)
@@ -274,11 +296,11 @@ export function CocokkanPasanganBoard({
           }}
         />
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setSelectedLeft(null)}
-            className="h-[52px] rounded-[12px] bg-[#d4e2ff] px-6 font-display text-[17px] font-bold text-[#1647ad] hover:bg-white"
+            className="h-[44px] rounded-[12px] bg-[#d4e2ff] px-3.5 font-display text-[13px] font-bold text-[#1647ad] hover:bg-white sm:h-[52px] sm:px-6 sm:text-[17px]"
           >
             Reset garis
           </button>
@@ -289,15 +311,20 @@ export function CocokkanPasanganBoard({
               setSelectedLeft('1')
               onFeedback('Semua garis pasangan direset.')
             }}
-            className="h-[52px] rounded-[12px] bg-[#e1eaff] px-6 font-display text-[17px] font-bold text-[#1647ad] hover:bg-white"
+            className="h-[44px] rounded-[12px] bg-[#e1eaff] px-3.5 font-display text-[13px] font-bold text-[#1647ad] hover:bg-white sm:h-[52px] sm:px-6 sm:text-[17px]"
           >
             Reset semua
           </button>
         </div>
 
-        <GameNextButton onClick={() => onFeedback('Pasangan diperiksa!')} />
+        <GameNextButton
+          className="w-full sm:w-auto"
+          onClick={() => onFeedback('Pasangan diperiksa!')}
+        />
       </div>
-      <GameBottomDashes />
+      <div className="hidden sm:block">
+        <GameBottomDashes />
+      </div>
     </div>
   )
 }
@@ -415,75 +442,79 @@ export function SusunKataBoard({ onAddScore, onFeedback, onComplete }: ScoreCall
   }
 
   return (
-    <div className="mx-auto w-full max-w-[960px] pb-6 pt-2">
-      <div className="flex items-center justify-between font-display text-[14px] font-bold tracking-wider text-white">
+    <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col justify-between gap-2.5 pt-1 sm:block sm:pb-6 sm:pt-2">
+      <div className="flex shrink-0 items-center justify-between font-display text-[11.5px] font-bold tracking-wider text-white sm:text-[14px]">
         <span>TANTANGAN SUSUN KATA</span>
-        <span>Soal aktif</span>
+        <span>Soal {questionIdx + 1} dari {WORD_ORDER_QUESTIONS_10.length}</span>
       </div>
 
-      <div className="mt-3">
-        <GameQuestionBanner
-          badgeLabel="✦ Susun Kata"
-          illustration="light"
-          borderTone={borderTone}
-          cardClassName="flex min-h-[128px] items-center justify-center px-6 py-10 sm:pt-12"
+      <div className="my-auto flex flex-col gap-3 py-1 sm:my-0 sm:block sm:py-0">
+        <div className="sm:mt-3">
+          <GameQuestionBanner
+            badgeLabel="✦ Susun Kata"
+            illustration="light"
+            borderTone={borderTone}
+            cardClassName="flex min-h-[88px] items-center justify-center px-4 pb-4 pt-7 sm:min-h-[128px] sm:px-6 sm:py-10 sm:pt-12"
+          >
+            <div
+              key={`q-${questionIdx}`}
+              className={`animate-question-enter text-center transition-all duration-500 ease-in-out ${
+                isFadingOut ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
+              }`}
+            >
+              <p className="flex flex-wrap items-center justify-center gap-1.5 font-display text-[17px] font-extrabold text-[#092477] sm:gap-3 sm:text-[31px]">
+                <span>{currentQuestion.prompt}</span>
+                <span className="rounded-[8px] bg-[#d2e1ff] px-2.5 py-0.5 text-[#092477] sm:rounded-[10px] sm:px-3.5">
+                  {currentQuestion.highlightToken}
+                </span>
+                <span>?</span>
+              </p>
+            </div>
+          </GameQuestionBanner>
+        </div>
+
+        {/* 20 Guaranteed Scrambled Letter Tiles — Square proportions (no squashed/gepeng boxes!) */}
+        <div
+          className={`rounded-[16px] border border-white/80 bg-gradient-to-b from-[#f5f9ff] to-[#e2ecff] p-3 shadow-[0_18px_40px_rgba(9,36,119,0.2)] transition-all duration-500 ease-in-out sm:mt-7 sm:rounded-[24px] sm:px-9 sm:py-7 ${
+            isFadingOut ? 'scale-[0.97] opacity-0' : 'scale-100 opacity-100'
+          }`}
         >
           <div
-            key={`q-${questionIdx}`}
-            className={`animate-question-enter text-center transition-all duration-500 ease-in-out ${
-              isFadingOut ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
-            }`}
+            key={`tiles-${questionIdx}`}
+            className="animate-question-enter mx-auto grid max-w-[272px] grid-cols-5 gap-2 sm:max-w-none sm:grid-cols-10 sm:gap-3.5"
           >
-            <p className="flex flex-wrap items-center justify-center gap-3 font-display text-[25px] font-extrabold text-[#092477] sm:text-[31px]">
-              <span>{currentQuestion.prompt}</span>
-              <span className="rounded-[10px] bg-[#d2e1ff] px-3.5 py-0.5 text-[#092477]">
-                {currentQuestion.highlightToken}
-              </span>
-              <span>?</span>
-            </p>
+            {tiles.map((letter, idx) => {
+              const used = usedTileIndices.includes(idx)
+              return (
+                <button
+                  key={`${questionIdx}-${idx}-${letter}`}
+                  type="button"
+                  disabled={used || isLocked}
+                  onClick={() => handleTileClick(letter, idx)}
+                  className={`flex aspect-square w-full items-center justify-center rounded-[12px] font-display text-[17px] font-extrabold transition-all sm:max-h-[68px] sm:rounded-[18px] sm:text-[26px] ${
+                    used
+                      ? 'scale-95 bg-[#c5d7fb] text-[#52658d] opacity-65'
+                      : 'bg-gradient-to-b from-[#2372ff] to-[#0853f6] text-white shadow-[0_6px_14px_rgba(36,107,253,0.3)] hover:-translate-y-0.5 active:scale-95'
+                  }`}
+                >
+                  {letter}
+                </button>
+              )
+            })}
           </div>
-        </GameQuestionBanner>
-      </div>
-
-      {/* 20 Guaranteed Scrambled Letter Tiles (fade out & re-appear scrambled cleanly on transition) */}
-      <div
-        className={`mt-7 rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f5f9ff] to-[#e2ecff] p-4 shadow-[0_18px_40px_rgba(9,36,119,0.2)] transition-all duration-500 ease-in-out sm:px-9 sm:py-7 ${
-          isFadingOut ? 'scale-[0.97] opacity-0' : 'scale-100 opacity-100'
-        }`}
-      >
-        <div
-          key={`tiles-${questionIdx}`}
-          className="animate-question-enter grid grid-cols-5 gap-2.5 sm:grid-cols-10 sm:gap-4"
-        >
-          {tiles.map((letter, idx) => {
-            const used = usedTileIndices.includes(idx)
-            return (
-              <button
-                key={`${questionIdx}-${idx}-${letter}`}
-                type="button"
-                disabled={used || isLocked}
-                onClick={() => handleTileClick(letter, idx)}
-                className={`flex aspect-square w-full items-center justify-center rounded-[14px] font-display text-[20px] font-extrabold transition-all sm:aspect-auto sm:h-[68px] sm:rounded-[20px] sm:text-[26px] ${
-                  used
-                    ? 'scale-95 bg-[#c5d7fb] text-[#52658d] opacity-65'
-                    : 'bg-gradient-to-b from-[#2372ff] to-[#0853f6] text-white shadow-[0_6px_14px_rgba(36,107,253,0.3)] hover:-translate-y-0.5 active:scale-95'
-                }`}
-              >
-                {letter}
-              </button>
-            )
-          })}
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="shrink-0 sm:mt-6">
         <div className="flex flex-wrap items-center justify-between gap-2 font-display text-white">
-          <span className="text-[18px] font-extrabold">Jawabanmu</span>
-          <span className="text-[14px] font-medium">Klik huruf di atas atau ketik langsung di bawah.</span>
+          <span className="text-[14px] font-extrabold sm:text-[18px]">Jawabanmu</span>
+          <span className="hidden text-[14px] font-medium sm:inline">
+            Klik huruf di atas atau ketik langsung di bawah.
+          </span>
         </div>
 
-        <label className="mt-2 flex h-[70px] items-center gap-4 rounded-[14px] border border-white/80 bg-[#f9fbff] px-6 shadow-[0_12px_28px_rgba(9,36,119,0.18)]">
-          <IconPreviewPencil className="size-6 shrink-0 text-[#246bfd]" />
+        <label className="mt-1.5 flex h-[52px] items-center gap-3 rounded-[12px] border border-white/80 bg-[#f9fbff] px-4 shadow-[0_12px_28px_rgba(9,36,119,0.18)] sm:mt-2 sm:h-[70px] sm:gap-4 sm:rounded-[14px] sm:px-6">
+          <IconPreviewPencil className="size-5 shrink-0 text-[#246bfd] sm:size-6" />
           <input
             type="text"
             disabled={isLocked}
@@ -495,54 +526,52 @@ export function SusunKataBoard({ onAddScore, onFeedback, onComplete }: ScoreCall
                 handleSubmit()
               }
             }}
-            placeholder="Ketik jawaban di sini..."
-            className="w-full bg-transparent font-display text-[20px] font-bold tracking-wide text-[#092477] placeholder:font-semibold placeholder:text-[#526387] outline-none"
+            placeholder="Ketik atau klik huruf di atas..."
+            className="w-full bg-transparent font-display text-[15px] font-bold tracking-wide text-[#092477] placeholder:font-semibold placeholder:text-[#526387] outline-none sm:text-[20px]"
           />
         </label>
-      </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
-        <GameSurrenderButton
-          className="order-2 w-full sm:order-1 sm:w-auto"
-          disabled={isLocked}
-          onClick={() => {
-            setAnswerText(currentQuestion.answer)
-            onFeedback(`Jawaban dibuka: ${currentQuestion.answer}. Klik Selanjutnya untuk lanjut.`)
-          }}
-        />
-
-        <div className="order-1 col-span-2 grid grid-cols-2 gap-3 sm:order-2 sm:col-span-1 sm:flex sm:items-center">
-          <GameHintButton
-            label="Hint"
-            count={hintsLeft}
+        <div className="mt-3.5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+          <GameSurrenderButton
+            className="order-2 w-full sm:order-1 sm:w-auto"
             disabled={isLocked}
             onClick={() => {
-              if (hintsLeft <= 0) return
-              const firstWord = currentQuestion.answer.split(' ')[0] ?? currentQuestion.answer.slice(0, 4)
-              setHintsLeft((h) => h - 1)
-              setAnswerText(`${firstWord} `)
-              onFeedback(`Petunjuk: ${currentQuestion.hint}`)
+              setAnswerText(currentQuestion.answer)
+              onFeedback(`Jawaban dibuka: ${currentQuestion.answer}. Klik Selanjutnya untuk lanjut.`)
             }}
           />
 
-          <button
-            type="button"
-            disabled={isLocked}
-            onClick={handleResetTiles}
-            className="inline-flex h-[46px] w-full items-center justify-center rounded-[14px] bg-white px-5 font-display text-[15px] font-bold text-[#092477] transition-colors hover:bg-[#eef4ff] disabled:opacity-55 sm:h-[52px] sm:w-auto sm:px-6 sm:text-[17px]"
-          >
-            Reset
-          </button>
+          <div className="order-1 col-span-2 grid grid-cols-2 gap-2 sm:order-2 sm:col-span-1 sm:flex sm:items-center sm:gap-3">
+            <GameHintButton
+              label="Hint"
+              count={hintsLeft}
+              disabled={isLocked}
+              onClick={() => {
+                if (hintsLeft <= 0) return
+                const firstWord = currentQuestion.answer.split(' ')[0] ?? currentQuestion.answer.slice(0, 4)
+                setHintsLeft((h) => h - 1)
+                setAnswerText(`${firstWord} `)
+                onFeedback(`Petunjuk: ${currentQuestion.hint}`)
+              }}
+            />
+
+            <button
+              type="button"
+              disabled={isLocked}
+              onClick={handleResetTiles}
+              className="inline-flex h-[46px] w-full items-center justify-center rounded-[14px] bg-white px-4 font-display text-[14px] font-bold text-[#092477] transition-colors hover:bg-[#eef4ff] disabled:opacity-55 sm:h-[52px] sm:w-auto sm:px-6 sm:text-[17px]"
+            >
+              Reset
+            </button>
+          </div>
+
+          <GameNextButton className="order-3 w-full sm:w-auto" disabled={isLocked} onClick={handleSubmit} />
         </div>
 
-        <GameNextButton className="order-3 w-full sm:w-auto" disabled={isLocked} onClick={handleSubmit} />
+        <p className="mt-2.5 text-center font-display text-[12px] font-medium text-white/95 sm:mt-5 sm:text-[15px]">
+          Butuh bantuan? Hint akan membuka petunjuk dan kata pertama.
+        </p>
       </div>
-
-      <GameBottomDashes />
-
-      <p className="mt-5 text-center font-display text-[15px] font-medium text-white">
-        Butuh bantuan? Hint akan membuka petunjuk dan kata pertama.
-      </p>
     </div>
   )
 }
@@ -577,9 +606,9 @@ export function CariKataBoard({ onAddScore, onFeedback }: ScoreCallbackProps) {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[1592px] gap-6 pb-4 pt-2 lg:grid-cols-[310px_minmax(0,1fr)_380px]">
-      {/* Left Sidebar: Cara Main & Progres */}
-      <div className="flex flex-col gap-6 lg:pt-7">
+    <div className="mx-auto grid w-full max-w-[1592px] gap-4 pb-4 pt-1 sm:gap-6 sm:pt-2 lg:grid-cols-[310px_minmax(0,1fr)_380px]">
+      {/* Left Sidebar: Cara Main & Progres (below board on mobile) */}
+      <div className="order-3 flex flex-col gap-4 sm:gap-6 lg:order-1 lg:pt-7">
         <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-6 shadow-[0_18px_40px_rgba(9,36,119,0.2)]">
           <img
             src={openBookGameSvg}
@@ -660,17 +689,17 @@ export function CariKataBoard({ onAddScore, onFeedback }: ScoreCallbackProps) {
       </div>
 
       {/* Center: 9x8 Papan huruf */}
-      <div className="rounded-[24px] bg-[#f4f7ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.22)] lg:mt-7">
+      <div className="order-2 rounded-[20px] bg-[#f4f7ff] p-3.5 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[24px] sm:p-6 lg:mt-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-[24px] font-extrabold text-[#102678]">
+          <h2 className="font-display text-[17px] font-extrabold text-[#102678] sm:text-[24px]">
             Cari Kata • Jaringan Komputer
           </h2>
-          <span className="rounded-[10px] bg-[#e1eaff] px-4 py-1.5 font-display text-[14px] font-bold text-[#1647ad]">
+          <span className="rounded-[8px] bg-[#e1eaff] px-3 py-1 font-display text-[12px] font-bold text-[#1647ad] sm:rounded-[10px] sm:px-4 sm:py-1.5 sm:text-[14px]">
             {INITIAL_WORD_SEARCH_WORDS.length} kata
           </span>
         </div>
 
-        <div className="mt-5 grid grid-cols-9 gap-2 sm:gap-2.5">
+        <div className="mt-3 grid grid-cols-9 gap-1 sm:mt-5 sm:gap-2.5">
           {WORD_SEARCH_GRID.map((row, rIdx) =>
             row.map((letter, cIdx) => {
               const solvedBy = isCellSolved(rIdx, cIdx)
@@ -680,7 +709,7 @@ export function CariKataBoard({ onAddScore, onFeedback }: ScoreCallbackProps) {
                   key={`${rIdx}-${cIdx}`}
                   type="button"
                   onClick={() => handleCellClick(rIdx, cIdx)}
-                  className={`flex aspect-[70/66] items-center justify-center rounded-[10px] font-display text-[20px] font-extrabold transition-all sm:text-[26px] ${
+                  className={`flex aspect-square items-center justify-center rounded-[6px] font-display text-[14px] font-extrabold transition-all sm:aspect-[70/66] sm:rounded-[10px] sm:text-[26px] ${
                     isMint
                       ? 'bg-[#ddf5e8] text-[#167450]'
                       : solvedBy
@@ -705,20 +734,20 @@ export function CariKataBoard({ onAddScore, onFeedback }: ScoreCallbackProps) {
         badgeLabel="Pertanyaan Aktif"
         showMascot={false}
         illustration="question"
-        className="h-full"
+        className="order-1 h-full lg:order-3"
         sectionClassName="h-full"
-        cardClassName="flex h-full flex-col justify-between p-6 pt-10"
+        cardClassName="flex h-full flex-col justify-between p-4 pt-7 sm:p-6 sm:pt-10"
       >
         <div>
-          <p className="mt-2 font-display text-[21px] font-extrabold leading-snug text-[#102678]">
+          <p className="mt-1 font-display text-[16px] font-extrabold leading-snug text-[#102678] sm:mt-2 sm:text-[21px]">
             {activeWord.question}
           </p>
 
-          <div className="mt-8 rounded-[16px] bg-white p-5 shadow-sm">
-            <p className="font-display text-[32px] font-extrabold tracking-[0.28em] text-[#102678]">
+          <div className="mt-3 rounded-[12px] bg-white p-3 shadow-sm sm:mt-8 sm:rounded-[16px] sm:p-5">
+            <p className="font-display text-[20px] font-extrabold tracking-[0.22em] text-[#102678] sm:text-[32px] sm:tracking-[0.28em]">
               {activeWord.word}
             </p>
-            <p className="mt-2 inline-flex items-center gap-2 font-display text-[17px] font-bold text-[#167450]">
+            <p className="mt-1.5 inline-flex items-center gap-2 font-display text-[13.5px] font-bold text-[#167450] sm:mt-2 sm:text-[17px]">
               <IconPreviewCheck className="h-3.5 w-4" />
               <span>Jawaban benar!  +10</span>
             </p>
@@ -743,7 +772,7 @@ export function CariKataBoard({ onAddScore, onFeedback }: ScoreCallbackProps) {
           </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-4 hidden lg:block">
           <p className="font-display text-[13px] font-bold tracking-wider text-[#52658d]">
             KATA DITEMUKAN
           </p>
@@ -804,37 +833,37 @@ export function PuzzleGambarBoard({ onAddScore, onFeedback }: ScoreCallbackProps
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[1592px] gap-6 pb-4 pt-2 lg:grid-cols-[332px_minmax(0,1fr)]">
+    <div className="mx-auto grid w-full max-w-[1592px] items-start gap-4 pb-4 pt-1 sm:gap-6 sm:pt-2 lg:grid-cols-[332px_minmax(0,1fr)]">
       {/* Left Column */}
-      <div className="flex flex-col gap-5">
-        <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f8fbff] to-[#e7f0ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.2)]">
+      <div className="order-2 flex flex-col gap-3 sm:gap-5 lg:order-1">
+        <div className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f8fbff] to-[#e7f0ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.2)] sm:rounded-[28px] sm:p-6">
           <img
             src={openBookGameSvg}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -right-2 h-[68px] w-auto opacity-30"
+            className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[68px] w-auto opacity-30 sm:block"
           />
-          <h2 className="relative z-10 font-display text-[22px] font-extrabold text-[#102678]">
+          <h2 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[22px]">
             Cara Main
           </h2>
-          <ol className="mt-5 space-y-4">
+          <ol className="mt-3 space-y-2.5 sm:mt-5 sm:space-y-4">
             {[
               'Pilih kotak bernomor yang masih terkunci.',
               'Jawab soal pilihan ganda untuk membuka potongan.',
               'Buka semua potongan dan temukan gambarnya!',
             ].map((text, i) => (
-              <li key={text} className="flex items-start gap-3">
-                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] font-display text-[14px] font-bold text-white">
+              <li key={text} className="flex items-start gap-2.5 sm:gap-3">
+                <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] font-display text-[12px] font-bold text-white sm:size-[30px] sm:text-[14px]">
                   {i + 1}
                 </span>
-                <span className="font-display text-[14px] font-semibold leading-snug text-[#102678]">
+                <span className="font-display text-[13px] font-semibold leading-snug text-[#102678] sm:text-[14px]">
                   {text}
                 </span>
               </li>
             ))}
           </ol>
 
-          <div className="relative z-10 mt-7">
+          <div className="relative z-10 mt-4 sm:mt-7">
             <GameHintButton
               label="Gunakan Hint"
               count={hintsLeft}
@@ -854,50 +883,50 @@ export function PuzzleGambarBoard({ onAddScore, onFeedback }: ScoreCallbackProps
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f8fbff] to-[#e7f0ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.2)]">
+        <div className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f8fbff] to-[#e7f0ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.2)] sm:rounded-[28px] sm:p-6">
           <img
             src={lightGameSvg}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -right-2 h-[76px] w-auto opacity-55"
+            className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[76px] w-auto opacity-55 sm:block"
           />
-          <h3 className="relative z-10 font-display text-[22px] font-extrabold text-[#102678]">
+          <h3 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[22px]">
             Progres Puzzle
           </h3>
-          <p className="mt-2 font-display text-[48px] font-extrabold leading-none text-[#246bfd]">
+          <p className="mt-1.5 font-display text-[32px] font-extrabold leading-none text-[#246bfd] sm:mt-2 sm:text-[48px]">
             {openPieces.length}{' '}
-            <span className="text-[20px] font-semibold text-[#52658d]">/ 20 terbuka</span>
+            <span className="text-[14px] font-semibold text-[#52658d] sm:text-[20px]">/ 20 terbuka</span>
           </p>
-          <div className="mt-4 h-3.5 w-full overflow-hidden rounded-full bg-[#c8daff]">
+          <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#c8daff] sm:mt-4 sm:h-3.5">
             <div
               className="h-full rounded-full bg-[#246bfd] transition-all"
               style={{ width: `${(openPieces.length / 20) * 100}%` }}
             />
           </div>
-          <p className="mt-4 font-display text-[15px] font-medium text-[#52658d]">
+          <p className="mt-2.5 font-display text-[13px] font-medium text-[#52658d] sm:mt-4 sm:text-[15px]">
             {20 - openPieces.length} soal lagi untuk melihat gambar secara utuh.
           </p>
         </div>
       </div>
 
       {/* Right Main Puzzle Board */}
-      <div className="rounded-[24px] bg-[#f0f6ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.22)]">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <IconPreviewPuzzleGrid className="size-7 text-[#102678]" />
-            <h2 className="font-display text-[24px] font-extrabold text-[#102678]">
+      <div className="order-1 rounded-[20px] bg-[#f0f6ff] p-3.5 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[24px] sm:p-6 lg:order-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <IconPreviewPuzzleGrid className="size-5 text-[#102678] sm:size-7" />
+            <h2 className="font-display text-[18px] font-extrabold text-[#102678] sm:text-[24px]">
               Pilih potongan gambar
             </h2>
           </div>
-          <span className="rounded-full bg-[#e1ecff] px-5 py-2 font-display text-[15px] font-bold text-[#102678]">
+          <span className="rounded-full bg-[#e1ecff] px-3 py-1 font-display text-[12px] font-bold text-[#102678] sm:px-5 sm:py-2 sm:text-[15px]">
             20 soal
           </span>
         </div>
 
-        <div className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(340px,1fr)] xl:items-stretch">
+        <div className="mt-3.5 grid gap-4 sm:mt-5 sm:gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(340px,1fr)] xl:items-stretch">
           {/* 5x4 Interactive Monas Image Board */}
           <div className="flex flex-col justify-between">
-            <div className="relative min-h-[450px] flex-1 w-full overflow-hidden rounded-[16px] shadow-md">
+            <div className="relative min-h-[250px] flex-1 w-full overflow-hidden rounded-[14px] shadow-md sm:min-h-[450px] sm:rounded-[16px]">
               <img
                 src={monasPuzzleImg}
                 alt="Gambar utuh Monas di balik potongan puzzle"
@@ -922,17 +951,17 @@ export function PuzzleGambarBoard({ onAddScore, onFeedback }: ScoreCallbackProps
                     >
                       {isOpen ? (
                         <>
-                          <span className="absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full bg-[#246bfd] font-display text-[14px] font-extrabold text-white shadow">
+                          <span className="absolute left-1.5 top-1.5 flex size-[20px] items-center justify-center rounded-full bg-[#246bfd] font-display text-[10px] font-extrabold text-white shadow sm:left-2.5 sm:top-2.5 sm:size-8 sm:text-[14px]">
                             {piece.pieceNumber}
                           </span>
-                          <span className="absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full bg-[#16825c] text-white shadow">
-                            <IconPreviewCheck className="h-3 w-4" />
+                          <span className="absolute right-1.5 top-1.5 flex size-[18px] items-center justify-center rounded-full bg-[#16825c] text-white shadow sm:right-2.5 sm:top-2.5 sm:size-8">
+                            <IconPreviewCheck className="h-2.5 w-3 sm:h-3 sm:w-4" />
                           </span>
                         </>
                       ) : (
                         <>
-                          <IconPreviewLock className="size-7 text-white/90" />
-                          <span className="mt-1 font-display text-[22px] font-extrabold leading-none">
+                          <IconPreviewLock className="size-4 text-white/90 sm:size-7" />
+                          <span className="mt-0.5 font-display text-[13px] font-extrabold leading-none sm:mt-1 sm:text-[22px]">
                             {piece.pieceNumber}
                           </span>
                         </>
@@ -943,13 +972,13 @@ export function PuzzleGambarBoard({ onAddScore, onFeedback }: ScoreCallbackProps
               </div>
             </div>
 
-            <p className="mt-4 font-display text-[15px] font-medium text-[#52658d]">
+            <p className="mt-2.5 font-display text-[12.5px] font-medium text-[#52658d] sm:mt-4 sm:text-[15px]">
               Klik nomor mana saja untuk membuka soal. Tidak harus berurutan.
             </p>
           </div>
 
           {/* Right Guide / Inline Active Question Panel */}
-          <div className="flex flex-col justify-between rounded-[18px] bg-[#e3edff] p-6">
+          <div className="flex flex-col justify-between rounded-[16px] bg-[#e3edff] p-3.5 sm:rounded-[18px] sm:p-6">
             {activeQuestion ? (
               <div>
                 <div className="flex items-center justify-between">
@@ -964,16 +993,16 @@ export function PuzzleGambarBoard({ onAddScore, onFeedback }: ScoreCallbackProps
                     Batal
                   </button>
                 </div>
-                <h3 className="mt-4 font-display text-[20px] font-extrabold leading-snug text-[#102678]">
+                <h3 className="mt-3 font-display text-[17px] font-extrabold leading-snug text-[#102678] sm:mt-4 sm:text-[20px]">
                   {activeQuestion.question}
                 </h3>
-                <div className="mt-5 space-y-2.5">
+                <div className="mt-3.5 space-y-2 sm:mt-5 sm:space-y-2.5">
                   {activeQuestion.options.map((opt, idx) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => handleAnswerPiece(idx)}
-                      className="flex w-full items-center gap-3 rounded-[12px] bg-white px-4 py-3 text-left font-display text-[14px] font-bold text-[#102678] shadow-sm transition-colors hover:bg-[#d7e5ff]"
+                      className="flex w-full items-center gap-3 rounded-[12px] bg-white px-3.5 py-2.5 text-left font-display text-[13.5px] font-bold text-[#102678] shadow-sm transition-colors hover:bg-[#d7e5ff] sm:px-4 sm:py-3 sm:text-[14px]"
                     >
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#e1ecff] text-[#246bfd]">
                         {String.fromCharCode(65 + idx)}
@@ -985,40 +1014,40 @@ export function PuzzleGambarBoard({ onAddScore, onFeedback }: ScoreCallbackProps
               </div>
             ) : (
               <div>
-                <h3 className="font-display text-[24px] font-extrabold leading-tight text-[#102678]">
+                <h3 className="font-display text-[17px] font-extrabold leading-tight text-[#102678] sm:text-[24px]">
                   Teruskan, buka semua potongan gambarnya!
                 </h3>
-                <p className="mt-3 font-display text-[15px] leading-relaxed text-[#52658d]">
+                <p className="mt-1.5 hidden font-display text-[15px] leading-relaxed text-[#52658d] sm:mt-3 sm:block">
                   Setiap jawaban benar membuka satu bagian dari gambar rahasia.
                 </p>
 
-                <hr className="my-6 border-[#bdd2fa]" />
+                <hr className="my-3 border-[#bdd2fa] sm:my-6" />
 
-                <p className="font-display text-[12px] font-bold tracking-wider text-[#52658d]">
+                <p className="font-display text-[11px] font-bold tracking-wider text-[#52658d] sm:text-[12px]">
                   STATUS POTONGAN
                 </p>
 
-                <div className="mt-4 space-y-3.5">
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex size-[42px] items-center justify-center rounded-[12px] bg-[#d0f0e4] text-[#16825c]">
-                      <IconPreviewCheck className="h-3.5 w-4" />
+                <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-4 sm:grid-cols-1 sm:space-y-3.5">
+                  <div className="flex items-center gap-2.5 rounded-[12px] bg-[#d0f0e4]/60 p-2 sm:gap-3.5 sm:bg-transparent sm:p-0">
+                    <span className="flex size-8 items-center justify-center rounded-[10px] bg-[#d0f0e4] text-[#16825c] sm:size-[42px] sm:rounded-[12px]">
+                      <IconPreviewCheck className="h-3 w-3.5 sm:h-3.5 sm:w-4" />
                     </span>
-                    <span className="font-display text-[16px] font-bold text-[#102678]">
-                      {openPieces.length} potongan terbuka
+                    <span className="font-display text-[13px] font-bold text-[#102678] sm:text-[16px]">
+                      {openPieces.length} terbuka
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex size-[42px] items-center justify-center rounded-[12px] bg-[#ccddfb] text-[#183c86]">
-                      <IconPreviewLock className="size-5" />
+                  <div className="flex items-center gap-2.5 rounded-[12px] bg-white/75 p-2 sm:gap-3.5 sm:bg-transparent sm:p-0">
+                    <span className="flex size-8 items-center justify-center rounded-[10px] bg-[#ccddfb] text-[#183c86] sm:size-[42px] sm:rounded-[12px]">
+                      <IconPreviewLock className="size-4 sm:size-5" />
                     </span>
-                    <span className="font-display text-[16px] font-bold text-[#102678]">
-                      {20 - openPieces.length} potongan terkunci
+                    <span className="font-display text-[13px] font-bold text-[#102678] sm:text-[16px]">
+                      {20 - openPieces.length} terkunci
                     </span>
                   </div>
                 </div>
-                {/* Interactive Piece Status 1-20 Grid */}
-                <div className="mt-5 grid grid-cols-5 gap-2">
+                {/* Interactive Piece Status 1-20 Grid (Desktop/Tablet only) */}
+                <div className="mt-5 hidden grid-cols-5 gap-2 sm:grid">
                   {INITIAL_PUZZLE_PIECES.map((piece) => {
                     const isOpen = openPieces.includes(piece.pieceNumber)
                     return (

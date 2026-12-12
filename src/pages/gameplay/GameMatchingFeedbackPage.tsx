@@ -324,42 +324,42 @@ export function GameMatchingFeedbackPage() {
       onTogglePause={() => setPaused((p) => !p)}
       helperHint="Hubungkan istilah dan maknanya"
     >
-      <div className="mx-auto max-w-[1452px]">
+      <div className="mx-auto flex w-full max-w-[1452px] flex-1 flex-col justify-between gap-2.5 lg:block">
         {/* Top Row: Back & Dynamic Round Indicator */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={() => navigate('/play/quiz')}
-            className="inline-flex h-[50px] items-center gap-2 rounded-[12px] bg-[#e1eaff] px-5 font-display text-[16px] font-extrabold text-[#1647ad] transition-colors hover:bg-white"
+            className="inline-flex h-[38px] items-center gap-1.5 rounded-[10px] bg-[#e1eaff] px-3.5 font-display text-[13px] font-extrabold text-[#1647ad] transition-colors hover:bg-white sm:h-[50px] sm:gap-2 sm:rounded-[12px] sm:px-5 sm:text-[16px]"
           >
-            <ChevronLeft className="size-5" />
+            <ChevronLeft className="size-4 sm:size-5" />
             <span>Kembali ke mode</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 rounded-[12px] bg-white/15 px-4 py-2 font-display text-[16px] font-extrabold text-white backdrop-blur-xs">
-            <Sparkles className="size-4 text-[#ffd34d]" />
+          <div className="inline-flex items-center gap-1.5 rounded-[10px] bg-white/15 px-3 py-1.5 font-display text-[12.5px] font-extrabold text-white backdrop-blur-xs sm:gap-2 sm:rounded-[12px] sm:px-4 sm:py-2 sm:text-[16px]">
+            <Sparkles className="size-3.5 text-[#ffd34d] sm:size-4" />
             <span>
               Ronde {roundIdx + 1} dari {MATCHING_ROUNDS.length} • {round.topic}
             </span>
           </div>
         </div>
 
-        <p className="mt-4 font-display text-[22px] font-extrabold text-white sm:text-[25px]">
+        <p className="mt-1 shrink-0 font-display text-[14.5px] font-extrabold text-white sm:mt-4 sm:text-[25px]">
           Pasangkan istilah di kiri dengan penjelasan yang tepat.
         </p>
 
-        {/* Main Board + Clean Progres Sidebar */}
-        <div className="mt-4 grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_316px]">
+        {/* Main Board + Clean Progres Sidebar (items-start prevents tall empty right box!) */}
+        <div className="my-auto grid items-start gap-3 py-1 sm:my-0 sm:mt-4 sm:gap-5 sm:py-0 lg:grid-cols-[minmax(0,1fr)_316px]">
           <GameQuestionBanner
             badgeLabel="Cocokkan Pasangan"
             illustration="book"
             borderTone={borderTone}
-            cardClassName="px-5 pb-7 pt-14 sm:px-7 sm:pb-7 sm:pt-15"
+            cardClassName="px-2.5 pb-4 pt-8 sm:px-7 sm:pb-7 sm:pt-15"
           >
             <div ref={boardRef} className="relative select-none">
-              {/* Dynamic Responsive SVG Wires (Zero "+10 / -5" pill overlays) */}
+              {/* Dynamic Responsive SVG Wires (visible on BOTH mobile and desktop!) */}
               <svg
-                className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full overflow-visible lg:block"
+                className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
                 aria-hidden="true"
               >
                 {wires.map((w) => {
@@ -369,7 +369,7 @@ export function GameMatchingFeedbackPage() {
                       key={w.key}
                       d={`M ${w.from.x} ${w.from.y} C ${midX} ${w.from.y}, ${midX} ${w.to.y}, ${w.to.x} ${w.to.y}`}
                       stroke={w.isCorrect ? '#17c47d' : '#ff476c'}
-                      strokeWidth="4.5"
+                      strokeWidth="3.5"
                       strokeLinecap="round"
                       fill="none"
                     />
@@ -379,15 +379,15 @@ export function GameMatchingFeedbackPage() {
                   <path
                     d={`M ${dragStartPoint.x} ${dragStartPoint.y} C ${(dragStartPoint.x + dragEndPoint.x) / 2} ${dragStartPoint.y}, ${(dragStartPoint.x + dragEndPoint.x) / 2} ${dragEndPoint.y}, ${dragEndPoint.x} ${dragEndPoint.y}`}
                     stroke="#246bfd"
-                    strokeWidth="4"
-                    strokeDasharray="8 6"
+                    strokeWidth="3.5"
+                    strokeDasharray="6 5"
                     strokeLinecap="round"
                     fill="none"
                   />
                 )}
               </svg>
 
-              <div className="relative z-20 space-y-5">
+              <div className="relative z-20 space-y-2.5 sm:space-y-5">
                 {round.pairs.map((leftItem, rowIdx) => {
                   const rightItem = rightPairs[rowIdx]!
                   const leftLinkedRight = connections[leftItem.id]
@@ -405,13 +405,13 @@ export function GameMatchingFeedbackPage() {
                   return (
                     <div
                       key={leftItem.id}
-                      className="grid items-center gap-4 lg:grid-cols-[minmax(0,330px)_96px_minmax(0,1fr)]"
+                      className="grid grid-cols-[minmax(0,0.88fr)_38px_minmax(0,1.26fr)] items-center gap-1 sm:grid-cols-[minmax(0,0.95fr)_64px_minmax(0,1.35fr)] sm:gap-2 lg:grid-cols-[minmax(0,330px)_96px_minmax(0,1fr)] lg:gap-4"
                     >
                       {/* Left Term Card */}
                       <button
                         type="button"
                         onPointerDown={(e) => handleLeftPointerDown(leftItem.id, e)}
-                        className={`flex h-[88px] items-center justify-between gap-3 rounded-[16px] px-5 text-left shadow-2xs transition-all ${
+                        className={`touch-none flex min-h-[54px] items-center justify-between gap-1.5 rounded-[12px] px-2.5 py-2 text-left shadow-2xs transition-all sm:h-[88px] sm:gap-3 sm:rounded-[16px] sm:px-5 ${
                           leftCorrect
                             ? 'bg-[#e6f9f0] ring-2 ring-[#17c47d]'
                             : leftWrong
@@ -421,9 +421,9 @@ export function GameMatchingFeedbackPage() {
                                 : 'bg-white/95 hover:bg-white'
                         }`}
                       >
-                        <div className="flex min-w-0 items-center gap-4">
+                        <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
                           <span
-                            className={`flex size-9 shrink-0 items-center justify-center rounded-[10px] font-display text-[17px] font-extrabold ${
+                            className={`flex size-6 shrink-0 items-center justify-center rounded-[7px] font-display text-[11.5px] font-extrabold sm:size-9 sm:rounded-[10px] sm:text-[17px] ${
                               leftCorrect
                                 ? 'bg-[#17c47d] text-white'
                                 : leftWrong
@@ -433,24 +433,24 @@ export function GameMatchingFeedbackPage() {
                           >
                             {rowIdx + 1}
                           </span>
-                          <span className="truncate font-display text-[21px] font-extrabold text-[#102678]">
+                          <span className="truncate font-display text-[12.5px] font-extrabold text-[#102678] sm:text-[21px]">
                             {leftItem.term}
                           </span>
                         </div>
                         {leftCorrect ? (
-                          <Check className="size-5 shrink-0 text-[#139c62]" strokeWidth={3} />
+                          <Check className="size-3.5 shrink-0 text-[#139c62] sm:size-5" strokeWidth={3} />
                         ) : leftWrong ? (
-                          <X className="size-5 shrink-0 text-[#d93052]" strokeWidth={3} />
+                          <X className="size-3.5 shrink-0 text-[#d93052] sm:size-5" strokeWidth={3} />
                         ) : null}
                       </button>
 
-                      {/* Center Connector Dots */}
-                      <div className="hidden items-center justify-between px-3 lg:flex">
+                      {/* Center Connector Dots (visible on BOTH mobile and desktop!) */}
+                      <div className="flex items-center justify-between px-0.5 sm:px-2 lg:px-3">
                         <span
                           ref={(el) => {
                             leftDotRefs.current[leftItem.id] = el
                           }}
-                          className={`size-5 rounded-full border-2 border-white shadow-xs transition-colors ${
+                          className={`size-3 rounded-full border-2 border-white shadow-xs transition-colors sm:size-4 lg:size-5 ${
                             leftCorrect
                               ? 'bg-[#17c47d]'
                               : leftWrong
@@ -464,7 +464,7 @@ export function GameMatchingFeedbackPage() {
                           ref={(el) => {
                             rightDotRefs.current[rightItem.id] = el
                           }}
-                          className={`size-5 rounded-full border-2 border-white shadow-xs transition-colors ${
+                          className={`size-3 rounded-full border-2 border-white shadow-xs transition-colors sm:size-4 lg:size-5 ${
                             rightCorrect
                               ? 'bg-[#17c47d]'
                               : rightWrong
@@ -483,7 +483,7 @@ export function GameMatchingFeedbackPage() {
                         }}
                         type="button"
                         onClick={() => handleRightClick(rightItem.id)}
-                        className={`flex min-h-[88px] items-center gap-4 rounded-[16px] px-5 py-3 text-left shadow-2xs transition-all ${
+                        className={`flex min-h-[54px] items-center gap-2 rounded-[12px] px-2.5 py-2 text-left shadow-2xs transition-all sm:min-h-[88px] sm:gap-4 sm:rounded-[16px] sm:px-5 sm:py-3 ${
                           rightCorrect
                             ? 'bg-[#e6f9f0] ring-2 ring-[#17c47d]'
                             : rightWrong
@@ -494,7 +494,7 @@ export function GameMatchingFeedbackPage() {
                         }`}
                       >
                         <span
-                          className={`flex size-11 shrink-0 items-center justify-center rounded-full font-display text-[20px] font-extrabold text-white ${
+                          className={`flex size-6 shrink-0 items-center justify-center rounded-full font-display text-[12px] font-extrabold text-white sm:size-11 sm:text-[20px] ${
                             rightCorrect
                               ? 'bg-[#17c47d]'
                               : rightWrong
@@ -504,7 +504,7 @@ export function GameMatchingFeedbackPage() {
                         >
                           {LETTERS[rowIdx]}
                         </span>
-                        <span className="whitespace-pre-line font-display text-[16.5px] font-bold leading-snug text-[#102678]">
+                        <span className="whitespace-pre-line font-display text-[11.5px] font-bold leading-snug text-[#102678] sm:text-[16.5px]">
                           {rightItem.meaning}
                         </span>
                       </button>
@@ -516,21 +516,21 @@ export function GameMatchingFeedbackPage() {
           </GameQuestionBanner>
 
           {/* Clean Themed Right Progress Card with Single Reset Button */}
-          <aside className="relative flex flex-col justify-between overflow-hidden rounded-[26px] border-[3px] border-white/85 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.22)] lg:mt-10">
+          <aside className="relative overflow-hidden rounded-[18px] border-[2.5px] border-white/85 bg-gradient-to-b from-[#f9fbff] to-[#e7f0ff] p-3.5 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[26px] sm:border-[3px] sm:p-5 lg:mt-10">
             <img
               src={lightGameSvg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none -bottom-2 -right-2 absolute h-[86px] w-auto opacity-45"
+              className="pointer-events-none -bottom-2 -right-2 absolute hidden h-[86px] w-auto opacity-45 lg:block"
             />
 
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-[21px] font-extrabold text-[#102678]">
+                <h2 className="font-display text-[15px] font-extrabold text-[#102678] sm:text-[21px]">
                   Progres Ronde {roundIdx + 1}
                 </h2>
                 <span
-                  className={`rounded-[10px] px-2.5 py-1 font-display text-[11px] font-extrabold ${
+                  className={`rounded-[10px] px-2.5 py-0.5 font-display text-[10.5px] font-extrabold sm:py-1 sm:text-[11px] ${
                     isRoundComplete
                       ? 'bg-[#e6f9f0] text-[#0e8f5b]'
                       : lastOutcome === 'wrong'
@@ -546,16 +546,16 @@ export function GameMatchingFeedbackPage() {
                 </span>
               </div>
 
-              <div className="mt-4 flex items-baseline gap-2">
-                <p className="font-display text-[48px] font-extrabold leading-none text-[#246bfd]">
+              <div className="mt-2 flex items-baseline justify-between gap-2 sm:mt-4 sm:justify-start">
+                <p className="font-display text-[28px] font-extrabold leading-none text-[#246bfd] sm:text-[48px]">
                   {roundCorrectCount} / {totalPairs}
                 </p>
-                <p className="font-display text-[14.5px] font-bold text-[#52658d]">
+                <p className="font-display text-[12.5px] font-bold text-[#52658d] sm:text-[14.5px]">
                   pasangan tepat
                 </p>
               </div>
 
-              <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-[#d5e2ff]">
+              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#d5e2ff] sm:mt-4 sm:h-3">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     isRoundComplete ? 'bg-[#17c47d]' : 'bg-[#246bfd]'
@@ -564,7 +564,7 @@ export function GameMatchingFeedbackPage() {
                 />
               </div>
 
-              <div className="mt-6 rounded-[16px] border border-[#dce7ff] bg-white/85 p-3.5 font-display">
+              <div className="mt-6 hidden rounded-[16px] border border-[#dce7ff] bg-white/85 p-3.5 font-display lg:block">
                 <p className="inline-flex items-center gap-1.5 text-[11.5px] font-extrabold uppercase tracking-wider text-[#246bfd]">
                   <Link2 className="size-3.5" />
                   <span>Cara Bermain</span>
@@ -580,17 +580,18 @@ export function GameMatchingFeedbackPage() {
             <button
               type="button"
               onClick={handleResetRound}
-              className="relative z-10 mt-5 inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[14px] border border-[#bfd4ff] bg-white px-4 font-display text-[14px] font-extrabold text-[#1647ad] shadow-2xs transition-all hover:bg-[#edf3ff] active:scale-[0.98]"
+              className="relative z-10 mt-3 inline-flex h-[38px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#bfd4ff] bg-white px-4 font-display text-[13px] font-extrabold text-[#1647ad] shadow-2xs transition-all hover:bg-[#edf3ff] active:scale-[0.98] sm:mt-5 sm:h-[46px] sm:rounded-[14px] sm:text-[14px]"
             >
-              <RotateCcw className="size-4" />
+              <RotateCcw className="size-3.5 sm:size-4" />
               <span>Reset Garis</span>
             </button>
           </aside>
         </div>
 
         {/* Bottom Menyerah & Selanjutnya / Selesai Row */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-1 grid shrink-0 grid-cols-2 gap-3 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
           <GameSurrenderButton
+            className="w-full sm:w-auto"
             onClick={() => {
               const allMatched: Record<string, string> = {}
               for (const p of round.pairs) allMatched[p.id] = p.id
@@ -603,6 +604,7 @@ export function GameMatchingFeedbackPage() {
           />
 
           <GameNextButton
+            className="w-full sm:w-auto"
             label={
               roundIdx < MATCHING_ROUNDS.length - 1
                 ? `Lanjut Ronde ${roundIdx + 2}`

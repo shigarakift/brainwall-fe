@@ -185,43 +185,43 @@ export function GamePuzzleBoardPage() {
       onTogglePause={() => setPaused((p) => !p)}
       helperHint="Jawab soal, buka potongan gambar!"
     >
-      <div className="mx-auto grid max-w-[1592px] gap-6 pt-1 lg:grid-cols-[332px_minmax(0,1fr)]">
-        {/* Left Sidebar */}
-        <div className="flex flex-col gap-5">
+      <div className="mx-auto grid max-w-[1592px] items-start gap-4 pt-1 sm:gap-6 lg:grid-cols-[332px_minmax(0,1fr)]">
+        {/* Left Sidebar (below puzzle board on mobile so players tap puzzle immediately) */}
+        <div className="order-2 flex flex-col gap-3 sm:gap-5 lg:order-1">
           {/* Cara main dan Hint */}
-          <section className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-7 shadow-[0_20px_44px_rgba(9,36,119,0.22)]">
+          <section className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[28px] sm:p-7">
             <img
               src={openBookGameSvg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2 -right-2 h-[70px] w-auto opacity-30"
+              className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[70px] w-auto opacity-30 sm:block"
             />
-            <h2 className="relative z-10 font-display text-[26px] font-extrabold text-[#102678]">
+            <h2 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[26px]">
               Cara Main
             </h2>
 
-            <ol className="mt-6 space-y-5 font-display text-[15px] font-bold leading-snug text-[#102678]">
-              <li className="flex items-start gap-3.5">
-                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[14px] font-extrabold text-white">
+            <ol className="mt-3 space-y-2.5 font-display text-[13px] font-bold leading-snug text-[#102678] sm:mt-6 sm:space-y-5 sm:text-[15px]">
+              <li className="flex items-start gap-2.5 sm:gap-3.5">
+                <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[14px]">
                   1
                 </span>
                 <span>Pilih kotak bernomor yang masih terkunci.</span>
               </li>
-              <li className="flex items-start gap-3.5">
-                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[14px] font-extrabold text-white">
+              <li className="flex items-start gap-2.5 sm:gap-3.5">
+                <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[14px]">
                   2
                 </span>
                 <span>Jawab soal pilihan ganda untuk membuka potongan.</span>
               </li>
-              <li className="flex items-start gap-3.5">
-                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[14px] font-extrabold text-white">
+              <li className="flex items-start gap-2.5 sm:gap-3.5">
+                <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[30px] sm:text-[14px]">
                   3
                 </span>
                 <span>Buka semua potongan dan temukan gambarnya!</span>
               </li>
             </ol>
 
-            <div className="relative z-10 mt-7">
+            <div className="relative z-10 mt-4 sm:mt-7">
               <GameHintButton
                 onClick={handleUseBoardHint}
                 label="Hint"
@@ -232,27 +232,27 @@ export function GamePuzzleBoardPage() {
           </section>
 
           {/* Progres puzzle */}
-          <section className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-7 shadow-[0_20px_44px_rgba(9,36,119,0.22)]">
+          <section className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[28px] sm:p-7">
             <img
               src={lightGameSvg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2 -right-2 h-[82px] w-auto opacity-55"
+              className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[82px] w-auto opacity-55 sm:block"
             />
-            <h3 className="relative z-10 font-display text-[25px] font-extrabold text-[#102678]">
+            <h3 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[25px]">
               Progres Puzzle
             </h3>
-            <p className="mt-3 font-display text-[58px] font-extrabold leading-none text-[#246bfd]">
+            <p className="mt-1.5 font-display text-[34px] font-extrabold leading-none text-[#246bfd] sm:mt-3 sm:text-[58px]">
               {openPieces.length}{' '}
-              <span className="text-[22px] font-bold text-[#52658d]">/ {mode} terbuka</span>
+              <span className="text-[14px] font-bold text-[#52658d] sm:text-[22px]">/ {mode} terbuka</span>
             </p>
-            <div className="mt-5 h-3.5 w-full overflow-hidden rounded-full bg-[#c8daff]">
+            <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#c8daff] sm:mt-5 sm:h-3.5">
               <div
                 className="h-full rounded-full bg-[#246bfd] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <p className="mt-5 font-display text-[16px] font-semibold leading-snug text-[#52658d]">
+            <p className="mt-2.5 font-display text-[13px] font-semibold leading-snug text-[#52658d] sm:mt-5 sm:text-[16px]">
               {remaining > 0
                 ? `${remaining} soal lagi untuk melihat gambar secara utuh.`
                 : 'Semua potongan terbuka! Gambar Monas terungkap penuh.'}
@@ -261,35 +261,45 @@ export function GamePuzzleBoardPage() {
         </div>
 
         {/* Right Board Panel */}
-        <section className="rounded-[24px] bg-[#f0f6ff] p-6 shadow-[0_22px_48px_rgba(9,36,119,0.24)] sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <IconPreviewPuzzleGrid className="size-7 text-[#102678]" />
+        <section className="order-1 rounded-[20px] bg-[#f0f6ff] p-3.5 shadow-[0_22px_48px_rgba(9,36,119,0.24)] sm:rounded-[24px] sm:p-7 lg:order-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <IconPreviewPuzzleGrid className="size-5 text-[#102678] sm:size-7" />
               <div>
-                <h1 className="font-display text-[24px] font-extrabold leading-tight text-[#102678] sm:text-[28px]">
+                <h1 className="font-display text-[18px] font-extrabold leading-tight text-[#102678] sm:text-[28px]">
                   Pilih potongan gambar
                 </h1>
                 {activeQuiz && (
-                  <p className="font-display text-[13px] font-semibold text-[#52658d]">
+                  <p className="font-display text-[11.5px] font-semibold text-[#52658d] sm:text-[13px]">
                     {activeQuiz.title} • {activeQuiz.className}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Informational Rule Badge (Matches Teacher Settings — No Switcher) */}
-            <span className="inline-flex h-[42px] items-center gap-2 rounded-[14px] bg-[#e1ecff] px-4 font-display text-[14px] font-extrabold text-[#246bfd]">
-              <Sparkles className="size-4" />
-              <span>
-                {mode === 9 ? '3×3' : '5×4'} • {mode} potongan · {mode} soal
+            {/* Informational Rule Badge + Mobile Hint Pill */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={handleUseBoardHint}
+                disabled={hintsLeft <= 0 || remaining === 0}
+                className="inline-flex h-[32px] items-center gap-1 rounded-[10px] bg-[#fff0b3] px-2.5 font-display text-[11.5px] font-extrabold text-[#76581a] ring-1 ring-[#ffc53d] disabled:opacity-50 lg:hidden"
+              >
+                <span>Hint ({hintsLeft})</span>
+              </button>
+              <span className="inline-flex h-[32px] items-center gap-1.5 rounded-[10px] bg-[#e1ecff] px-3 font-display text-[12px] font-extrabold text-[#246bfd] sm:h-[42px] sm:gap-2 sm:rounded-[14px] sm:px-4 sm:text-[14px]">
+                <Sparkles className="size-3.5 sm:size-4" />
+                <span>
+                  {mode === 9 ? '3×3' : '5×4'} • {mode} potongan · {mode} soal
+                </span>
               </span>
-            </span>
+            </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(340px,1fr)] xl:items-stretch">
+          <div className="mt-3.5 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(340px,1fr)] xl:items-stretch">
             {/* Image + Tile Overlay */}
             <div className="flex min-w-0 flex-col justify-between">
-              <div className="relative min-h-[340px] flex-1 overflow-hidden rounded-[16px] bg-[#183c86] shadow-inner sm:min-h-[450px]">
+              <div className="relative min-h-[240px] flex-1 overflow-hidden rounded-[14px] bg-[#183c86] shadow-inner sm:min-h-[450px] sm:rounded-[16px]">
                 <img
                   src={monasPuzzleImg}
                   alt="Gambar Puzzle"
@@ -333,13 +343,13 @@ export function GamePuzzleBoardPage() {
                             <IconPreviewLock
                               className={
                                 mode === 9
-                                  ? 'size-7 text-white/95 sm:size-8'
-                                  : 'size-6 text-white/95 sm:size-7'
+                                  ? 'size-5 text-white/95 sm:size-8'
+                                  : 'size-4 text-white/95 sm:size-7'
                               }
                             />
                             <span
-                              className={`mt-1 font-display font-extrabold leading-none ${
-                                mode === 9 ? 'text-[26px] sm:text-[30px]' : 'text-[21px] sm:text-[26px]'
+                              className={`mt-0.5 font-display font-extrabold leading-none sm:mt-1 ${
+                                mode === 9 ? 'text-[18px] sm:text-[30px]' : 'text-[14px] sm:text-[26px]'
                               }`}
                             >
                               {num}
@@ -363,55 +373,55 @@ export function GamePuzzleBoardPage() {
             </div>
 
             {/* Right Status Info Card */}
-            <aside className="flex h-full flex-col justify-between rounded-[20px] border border-white/80 bg-[#e3edff] p-6">
+            <aside className="flex flex-col justify-between rounded-[16px] border border-white/80 bg-[#e3edff] p-3.5 sm:rounded-[20px] sm:p-6 xl:h-full">
               <div>
-                <h2 className="font-display text-[22px] font-extrabold leading-tight text-[#102678]">
+                <h2 className="font-display text-[16px] font-extrabold leading-tight text-[#102678] sm:text-[22px]">
                   {remaining === 0
                     ? 'Luar biasa! Gambar terungkap penuh!'
                     : mode === 9
                       ? 'Ayo buka 9 potongan gambar!'
                       : 'Teruskan, buka semua potongan gambarnya!'}
                 </h2>
-                <p className="mt-2 font-display text-[14px] font-semibold leading-relaxed text-[#52658d]">
+                <p className="mt-1 hidden font-display text-[14px] font-semibold leading-relaxed text-[#52658d] sm:mt-2 sm:block">
                   Setiap jawaban benar membuka satu bagian dari gambar rahasia.
                 </p>
 
-                <hr className="my-4 border-[#bdd2fa]" />
+                <hr className="my-3 border-[#bdd2fa] sm:my-4" />
 
-                <p className="font-display text-[11.5px] font-extrabold tracking-wider text-[#52658d]">
+                <p className="font-display text-[10.5px] font-extrabold tracking-wider text-[#52658d] sm:text-[11.5px]">
                   STATUS POTONGAN (TERBUKA VS TERKUNCI)
                 </p>
 
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="rounded-[14px] bg-[#d0f0e4] p-3.5 text-[#16825c]">
+                <div className="mt-2 grid grid-cols-2 gap-2.5 sm:mt-3 sm:gap-3">
+                  <div className="rounded-[12px] bg-[#d0f0e4] p-2.5 text-[#16825c] sm:rounded-[14px] sm:p-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex size-7 items-center justify-center rounded-lg bg-[#16825c] text-white">
-                        <IconPreviewCheck className="h-3 w-3.5" />
+                      <span className="flex size-6 items-center justify-center rounded-lg bg-[#16825c] text-white sm:size-7">
+                        <IconPreviewCheck className="h-2.5 w-3 sm:h-3 sm:w-3.5" />
                       </span>
-                      <span className="font-display text-[22px] font-extrabold leading-none">
+                      <span className="font-display text-[18px] font-extrabold leading-none sm:text-[22px]">
                         {openPieces.length}
                       </span>
                     </div>
-                    <p className="mt-1.5 font-display text-[12.5px] font-bold">Terbuka</p>
+                    <p className="mt-1 font-display text-[11.5px] font-bold sm:mt-1.5 sm:text-[12.5px]">Terbuka</p>
                   </div>
 
-                  <div className="rounded-[14px] bg-white p-3.5 text-[#102678] shadow-xs">
+                  <div className="rounded-[12px] bg-white p-2.5 text-[#102678] shadow-xs sm:rounded-[14px] sm:p-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex size-7 items-center justify-center rounded-lg bg-[#246bfd] text-white">
-                        <IconPreviewLock className="size-4" />
+                      <span className="flex size-6 items-center justify-center rounded-lg bg-[#246bfd] text-white sm:size-7">
+                        <IconPreviewLock className="size-3.5 sm:size-4" />
                       </span>
-                      <span className="font-display text-[22px] font-extrabold leading-none">
+                      <span className="font-display text-[18px] font-extrabold leading-none sm:text-[22px]">
                         {remaining}
                       </span>
                     </div>
-                    <p className="mt-1.5 font-display text-[12.5px] font-bold text-[#52658d]">
+                    <p className="mt-1 font-display text-[11.5px] font-bold text-[#52658d] sm:mt-1.5 sm:text-[12.5px]">
                       Belum terbuka
                     </p>
                   </div>
                 </div>
 
-                {/* Quick Piece Selector Chips */}
-                <div className={`mt-4 grid gap-2 ${mode === 9 ? 'grid-cols-3' : 'grid-cols-5'}`}>
+                {/* Quick Piece Selector Chips (Desktop/Tablet only; mobile users tap the image pieces directly!) */}
+                <div className={`mt-4 hidden gap-2 sm:grid ${mode === 9 ? 'grid-cols-3' : 'grid-cols-5'}`}>
                   {Array.from({ length: mode }, (_, idx) => idx + 1).map((num) => {
                     const isOpen = openPieces.includes(num)
                     return (

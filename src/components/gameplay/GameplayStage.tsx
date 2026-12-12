@@ -73,7 +73,7 @@ export function GameplayStage({
   }
 
   return (
-    <div className="relative min-h-dvh overflow-x-hidden bg-[#0a58f5]">
+    <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-[#0a58f5]">
       <img
         src={gameBg2Img}
         alt=""
@@ -97,7 +97,7 @@ export function GameplayStage({
             onToggleFullscreen={handleFullscreen}
             menuContent={
               menuOpen ? (
-                <div className="absolute right-0 top-[46px] z-40 w-[320px] rounded-[22px] border border-[#d6e4ff] bg-gradient-to-b from-[#edf4ff] to-[#f8fbff] p-4 shadow-[0_24px_56px_rgba(9,36,119,0.28)]">
+                <div className="absolute right-0 top-[46px] z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-[22px] border border-[#d6e4ff] bg-gradient-to-b from-[#edf4ff] to-[#f8fbff] p-4 shadow-[0_24px_56px_rgba(9,36,119,0.28)]">
                 {/* Player Header */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -307,8 +307,8 @@ export function GameplayStage({
       )}
 
       <div
-        className={`relative z-10 mx-auto max-w-[1592px] px-4 pb-14 sm:px-8 ${
-          hideHeader ? 'pt-6 sm:pt-8' : 'pt-5 sm:pt-6'
+        className={`relative z-10 mx-auto flex w-full max-w-[1592px] flex-1 flex-col px-3 pb-4 sm:px-8 sm:pb-10 ${
+          hideHeader ? 'pt-4 sm:pt-8' : 'pt-3 sm:pt-6'
         }`}
       >
         {children}

@@ -109,39 +109,39 @@ export function GamePuzzleModalPage() {
           }`}
         >
           {/* Left Column */}
-          <div className="flex flex-col gap-5">
-            <section className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.22)]">
+          <div className="order-2 flex flex-col gap-3 sm:gap-5 lg:order-1">
+            <section className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[28px] sm:p-6">
               <img
                 src={openBookGameSvg}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2 -right-2 h-[66px] w-auto opacity-30"
+                className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[66px] w-auto opacity-30 sm:block"
               />
-              <h2 className="relative z-10 font-display text-[24px] font-extrabold text-[#102678]">
+              <h2 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[24px]">
                 Cara Main
               </h2>
-              <ol className="relative z-10 mt-5 space-y-4 font-display text-[14.5px] font-bold leading-snug text-[#102678]">
-                <li className="flex items-start gap-3">
-                  <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+              <ol className="relative z-10 mt-3 space-y-2.5 font-display text-[13px] font-bold leading-snug text-[#102678] sm:mt-5 sm:space-y-4 sm:text-[14.5px]">
+                <li className="flex items-start gap-2.5 sm:gap-3">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[28px] sm:text-[13px]">
                     1
                   </span>
                   <span>Pilih kotak bernomor yang masih terkunci.</span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+                <li className="flex items-start gap-2.5 sm:gap-3">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[28px] sm:text-[13px]">
                     2
                   </span>
                   <span>Jawab soal pilihan ganda di modal soal.</span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[13px] font-extrabold text-white">
+                <li className="flex items-start gap-2.5 sm:gap-3">
+                  <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-[#246bfd] text-[12px] font-extrabold text-white sm:size-[28px] sm:text-[13px]">
                     3
                   </span>
                   <span>Buka semua 9 potongan gambar Monas!</span>
                 </li>
               </ol>
 
-              <div className="relative z-10 mt-6">
+              <div className="relative z-10 mt-4 sm:mt-6">
                 <GameHintButton
                   onClick={handleUseHint}
                   label="Hint"
@@ -151,27 +151,27 @@ export function GamePuzzleModalPage() {
               </div>
             </section>
 
-            <section className="relative overflow-hidden rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-6 shadow-[0_20px_44px_rgba(9,36,119,0.22)]">
+            <section className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#dfe9ff] p-4 shadow-[0_20px_44px_rgba(9,36,119,0.22)] sm:rounded-[28px] sm:p-6">
               <img
                 src={lightGameSvg}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2 -right-2 h-[76px] w-auto opacity-50"
+                className="pointer-events-none absolute -bottom-2 -right-2 hidden h-[76px] w-auto opacity-50 sm:block"
               />
-              <h3 className="relative z-10 font-display text-[22px] font-extrabold text-[#102678]">
+              <h3 className="relative z-10 font-display text-[17px] font-extrabold text-[#102678] sm:text-[22px]">
                 Progres Puzzle
               </h3>
-              <p className="relative z-10 mt-2 font-display text-[48px] font-extrabold leading-none text-[#246bfd]">
+              <p className="relative z-10 mt-1.5 font-display text-[32px] font-extrabold leading-none text-[#246bfd] sm:mt-2 sm:text-[48px]">
                 {openPieces.length}{' '}
-                <span className="text-[20px] font-bold text-[#52658d]">/ 9 terbuka</span>
+                <span className="text-[14px] font-bold text-[#52658d] sm:text-[20px]">/ 9 terbuka</span>
               </p>
-              <div className="relative z-10 mt-4 h-3 w-full overflow-hidden rounded-full bg-[#c8daff]">
+              <div className="relative z-10 mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#c8daff] sm:mt-4 sm:h-3">
                 <div
                   className="h-full rounded-full bg-[#246bfd] transition-all duration-300"
                   style={{ width: `${(openPieces.length / 9) * 100}%` }}
                 />
               </div>
-              <p className="relative z-10 mt-4 font-display text-[14px] font-semibold leading-snug text-[#52658d]">
+              <p className="relative z-10 mt-2.5 font-display text-[13px] font-semibold leading-snug text-[#52658d] sm:mt-4 sm:text-[14px]">
                 {remaining > 0
                   ? `${remaining} soal lagi untuk mengungkap gambar utuh.`
                   : 'Semua potongan terbuka! Gambar Monas lengkap.'}
@@ -180,33 +180,33 @@ export function GamePuzzleModalPage() {
           </div>
 
           {/* Right Main Board Panel */}
-          <section className="rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#ebf2ff] p-6 shadow-[0_22px_48px_rgba(9,36,119,0.24)] sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <IconPreviewPuzzleGrid className="size-7 text-[#102678]" />
-                <h1 className="font-display text-[23px] font-extrabold text-[#102678] sm:text-[26px]">
+          <section className="order-1 rounded-[20px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#ebf2ff] p-3.5 shadow-[0_22px_48px_rgba(9,36,119,0.24)] sm:rounded-[28px] sm:p-7 lg:order-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <IconPreviewPuzzleGrid className="size-5 text-[#102678] sm:size-7" />
+                <h1 className="font-display text-[18px] font-extrabold text-[#102678] sm:text-[26px]">
                   Pilih potongan gambar
                 </h1>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex h-[40px] items-center rounded-full bg-[#dfe9ff] px-4 font-display text-[13.5px] font-extrabold text-[#1647ad]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex h-[32px] items-center rounded-full bg-[#dfe9ff] px-3 font-display text-[11.5px] font-extrabold text-[#1647ad] sm:h-[40px] sm:px-4 sm:text-[13.5px]">
                   9 potongan • 9 soal
                 </span>
                 <button
                   type="button"
                   onClick={() => openModalForPiece(nextLockedPiece)}
-                  className="inline-flex h-[40px] items-center rounded-full bg-gradient-to-b from-[#2372ff] to-[#0853f6] px-5 font-display text-[13.5px] font-extrabold text-white shadow-[0_6px_16px_rgba(8,83,246,0.28)] transition-all hover:brightness-105"
+                  className="inline-flex h-[32px] items-center rounded-full bg-gradient-to-b from-[#2372ff] to-[#0853f6] px-3.5 font-display text-[11.5px] font-extrabold text-white shadow-[0_6px_16px_rgba(8,83,246,0.28)] transition-all hover:brightness-105 sm:h-[40px] sm:px-5 sm:text-[13.5px]"
                 >
                   Buka Modal Soal
                 </button>
               </div>
             </div>
 
-            <div className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(340px,1fr)] xl:items-stretch">
+            <div className="mt-3.5 grid gap-4 sm:mt-5 sm:gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(340px,1fr)] xl:items-stretch">
               {/* 3x3 Image Grid matching right panel height */}
               <div className="flex flex-col justify-between">
-                <div className="relative min-h-[450px] flex-1 overflow-hidden rounded-[18px] bg-[#183c86] shadow-inner">
+                <div className="relative min-h-[240px] flex-1 overflow-hidden rounded-[14px] bg-[#183c86] shadow-inner sm:min-h-[450px] sm:rounded-[18px]">
                   <img
                     src={monasPuzzleImg}
                     alt="Monas Puzzle"
@@ -234,17 +234,17 @@ export function GamePuzzleModalPage() {
                         >
                           {isOpen ? (
                             <>
-                              <span className="absolute left-3 top-3 flex size-8 items-center justify-center rounded-full bg-[#246bfd] font-display text-[14px] font-extrabold text-white shadow">
+                              <span className="absolute left-1.5 top-1.5 flex size-[22px] items-center justify-center rounded-full bg-[#246bfd] font-display text-[11px] font-extrabold text-white shadow sm:left-3 sm:top-3 sm:size-8 sm:text-[14px]">
                                 {num}
                               </span>
-                              <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-[#16825c] text-white shadow">
-                                <IconPreviewCheck className="h-3 w-4" />
+                              <span className="absolute right-1.5 top-1.5 flex size-[20px] items-center justify-center rounded-full bg-[#16825c] text-white shadow sm:right-3 sm:top-3 sm:size-8">
+                                <IconPreviewCheck className="h-2.5 w-3 sm:h-3 sm:w-4" />
                               </span>
                             </>
                           ) : (
                             <>
-                              <IconPreviewLock className="size-8 text-white/95" />
-                              <span className="mt-1 font-display text-[28px] font-extrabold leading-none">
+                              <IconPreviewLock className="size-5 text-white/95 sm:size-8" />
+                              <span className="mt-0.5 font-display text-[18px] font-extrabold leading-none sm:mt-1 sm:text-[28px]">
                                 {num}
                               </span>
                               <span className="mt-1.5 hidden font-display text-[12px] font-semibold text-[#c9ddff] sm:inline">
@@ -258,55 +258,55 @@ export function GamePuzzleModalPage() {
                   </div>
                 </div>
 
-                <p className="mt-4 font-display text-[14px] font-semibold text-[#52658d]">
+                <p className="mt-2.5 font-display text-[12.5px] font-semibold text-[#52658d] sm:mt-4 sm:text-[14px]">
                   Klik kotak terkunci atau tombol nomor di kanan untuk membuka modal soal.
                 </p>
               </div>
 
               {/* Right Panel: Terbuka vs Belum Terbuka + Daftar Nomor */}
-              <aside className="flex h-full flex-col justify-between rounded-[22px] border border-white/80 bg-[#e3edff] p-6">
+              <aside className="flex flex-col justify-between rounded-[16px] border border-white/80 bg-[#e3edff] p-3.5 sm:rounded-[22px] sm:p-6 xl:h-full">
                 <div>
-                  <h2 className="font-display text-[22px] font-extrabold leading-tight text-[#102678]">
+                  <h2 className="font-display text-[16px] font-extrabold leading-tight text-[#102678] sm:text-[22px]">
                     Status Potongan &amp; Soal
                   </h2>
-                  <p className="mt-1.5 font-display text-[14px] font-semibold text-[#52658d]">
+                  <p className="mt-1 hidden font-display text-[14px] font-semibold text-[#52658d] sm:mt-1.5 sm:block">
                     Pantau potongan yang sudah terbuka dan yang masih terkunci.
                   </p>
 
                   {/* Summary Terbuka vs Terkunci */}
-                  <div className="mt-5 grid grid-cols-2 gap-3.5">
-                    <div className="rounded-[16px] bg-[#ddf5e8] p-4 text-[#167450]">
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-[#18c97e] text-white">
-                          <Check className="size-4 stroke-[3]" />
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3.5">
+                    <div className="rounded-[12px] bg-[#ddf5e8] p-2.5 text-[#167450] sm:rounded-[16px] sm:p-4">
+                      <div className="flex items-center gap-2 sm:gap-2.5">
+                        <span className="flex size-6 items-center justify-center rounded-lg bg-[#18c97e] text-white sm:size-8">
+                          <Check className="size-3.5 stroke-[3] sm:size-4" />
                         </span>
-                        <span className="font-display text-[24px] font-extrabold leading-none">
+                        <span className="font-display text-[18px] font-extrabold leading-none sm:text-[24px]">
                           {openPieces.length}
                         </span>
                       </div>
-                      <p className="mt-2 font-display text-[13px] font-bold">Sudah terbuka</p>
+                      <p className="mt-1 font-display text-[11.5px] font-bold sm:mt-2 sm:text-[13px]">Sudah terbuka</p>
                     </div>
 
-                    <div className="rounded-[16px] bg-white p-4 text-[#102678] shadow-xs">
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-[#246bfd] text-white">
-                          <Lock className="size-4 stroke-[2.6]" />
+                    <div className="rounded-[12px] bg-white p-2.5 text-[#102678] shadow-xs sm:rounded-[16px] sm:p-4">
+                      <div className="flex items-center gap-2 sm:gap-2.5">
+                        <span className="flex size-6 items-center justify-center rounded-lg bg-[#246bfd] text-white sm:size-8">
+                          <Lock className="size-3.5 stroke-[2.6] sm:size-4" />
                         </span>
-                        <span className="font-display text-[24px] font-extrabold leading-none">
+                        <span className="font-display text-[18px] font-extrabold leading-none sm:text-[24px]">
                           {remaining}
                         </span>
                       </div>
-                      <p className="mt-2 font-display text-[13px] font-bold text-[#52658d]">
+                      <p className="mt-1 font-display text-[11.5px] font-bold text-[#52658d] sm:mt-2 sm:text-[13px]">
                         Belum terbuka
                       </p>
                     </div>
                   </div>
 
-                  {/* Interactive 1-9 Status Tiles */}
-                  <p className="mt-6 font-display text-[12px] font-extrabold uppercase tracking-wider text-[#52658d]">
+                  {/* Interactive 1-9 Status Tiles (Desktop/Tablet only) */}
+                  <p className="mt-6 hidden font-display text-[12px] font-extrabold uppercase tracking-wider text-[#52658d] sm:block">
                     Daftar Nomor Puzzle (1–9)
                   </p>
-                  <div className="mt-3 grid grid-cols-3 gap-2.5">
+                  <div className="mt-3 hidden grid-cols-3 gap-2.5 sm:grid">
                     {Array.from({ length: 9 }, (_, i) => i + 1).map((num) => {
                       const isOpen = openPieces.includes(num)
                       return (
@@ -343,7 +343,7 @@ export function GamePuzzleModalPage() {
                       navigate('/play/result')
                     }
                   }}
-                  className="mt-6 flex h-[50px] w-full items-center justify-center rounded-[14px] bg-gradient-to-b from-[#2372ff] to-[#0853f6] font-display text-[15px] font-extrabold text-white shadow-[0_8px_18px_rgba(8,83,246,0.28)] transition-all hover:brightness-105"
+                  className="mt-3 flex h-[42px] w-full items-center justify-center rounded-[12px] bg-gradient-to-b from-[#2372ff] to-[#0853f6] font-display text-[13.5px] font-extrabold text-white shadow-[0_8px_18px_rgba(8,83,246,0.28)] transition-all hover:brightness-105 sm:mt-6 sm:h-[50px] sm:rounded-[14px] sm:text-[15px]"
                 >
                   {remaining > 0
                     ? `Buka Soal Potongan #${nextLockedPiece}`
@@ -357,14 +357,16 @@ export function GamePuzzleModalPage() {
         {/* Bottom Surrender & Next Controls */}
         {!modalOpen && (
           <>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
               <GameSurrenderButton
+                className="w-full sm:w-auto"
                 onClick={() => {
                   setOpenPieces([1, 2, 3, 4, 5, 6, 7, 8, 9])
                   showToast('Menyerah! Semua potongan gambar dibuka.')
                 }}
               />
               <GameNextButton
+                className="w-full sm:w-auto"
                 label={remaining === 0 ? 'Lihat Hasil' : 'Buka Soal Berikutnya'}
                 variant={remaining === 0 ? 'emerald' : 'blue'}
                 onClick={() => {
@@ -376,7 +378,9 @@ export function GamePuzzleModalPage() {
                 }}
               />
             </div>
-            <GameBottomDashes />
+            <div className="hidden sm:block">
+              <GameBottomDashes />
+            </div>
           </>
         )}
       </div>
