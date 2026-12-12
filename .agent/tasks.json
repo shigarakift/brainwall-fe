@@ -893,7 +893,7 @@
     "title": "Kerangka arena: GameEngineProps, top bar, dan registri game lazy",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-128.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-129",
@@ -998,7 +998,7 @@
     "title": "Whack-a-Mole: nyawa, skor lokal, soal, dan log ketukan",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-143.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-144",

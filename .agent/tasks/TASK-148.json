@@ -1,48 +1,48 @@
 {
-  "id": "TASK-148",
-  "title": "Perilaku Mode Standar dan Ketat termasuk auto-submit berbobot",
-  "category": "security",
-  "description": "Standar mencatat dan menampilkan banner; Ketat menambah bobot, satu modal peringatan resmi, dan auto-submit pada bobot >= 5 (FR-INT-01..04).",
-  "acceptanceCriteria": [
-    "Standar: banner peringatan tanpa auto-submit; Off: tidak ada pencatatan; notifikasi < 3 detik menjaga bobot keras 0",
-    "Ketat: modal peringatan resmi sekali (mengirim event `grace_warning_shown`); auto-submit via `submit_attempt` `p_reason='auto_integrity'` hanya bila bobot keras >= 5 dan peringatan sudah tampil, dengan alasan penghentian ditampilkan",
-    "iOS tanpa Fullscreen API: syarat fullscreen dilewati tanpa penalti dan badge 'Ketat terbatas (iOS)'; IAB menonaktifkan penalti blur/fullscreen",
-    "Perubahan bobot hanya hitungan lokal untuk UI; server menghitung ulang"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis IntegrityProvider mode-aware",
-      "details": "`src/features/play/IntegrityProvider.tsx` memetakan level sesi ke perilaku dan menghitung bobot lokal dari tabel PRD.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tulis modal peringatan dan banner",
-      "details": "Komponen `IntegrityWarningModal` dan `IntegrityBanner` dengan ikon + teks.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis auto-submit",
-      "details": "Panggil submit_attempt dengan `p_reason='auto_integrity'` lewat SubmitQueue saat syarat terpenuhi.",
-      "pass": false
-    },
-    {
-      "step": 4,
-      "description": "Tulis E2E",
-      "details": "`e2e/integrity.spec.ts`: Standar default, notifikasi 1,5 dtk tanpa bobot, Ketat memicu auto-submit setelah peringatan, WebKit tanpa Fullscreen API.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-147",
-    "TASK-146",
-    "TASK-136",
-    "TASK-47"
-  ],
-  "estimatedComplexity": "very high",
-  "technicalNotes": [
-    "FR-INT-03 berprioritas Should; Mode Standar adalah default dan Must."
-  ]
+    "id":  "TASK-148",
+    "title":  "Perilaku Mode Standar dan Ketat termasuk auto-submit berbobot",
+    "category":  "security",
+    "description":  "Standar mencatat dan menampilkan banner; Ketat menambah bobot, satu modal peringatan resmi, dan auto-submit pada bobot \u003e= 5 (FR-INT-01..04).",
+    "acceptanceCriteria":  [
+                               "Standar: banner peringatan tanpa auto-submit; Off: tidak ada pencatatan; notifikasi \u003c 3 detik menjaga bobot keras 0",
+                               "Ketat: modal peringatan resmi sekali (mengirim event `grace_warning_shown`); auto-submit via `submit_attempt` `p_reason=\u0027auto_integrity\u0027` hanya bila bobot keras \u003e= 5 dan peringatan sudah tampil, dengan alasan penghentian ditampilkan",
+                               "iOS tanpa Fullscreen API: syarat fullscreen dilewati tanpa penalti dan badge \u0027Ketat terbatas (iOS)\u0027; IAB menonaktifkan penalti blur/fullscreen",
+                               "Perubahan bobot hanya hitungan lokal untuk UI; server menghitung ulang"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis IntegrityProvider mode-aware",
+                      "details":  "`src/features/play/IntegrityProvider.tsx` memetakan level sesi ke perilaku dan menghitung bobot lokal dari tabel PRD.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tulis modal peringatan dan banner",
+                      "details":  "Komponen `IntegrityWarningModal` dan `IntegrityBanner` dengan ikon + teks.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis auto-submit",
+                      "details":  "Panggil submit_attempt dengan `p_reason=\u0027auto_integrity\u0027` lewat SubmitQueue saat syarat terpenuhi.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  4,
+                      "description":  "Tulis E2E",
+                      "details":  "`e2e/integrity.spec.ts`: Standar default, notifikasi 1,5 dtk tanpa bobot, Ketat memicu auto-submit setelah peringatan, WebKit tanpa Fullscreen API.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-147",
+                         "TASK-146",
+                         "TASK-136",
+                         "TASK-47"
+                     ],
+    "estimatedComplexity":  "very high",
+    "technicalNotes":  [
+                           "FR-INT-03 berprioritas Should; Mode Standar adalah default dan Must."
+                       ]
 }
