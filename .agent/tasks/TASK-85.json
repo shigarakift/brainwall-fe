@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis AuthProvider",
       "details": "`src/features/auth/AuthProvider.tsx` dengan React context; ambil `profiles` milik sendiri setelah login.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis guard",
       "details": "`RequireGuru` dan `RequireLogin`; validasi `next` dimulai dengan `/` dan bukan `//`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Uji redirect tanpa sesi, guru lolos, siswa akun ditolak di rute guru.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

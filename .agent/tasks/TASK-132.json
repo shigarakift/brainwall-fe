@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis SubmitQueue",
       "details": "`src/lib/rpc/queue.ts` dengan `enqueue(call)`, persistensi, dan flush berurutan.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis modal gagal kirim",
       "details": "Komponen `SubmitFailedModal` dengan tombol kirim ulang manual memakai key yang sama.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Fake timers: tiga retry, key identik, pemulihan dari sessionStorage.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

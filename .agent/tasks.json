@@ -592,7 +592,7 @@
     "title": "AuthProvider, hook role, dan guard rute",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-85.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-86",
@@ -921,7 +921,7 @@
     "title": "Antrean kirim dengan persistensi, backoff, dan kirim ulang manual",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-132.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-133",
@@ -1026,7 +1026,7 @@
     "title": "Buffer event integritas dan pengiriman berkelompok",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-147.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-148",
@@ -1180,7 +1180,7 @@
     "title": "Lembar persetujuan pemrosesan data uji coba (UU PDP)",
     "category": "documentation",
     "specFilePath": ".agent/tasks/TASK-169.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-170",
