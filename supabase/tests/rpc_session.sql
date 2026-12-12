@@ -7,7 +7,7 @@
 
 BEGIN;
 
-SELECT plan(33);
+SELECT plan(43);
 
 -- Fixture 2 guru, 1 siswa, dan aktivitas untuk setiap jenis & status ----------
 INSERT INTO auth.users (id, raw_user_meta_data)
@@ -365,6 +365,136 @@ SELECT is(
   ),
   2,
   'dua sesi paralel dari satu aktivitas memiliki konfigurasi dan state terisolasi'
+);
+
+-- ============================================================================
+-- BAGIAN 6: public.get_session_results (RPC-03, TASK-49 — 10 cek)
+-- Menguji hak akses, otorisasi guru pemilik, isolasi sesi paralel (8A vs 8B),
+-- nama_asli privat, penanda perlu_ditinjau, & pengecualian attempt arsip.
+-- ============================================================================
+
+SELECT ok(
+  NOT has_function_privilege('anon', 'public.get_session_results(uuid)', 'EXECUTE'),
+  'anon tidak memiliki hak EXECUTE pada public.get_session_results'
+);
+
+SELECT ok(
+  has_function_privilege('authenticated', 'public.get_session_results(uuid)', 'EXECUTE'),
+  'authenticated memiliki hak EXECUTE pada public.get_session_results'
+);
+
+-- Isi peserta & attempt pada 2 sesi paralel (s_8a = cs_qa_quiz, s_8b = cs_qa_whack)
+DO $$
+DECLARE
+  v_s8a uuid := (current_setting('test.cs_qa_quiz')::jsonb->'data'->>'session_id')::uuid;
+  v_s8b uuid := (current_setting('test.cs_qa_whack')::jsonb->'data'->>'session_id')::uuid;
+  v_unauth jsonb;
+  v_siswa jsonb;
+  v_forbid jsonb;
+  v_notfound jsonb;
+  v_res_8a jsonb;
+BEGIN
+  -- 3 peserta di Kelas 8A (1 biasa, 1 flagged reaksi_tak_wajar, 1 arsip) + 1 peserta di Kelas 8B
+  INSERT INTO public.participants (id, session_id, nickname, participant_token_hash, capability_flags)
+  VALUES
+    ('88000000-0000-0000-0000-000000000001', v_s8a, 'Andi8A',   app_internal.hash_token('tok-res-8a-1'), ARRAY['no_fullscreen']),
+    ('88000000-0000-0000-0000-000000000002', v_s8a, 'BudiFlag', app_internal.hash_token('tok-res-8a-2'), ARRAY[]::text[]),
+    ('88000000-0000-0000-0000-000000000003', v_s8a, 'CitraArs', app_internal.hash_token('tok-res-8a-3'), ARRAY[]::text[]),
+    ('88000000-0000-0000-0000-000000000004', v_s8b, 'Deni8B',   app_internal.hash_token('tok-res-8b-1'), ARRAY[]::text[]);
+
+  INSERT INTO public.participant_identities (participant_id, session_id, nama_asli)
+  VALUES
+    ('88000000-0000-0000-0000-000000000001', v_s8a, 'Andi Wijaya 8A'),
+    ('88000000-0000-0000-0000-000000000002', v_s8a, 'Budi Flagged 8A'),
+    ('88000000-0000-0000-0000-000000000003', v_s8a, 'Citra Diarsip 8A'),
+    ('88000000-0000-0000-0000-000000000004', v_s8b, 'Deni Rahasia 8B');
+
+  INSERT INTO public.attempts (id, participant_id, session_id, attempt_no, status, skor_mentah, max_score, score_percent, accuracy_percent, duration_ms, verification_level, penalty_weight_total, finished_at, archived_at)
+  VALUES
+    ('89000000-0000-0000-0000-000000000001', '88000000-0000-0000-0000-000000000001', v_s8a, 1, 'submitted', 250, 300, 83.33, 100.00, 22000, 'verified_full', 0, clock_timestamp(), NULL),
+    ('89000000-0000-0000-0000-000000000002', '88000000-0000-0000-0000-000000000002', v_s8a, 1, 'submitted', 200, 300, 66.67,  50.00, 15000, 'verified_full', 2, clock_timestamp(), NULL),
+    ('89000000-0000-0000-0000-000000000003', '88000000-0000-0000-0000-000000000003', v_s8a, 1, 'submitted', 300, 300, 100.00, 100.00, 12000, 'verified_full', 0, clock_timestamp(), clock_timestamp()),
+    ('89000000-0000-0000-0000-000000000004', '88000000-0000-0000-0000-000000000004', v_s8b, 1, 'submitted', 200, 200, 100.00, 100.00, 18000, 'verified_partial', 0, clock_timestamp(), NULL);
+
+  -- Event reaksi_tak_wajar pada attempt BudiFlag -> harus set perlu_ditinjau = true
+  INSERT INTO public.integrity_events (attempt_id, jenis, kategori, bobot, metadata)
+  VALUES ('89000000-0000-0000-0000-000000000002', 'reaksi_tak_wajar', 'keras', 2, '{}'::jsonb);
+
+  -- Tanpa JWT
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '{}', true);
+  SET LOCAL ROLE authenticated;
+  v_unauth := public.get_session_results(v_s8a);
+  RESET ROLE;
+
+  -- Sebagai siswa
+  PERFORM set_config('request.jwt.claim.sub', '80000000-0000-0000-0000-000000000003', true);
+  PERFORM set_config('request.jwt.claims', '{"sub":"80000000-0000-0000-0000-000000000003","role":"authenticated"}', true);
+  SET LOCAL ROLE authenticated;
+  v_siswa := public.get_session_results(v_s8a);
+  RESET ROLE;
+
+  -- Guru Dua bukan pemilik
+  PERFORM set_config('request.jwt.claim.sub', '80000000-0000-0000-0000-000000000002', true);
+  PERFORM set_config('request.jwt.claims', '{"sub":"80000000-0000-0000-0000-000000000002","role":"authenticated"}', true);
+  SET LOCAL ROLE authenticated;
+  v_forbid := public.get_session_results(v_s8a);
+  RESET ROLE;
+
+  -- Guru Satu pemilik
+  PERFORM set_config('request.jwt.claim.sub', '80000000-0000-0000-0000-000000000001', true);
+  PERFORM set_config('request.jwt.claims', '{"sub":"80000000-0000-0000-0000-000000000001","role":"authenticated"}', true);
+  SET LOCAL ROLE authenticated;
+  v_notfound := public.get_session_results('89999999-9999-9999-9999-999999999999');
+  v_res_8a   := public.get_session_results(v_s8a);
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '{}', true);
+
+  PERFORM set_config('test.gsr_unauth', v_unauth::text, true);
+  PERFORM set_config('test.gsr_siswa', v_siswa::text, true);
+  PERFORM set_config('test.gsr_forbid', v_forbid::text, true);
+  PERFORM set_config('test.gsr_notfound', v_notfound::text, true);
+  PERFORM set_config('test.gsr_8a', v_res_8a::text, true);
+END;
+$$;
+
+SELECT is(current_setting('test.gsr_unauth')::jsonb->>'error_code', 'UNAUTHORIZED'::text, 'get_session_results tanpa JWT -> UNAUTHORIZED');
+SELECT is(current_setting('test.gsr_siswa')::jsonb->>'error_code', 'UNAUTHORIZED'::text, 'get_session_results role siswa -> UNAUTHORIZED');
+SELECT is(current_setting('test.gsr_forbid')::jsonb->>'error_code', 'FORBIDDEN'::text, 'get_session_results guru bukan pemilik -> FORBIDDEN');
+SELECT is(current_setting('test.gsr_notfound')::jsonb->>'error_code', 'SESSION_NOT_FOUND'::text, 'get_session_results sesi tak ada -> SESSION_NOT_FOUND');
+
+SELECT ok(
+  (current_setting('test.gsr_8a')::jsonb->>'ok')::boolean IS TRUE
+  AND current_setting('test.gsr_8a')::jsonb->'data'->'session'->>'game_type' = 'quiz'
+  AND current_setting('test.gsr_8a')::jsonb->'data'->'session'->>'status' = 'open'
+  AND (current_setting('test.gsr_8a')::jsonb->'data'->'session'->>'participant_count')::int = 3,
+  'get_session_results mengembalikan metadata sesi lengkap termasuk status efektif & participant_count'
+);
+
+SELECT ok(
+  jsonb_array_length(current_setting('test.gsr_8a')::jsonb->'data'->'rows') = 2
+  AND position('Andi Wijaya 8A' IN current_setting('test.gsr_8a')) > 0
+  AND position('Deni Rahasia 8B' IN current_setting('test.gsr_8a')) = 0,
+  'get_session_results memuat nama_asli Kelas 8A dan terisolasi penuh dari Kelas 8B'
+);
+
+SELECT ok(
+  EXISTS (
+    SELECT 1 FROM jsonb_array_elements(current_setting('test.gsr_8a')::jsonb->'data'->'rows') r
+    WHERE r->>'nickname' = 'BudiFlag' AND (r->>'perlu_ditinjau')::boolean IS TRUE
+  )
+  AND EXISTS (
+    SELECT 1 FROM jsonb_array_elements(current_setting('test.gsr_8a')::jsonb->'data'->'rows') r
+    WHERE r->>'nickname' = 'Andi8A' AND (r->>'perlu_ditinjau')::boolean IS FALSE
+  ),
+  'perlu_ditinjau bernilai true untuk attempt dengan event reaksi_tak_wajar dan false untuk peserta normal'
+);
+
+SELECT is(
+  position('Citra Diarsip 8A' IN current_setting('test.gsr_8a')),
+  0,
+  'attempt yang diarsipkan (archived_at IS NOT NULL) tidak muncul di get_session_results'
 );
 
 SELECT * FROM finish();
