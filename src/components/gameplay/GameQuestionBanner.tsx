@@ -37,7 +37,7 @@ export function GameQuestionBanner({
   children,
   className = '',
   sectionClassName = '',
-  cardClassName = 'px-6 pb-8 pt-12 sm:px-11 sm:pb-9 sm:pt-14',
+  cardClassName = 'px-4 pb-5 pt-7 sm:px-11 sm:pb-9 sm:pt-14',
   showMascot = true,
   illustration = 'none',
   illustrationClassName = '',
@@ -46,19 +46,19 @@ export function GameQuestionBanner({
   const extraIllustration = illustration !== 'none' ? ILLUSTRATION_MAP[illustration] : null
 
   return (
-    <div className={`relative ${showMascot ? 'pt-10' : 'pt-7'} ${className}`}>
+    <div className={`relative ${showMascot ? 'pt-6 sm:pt-10' : 'pt-5 sm:pt-7'} ${className}`}>
       {/* Peeking Mascot + Yellow Rays (Exact section-soal-game.png top-left) */}
       {showMascot && (
         <>
           <img
             src={maskotGamePng}
             alt="Maskot Brainwall"
-            className="pointer-events-none absolute -left-1 top-[-6px] z-20 h-[64px] w-auto select-none object-contain drop-shadow-[0_6px_14px_rgba(6,44,179,0.22)] sm:-left-3 sm:top-[-22px] sm:h-[112px]"
+            className="pointer-events-none absolute -left-1 top-[-4px] z-20 h-[54px] w-auto select-none object-contain drop-shadow-[0_6px_14px_rgba(6,44,179,0.22)] sm:-left-3 sm:top-[-22px] sm:h-[112px]"
           />
           {/* Two yellow slanted rays next to mascot */}
           <svg
             viewBox="0 0 44 40"
-            className="pointer-events-none absolute left-[56px] top-[-4px] z-20 h-[22px] w-[26px] sm:left-[108px] sm:top-[-12px] sm:h-[38px] sm:w-[42px]"
+            className="pointer-events-none absolute left-[48px] top-[-4px] z-20 h-[18px] w-[22px] sm:left-[108px] sm:top-[-12px] sm:h-[38px] sm:w-[42px]"
             fill="none"
             aria-hidden="true"
           >
@@ -114,19 +114,19 @@ export function GameQuestionBanner({
 
       {/* Main Ice-Blue Banner Surface */}
       <section
-        className={`relative rounded-[28px] border-[3px] bg-gradient-to-b from-[#f9fbff] via-[#eff5ff] to-[#e3edff] transition-all duration-300 ${BANNER_BORDER_STYLES[borderTone]} ${sectionClassName}`}
+        className={`relative rounded-[20px] border-[2.5px] bg-gradient-to-b from-[#f9fbff] via-[#eff5ff] to-[#e3edff] transition-all duration-300 sm:rounded-[28px] sm:border-[3px] ${BANNER_BORDER_STYLES[borderTone]} ${sectionClassName}`}
       >
         {/* Top-Center Floating Blue Pill */}
         {badgeLabel && (
           <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
-            <div className="inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#2371ff] to-[#0852f5] px-4 py-1.5 font-display text-[13px] font-bold text-white shadow-[0_10px_22px_rgba(8,82,245,0.34)] ring-1 ring-white/25 sm:min-h-[48px] sm:min-w-[252px] sm:gap-2 sm:px-7 sm:py-2 sm:text-[18px]">
+            <div className="inline-flex min-h-[32px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#2371ff] to-[#0852f5] px-3.5 py-1 font-display text-[12px] font-bold text-white shadow-[0_10px_22px_rgba(8,82,245,0.34)] ring-1 ring-white/25 sm:min-h-[48px] sm:min-w-[252px] sm:gap-2 sm:px-7 sm:py-2 sm:text-[18px]">
               {badgeLabel}
             </div>
           </div>
         )}
 
         {/* Clipped Decorative Layer Inside Card */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px] sm:rounded-[28px]" aria-hidden="true">
           {/* Top-left subtle white corner sheen under mascot hands */}
           {showMascot && (
             <div
@@ -204,7 +204,7 @@ export function GameQuestionBanner({
             <img
               src={extraIllustration}
               alt=""
-              className={`absolute bottom-2 right-4 h-[86px] w-auto opacity-55 ${illustrationClassName}`}
+              className={`absolute bottom-1.5 right-2.5 h-[48px] w-auto opacity-45 sm:bottom-2 sm:right-4 sm:h-[86px] sm:opacity-55 ${illustrationClassName}`}
             />
           )}
         </div>

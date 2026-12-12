@@ -58,13 +58,13 @@ export function GamePreviewPage() {
       onTogglePause={() => setPaused((p) => !p)}
       helperHint="Pratinjau • Jaringan Komputer"
     >
-      <div className="relative mx-auto max-w-[1366px] pt-2">
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,990px)_346px]">
+      <div className="relative mx-auto flex w-full max-w-[1366px] flex-1 flex-col justify-between gap-3 pt-1 lg:block lg:pt-2">
+        <div className="my-auto grid items-start gap-3 sm:gap-6 lg:my-0 lg:grid-cols-[minmax(0,990px)_346px]">
           {/* Left: Soal Pilihan Ganda Banner */}
           <GameQuestionBanner
             badgeLabel={`Soal ${currentIndex + 1} dari ${PREVIEW_QUIZ_QUESTIONS.length}`}
             illustration="book"
-            cardClassName="px-6 pb-8 pt-12 sm:px-11 sm:pb-9 sm:pt-12"
+            cardClassName="px-4 pb-5 pt-7 sm:px-11 sm:pb-9 sm:pt-12"
           >
             <div className="flex items-center justify-between gap-2 pl-0 sm:pl-24">
               <span className="inline-flex h-[36px] items-center gap-2 whitespace-nowrap rounded-full bg-[#dce8ff] px-3 font-display text-[12.5px] font-extrabold text-[#1647ad] sm:h-[40px] sm:gap-2.5 sm:px-4 sm:text-[14px]">
@@ -89,14 +89,14 @@ export function GamePreviewPage() {
               </button>
             </div>
 
-            <h1 className="mt-5 font-display text-[26px] font-extrabold leading-snug text-[#10256e] sm:text-[31px]">
+            <h1 className="mt-3 font-display text-[18px] font-extrabold leading-snug text-[#10256e] sm:mt-5 sm:text-[31px]">
               {q.question}
             </h1>
-            <p className="mt-2 font-display text-[15px] font-semibold text-[#52658d]">
+            <p className="mt-1 font-display text-[12px] font-semibold text-[#52658d] sm:mt-2 sm:text-[15px]">
               Pilih satu jawaban yang paling tepat.
             </p>
 
-            <div className="mt-6 space-y-3">
+            <div className="mt-3.5 space-y-2 sm:mt-6 sm:space-y-3">
               {q.options.map((opt, idx) => {
                 const picked = answers[currentIndex] === idx
                 return (
@@ -107,7 +107,7 @@ export function GamePreviewPage() {
                       setAnswers((prev) => ({ ...prev, [currentIndex]: idx }))
                       triggerAnswerFeedback(idx === q.correctIndex)
                     }}
-                    className={`flex min-h-[58px] w-full items-center gap-4 rounded-[16px] px-4 py-3 text-left transition-all ${
+                    className={`flex min-h-[48px] w-full items-center gap-3 rounded-[12px] px-3 py-2 text-left transition-all sm:min-h-[58px] sm:gap-4 sm:rounded-[16px] sm:px-4 sm:py-3 ${
                       picked
                         ? 'bg-gradient-to-r from-[#d4e3ff] to-[#c4d8ff] shadow-[0_8px_20px_rgba(36,107,253,0.18)] ring-2 ring-[#246bfd]'
                         : 'border border-[#dce7ff] bg-white/95 hover:bg-white'
@@ -134,8 +134,8 @@ export function GamePreviewPage() {
           </GameQuestionBanner>
 
           {/* Right Sidebar: Nomor Soal & Mode Pratinjau */}
-          <aside className="flex flex-col gap-5 lg:pt-10">
-            <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e9f1ff] p-6 shadow-[0_18px_40px_rgba(9,36,119,0.22)]">
+          <aside className="flex flex-col gap-3 sm:gap-5 lg:pt-10">
+            <div className="relative overflow-hidden rounded-[18px] border border-white/80 bg-gradient-to-b from-[#f9fbff] to-[#e9f1ff] p-3.5 shadow-[0_18px_40px_rgba(9,36,119,0.22)] sm:rounded-[24px] sm:p-6">
               <img
                 src={openBookGameSvg}
                 alt=""
@@ -146,7 +146,7 @@ export function GamePreviewPage() {
                 Nomor Soal
               </h2>
 
-              <div className="relative z-10 mt-5 grid grid-cols-5 gap-2.5">
+              <div className="relative z-10 mt-2.5 grid grid-cols-5 gap-1.5 sm:mt-5 sm:gap-2.5">
                 {PREVIEW_QUIZ_QUESTIONS.map((item, idx) => {
                   const isActive = idx === currentIndex
                   const isAnswered = answers[idx] !== undefined && !isActive
@@ -156,7 +156,7 @@ export function GamePreviewPage() {
                       key={item.number}
                       type="button"
                       onClick={() => setCurrentIndex(idx)}
-                      className={`relative flex h-[48px] items-center justify-center rounded-[12px] font-display text-[16px] font-extrabold transition-colors ${
+                      className={`relative flex h-[36px] items-center justify-center rounded-[9px] font-display text-[13px] font-extrabold transition-colors sm:h-[48px] sm:rounded-[12px] sm:text-[16px] ${
                         isActive
                           ? 'bg-gradient-to-b from-[#2372ff] to-[#0853f6] text-white shadow-sm'
                           : isAnswered
@@ -173,16 +173,16 @@ export function GamePreviewPage() {
                 })}
               </div>
 
-              <div className="relative z-10 mt-5 space-y-1 font-display text-[14px] font-semibold text-[#1a4e9d]">
+              <div className="relative z-10 mt-5 hidden space-y-1 font-display text-[14px] font-semibold text-[#1a4e9d] lg:block">
                 <p>{currentIndex + 1}       Sedang dikerjakan</p>
                 <p>2–10  Belum dijawab</p>
               </div>
-              <p className="relative z-10 mt-5 font-display text-[13px] font-medium leading-relaxed text-[#52658d]">
+              <p className="relative z-10 mt-5 hidden font-display text-[13px] font-medium leading-relaxed text-[#52658d] lg:block">
                 Jawabanmu akan tersimpan saat berpindah ke soal berikutnya.
               </p>
             </div>
 
-            <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f3f7ff] to-[#e2edff] p-6 shadow-[0_14px_32px_rgba(9,36,119,0.18)]">
+            <div className="relative hidden overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-b from-[#f3f7ff] to-[#e2edff] p-6 shadow-[0_14px_32px_rgba(9,36,119,0.18)] lg:block">
               <img
                 src={lightGameSvg}
                 alt=""
@@ -201,7 +201,7 @@ export function GamePreviewPage() {
         </div>
 
         {/* Bottom Actions */}
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+        <div className="mt-1 grid shrink-0 grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
           <GameSurrenderButton
             className="w-full sm:w-auto"
             onClick={() => showToast(`Mode Pratinjau: Kunci jawaban soal ${currentIndex + 1} ditampilkan.`)}
@@ -235,7 +235,9 @@ export function GamePreviewPage() {
           />
         </div>
 
-        <GameBottomDashes />
+        <div className="hidden sm:block">
+          <GameBottomDashes />
+        </div>
       </div>
     </GameplayStage>
   )

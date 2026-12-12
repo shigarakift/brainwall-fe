@@ -109,44 +109,44 @@ export function GameResultPage() {
       timerFinished
       helperHint="Sesi selesai. Kamu hebat!"
     >
-      <div className="mx-auto flex min-h-[calc(100dvh-5rem)] max-w-[1060px] flex-col justify-center py-4">
+      <div className="mx-auto flex w-full max-w-[1060px] flex-1 flex-col justify-center py-2 sm:min-h-[calc(100dvh-5rem)] sm:py-4">
         {/* Hero Header */}
         <div className="animate-auth-hero text-center text-white">
-          <h1 className="font-display text-[38px] font-extrabold leading-tight tracking-tight drop-shadow-[0_6px_18px_rgba(9,36,119,0.25)] sm:text-[48px]">
+          <h1 className="font-display text-[28px] font-extrabold leading-tight tracking-tight drop-shadow-[0_6px_18px_rgba(9,36,119,0.25)] sm:text-[48px]">
             Permainan Selesai!
           </h1>
-          <p className="mt-1.5 font-display text-[17px] font-semibold text-white/90 sm:text-[20px]">
+          <p className="mt-1 font-display text-[14.5px] font-semibold text-white/90 sm:mt-1.5 sm:text-[20px]">
             {r.modeTitle}
           </p>
         </div>
 
         {/* 2-Column Score Summary & Game Statistics */}
-        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[420px_minmax(0,1fr)]">
+        <div className="mt-4 grid items-stretch gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[420px_minmax(0,1fr)]">
           {/* Ringkasan Skor */}
-          <section className="animate-auth-panel relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-white/80 bg-white p-7 text-center shadow-[0_24px_56px_rgba(9,36,119,0.26)]">
+          <section className="animate-auth-panel relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/80 bg-white p-5 text-center shadow-[0_24px_56px_rgba(9,36,119,0.26)] sm:rounded-[28px] sm:p-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#edf4ff] to-transparent"
             />
 
             <div className="relative z-10 flex flex-col items-center">
-              <div className="relative mb-2 flex items-center justify-center">
+              <div className="relative mb-1.5 flex items-center justify-center sm:mb-2">
                 <img
                   src={happyPng}
                   alt="Maskot Brainwall Merayakan Skor"
-                  className="h-[112px] w-auto object-contain drop-shadow-[0_10px_18px_rgba(36,107,253,0.18)]"
+                  className="h-[88px] w-auto object-contain drop-shadow-[0_10px_18px_rgba(36,107,253,0.18)] sm:h-[112px]"
                 />
               </div>
 
-              <p className="font-display text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#52658d]">
+              <p className="font-display text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#52658d] sm:text-[13px]">
                 SKOR AKHIR
               </p>
               <div className="mt-1 flex items-baseline justify-center gap-2">
-                <p className="font-display text-[88px] font-extrabold leading-none tabular-nums tracking-tight text-[#246bfd] sm:text-[96px]">
+                <p className="font-display text-[64px] font-extrabold leading-none tabular-nums tracking-tight text-[#246bfd] sm:text-[96px]">
                   {displayScore}
                 </p>
               </div>
-              <p className="mt-1 font-display text-[19px] font-bold text-[#52658d]">poin</p>
+              <p className="mt-1 font-display text-[16px] font-bold text-[#52658d] sm:text-[19px]">poin</p>
             </div>
 
             <div className="relative z-10 mt-5 space-y-2.5">
@@ -186,7 +186,7 @@ export function GameResultPage() {
 
           {/* Statistik Permainan */}
           <section
-            className="animate-auth-panel flex flex-col justify-between rounded-[28px] border border-white/80 bg-white p-7 shadow-[0_24px_56px_rgba(9,36,119,0.26)]"
+            className="animate-auth-panel flex flex-col justify-between rounded-[22px] border border-white/80 bg-white p-5 shadow-[0_24px_56px_rgba(9,36,119,0.26)] sm:rounded-[28px] sm:p-7"
             style={{ animationDelay: '0.08s' }}
           >
             <div>
@@ -266,15 +266,15 @@ export function GameResultPage() {
 
         {/* Action Row: ONLY Main lagi & Selesai */}
         <div
-          className="animate-auth-panel mx-auto mt-7 grid w-full max-w-[680px] gap-4 sm:grid-cols-2"
+          className="animate-auth-panel mx-auto mt-5 grid w-full max-w-[680px] grid-cols-2 gap-3 sm:mt-7 sm:gap-4"
           style={{ animationDelay: '0.24s' }}
         >
           <button
             type="button"
             onClick={() => navigate('/play/quiz')}
-            className="inline-flex h-[58px] items-center justify-center gap-2.5 rounded-[14px] bg-gradient-to-r from-[#2872ff] to-[#0b56f6] px-6 font-display text-[17px] font-extrabold text-white shadow-[0_14px_30px_rgba(5,32,120,0.34)] transition-all hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0"
+            className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[14px] bg-gradient-to-r from-[#2872ff] to-[#0b56f6] px-4 font-display text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(5,32,120,0.34)] transition-all hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 sm:h-[58px] sm:gap-2.5 sm:px-6 sm:text-[17px]"
           >
-            <RotateCcw className="size-5" strokeWidth={2.4} />
+            <RotateCcw className="size-4 sm:size-5" strokeWidth={2.4} />
             <span>Main lagi</span>
           </button>
           <button
@@ -282,9 +282,9 @@ export function GameResultPage() {
             onClick={() =>
               openMascotDialog(MASCOT_DIALOG_SPECS[1]!, () => navigate('/portal/activities'))
             }
-            className="inline-flex h-[58px] items-center justify-center gap-2.5 rounded-[14px] border border-white/80 bg-white px-6 font-display text-[17px] font-extrabold text-[#102678] shadow-[0_14px_28px_rgba(9,36,119,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#f4f8ff] active:translate-y-0"
+            className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/80 bg-white px-4 font-display text-[15px] font-extrabold text-[#102678] shadow-[0_14px_28px_rgba(9,36,119,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#f4f8ff] active:translate-y-0 sm:h-[58px] sm:gap-2.5 sm:px-6 sm:text-[17px]"
           >
-            <CheckCircle2 className="size-5 text-[#17c47d]" strokeWidth={2.4} />
+            <CheckCircle2 className="size-4 text-[#17c47d] sm:size-5" strokeWidth={2.4} />
             <span>Selesai</span>
           </button>
         </div>
