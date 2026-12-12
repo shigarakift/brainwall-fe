@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Buat migrasi attempts",
       "details": "`supabase migration new attempts`; salin DDL `attempts` dari TECH_SPEC §3.2 (M0003).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tambah attempt_answers dan integrity_events",
       "details": "Salin DDL `attempt_answers` dari PRD §9.2 dan tambah `CREATE UNIQUE INDEX ux_attempt_answers_item`. Salin DDL `integrity_events` dan indexnya dari TECH_SPEC.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Verifikasi constraint",
       "details": "Pastikan `score_percent` di luar 0..100, bobot 3, dan dua attempt dengan `(participant_id, attempt_no)` sama ditolak.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

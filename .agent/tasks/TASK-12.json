@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Buat berkas migrasi",
       "details": "`pnpm exec supabase migration new foundation`. Isi: `CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;` dan `CREATE SCHEMA IF NOT EXISTS app_internal;`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Kunci akses skema internal",
       "details": "Tambahkan `REVOKE ALL ON SCHEMA app_internal FROM PUBLIC, anon, authenticated;`. Fungsi `SECURITY DEFINER` di skema public tetap dapat memanggil helper karena berjalan sebagai pemilik.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Verifikasi",
       "details": "Jalankan `supabase db reset`, lalu `\\dn` untuk memastikan skema ada dan `config.toml` tidak mengekspos `app_internal`.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

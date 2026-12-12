@@ -15,25 +15,25 @@
       "step": 1,
       "description": "Aktifkan RLS tanpa policy untuk tabel internal",
       "details": "Tambah ke migrasi rls_grants: ENABLE RLS pada tabel privat dan `REVOKE ALL ... FROM anon, authenticated` untuk participants, attempts, attempt_answers, integrity_events, idempotency_keys, analytics_events, rate_limits.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Policy identitas dan audit",
       "details": "participant_identities: policy SELECT `EXISTS (SELECT 1 FROM public.sessions s WHERE s.id = session_id AND s.teacher_id = auth.uid())`; REVOKE INSERT/UPDATE/DELETE. audit_logs: SELECT `actor_id = auth.uid()`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Cabut EXECUTE default",
       "details": "`ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon, authenticated;` dan cabut juga untuk fungsi yang sudah ada. Setiap RPC kelak di-GRANT eksplisit (TECH_SPEC §4.2).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Tulis tes pgTAP anon",
       "details": "Perluas `rls_ownership.sql`: sebagai anon, SELECT pada tabel privat → 0 baris/denied (FR-SEC-01, FR-ID-02); guru non-pemilik tidak melihat identitas sesi guru lain. Tambah `function_privs_are` untuk fungsi di public.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

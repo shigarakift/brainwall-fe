@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis buffer",
       "details": "`src/lib/integrity/buffer.ts` dengan `push`, `drain(max=50)`, `persist`, `restore`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Sediakan IntegrityProvider",
       "details": "Isi `IntegrityContext.drain` dengan buffer nyata dan hubungkan detector.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Batas 50, metadata dipangkas, pemulihan dari sessionStorage, Off tidak mengumpulkan.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

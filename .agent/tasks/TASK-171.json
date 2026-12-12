@@ -1,32 +1,32 @@
 {
-  "id": "TASK-171",
-  "title": "CHANGELOG.md dan skrip demo/presentasi",
-  "category": "documentation",
-  "description": "Catatan rilis dan kerangka demo sidang (PRD §17 Bundel 1 butir 13 dan 14).",
-  "acceptanceCriteria": [
-    "`CHANGELOG.md` memuat versi, tanggal, dan perubahan per rilis dengan format konsisten",
-    "`docs/SKRIP_DEMO.md` memuat urutan demo (guru buat aktivitas → buka sesi → siswa bermain → hasil/ekspor), akun demo (tanpa password), kode sesi demo, dan rencana cadangan (video, dump skema, salinan seed)",
-    "Skrip demo mencantumkan latihan penuh minimal sekali di production dengan simulasi 40 peserta"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis CHANGELOG.md",
-      "details": "Gunakan format Keep a Changelog ringkas dalam Bahasa Indonesia.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tulis SKRIP_DEMO.md",
-      "details": "Urutan langkah, perkiraan waktu, dan rencana cadangan dari checklist TECH_SPEC §11.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-168"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "Tanggal demo bergantung OD-03."
-  ]
+    "id":  "TASK-171",
+    "title":  "CHANGELOG.md dan skrip demo/presentasi",
+    "category":  "documentation",
+    "description":  "Catatan rilis dan kerangka demo sidang (PRD §17 Bundel 1 butir 13 dan 14).",
+    "acceptanceCriteria":  [
+                               "`CHANGELOG.md` memuat versi, tanggal, dan perubahan per rilis dengan format konsisten",
+                               "`docs/SKRIP_DEMO.md` memuat urutan demo (guru buat aktivitas → buka sesi → siswa bermain → hasil/ekspor), akun demo (tanpa password), kode sesi demo, dan rencana cadangan (video, dump skema, salinan seed)",
+                               "Skrip demo mencantumkan latihan penuh minimal sekali di production dengan simulasi 40 peserta"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis CHANGELOG.md",
+                      "details":  "Gunakan format Keep a Changelog ringkas dalam Bahasa Indonesia.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tulis SKRIP_DEMO.md",
+                      "details":  "Urutan langkah, perkiraan waktu, dan rencana cadangan dari checklist TECH_SPEC §11.",
+                      "pass":  true
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-168"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "Tanggal demo bergantung OD-03."
+                       ]
 }

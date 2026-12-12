@@ -14,25 +14,25 @@
       "step": 1,
       "description": "Buat tabel bobot dan seed",
       "details": "Tambah migrasi fn_internal bagian tabel konstanta dengan isi taksonomi PRD §7.8.1 plus `grace_warning_shown` (Δ).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis process_integrity_events",
       "details": "Argumen (attempt_id, events jsonb, integrity_level, capability_flags). Validasi allowlist jenis dan ukuran; hitung bobot dari tabel; INSERT ke integrity_events; update `attempts.penalty_weight_total`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Terapkan aturan kapabilitas",
       "details": "Bila capability_flags memuat `lingkungan_terbatas`, bobot `tab_tersembunyi` dan `keluar_fullscreen` = 0; bila `no_fullscreen`, bobot `keluar_fullscreen` = 0. Dokumentasikan interpretasi ini di komentar SQL.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/integrity.sql`: bobot dari klien diabaikan, jenis terlarang ditolak, off tidak mencatat, batas 50 event.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

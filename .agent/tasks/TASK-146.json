@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis multiTab.ts",
       "details": "`BroadcastChannel('bw-<kode>')` dengan ping/pong dan kunci `localStorage` berstempel waktu.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tampilkan modal blokir",
       "details": "Modal pada tab kedua dengan teks ramah dan tombol kembali.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,

@@ -1,39 +1,39 @@
 {
-  "id": "TASK-158",
-  "title": "Hapus Permanen Data Sesi dengan konfirmasi dua langkah",
-  "category": "security",
-  "description": "Hak hapus data kapan saja oleh guru pemilik (FR-SEC-06).",
-  "acceptanceCriteria": [
-    "Tombol 'Hapus Permanen Data Sesi' membuka konfirmasi dua langkah (baca peringatan lalu ketik Kode Aktivitas) sebelum memanggil RPC-15",
-    "Setelah berhasil, pengguna kembali ke `/activities` dengan toast dan sesi tidak lagi dapat dibuka; aktivitas sumber tetap ada",
-    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis DeleteSessionModal",
-      "details": "`src/components/results/DeleteSessionModal.tsx` dengan langkah 1 peringatan dan langkah 2 input kode.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Panggil delete_session_data",
-      "details": "Wrapper rpc lalu navigate dan invalidasi cache.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis E2E",
-      "details": "Hapus sesi: halaman hasil lama tidak ditemukan; aktivitas tetap.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-151",
-    "TASK-55"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "Server tidak meminta konfirmasi tambahan; dua langkah hanya di UI."
-  ]
+    "id":  "TASK-158",
+    "title":  "Hapus Permanen Data Sesi dengan konfirmasi dua langkah",
+    "category":  "security",
+    "description":  "Hak hapus data kapan saja oleh guru pemilik (FR-SEC-06).",
+    "acceptanceCriteria":  [
+                               "Tombol \u0027Hapus Permanen Data Sesi\u0027 membuka konfirmasi dua langkah (baca peringatan lalu ketik Kode Aktivitas) sebelum memanggil RPC-15",
+                               "Setelah berhasil, pengguna kembali ke `/activities` dengan toast dan sesi tidak lagi dapat dibuka; aktivitas sumber tetap ada",
+                               "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis DeleteSessionModal",
+                      "details":  "`src/components/results/DeleteSessionModal.tsx` dengan langkah 1 peringatan dan langkah 2 input kode.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Panggil delete_session_data",
+                      "details":  "Wrapper rpc lalu navigate dan invalidasi cache.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis E2E",
+                      "details":  "Hapus sesi: halaman hasil lama tidak ditemukan; aktivitas tetap.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-151",
+                         "TASK-55"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "Server tidak meminta konfirmasi tambahan; dua langkah hanya di UI."
+                       ]
 }

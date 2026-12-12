@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tambah DDL profiles",
       "details": "Salin DDL TECH_SPEC §3.2 (M0001) ke migrasi foundation: `CREATE TABLE public.profiles (...)` dengan CHECK role.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Buat fungsi dan trigger handle_new_user",
       "details": "Fungsi `public.handle_new_user()` `SECURITY DEFINER` `SET search_path = ''` membaca `new.raw_user_meta_data->>'role'` dan `->>'nama'`; role = guru bila metadata `guru`, selain itu `siswa`. Pasang `AFTER INSERT ON auth.users`. `REVOKE EXECUTE` dari anon/authenticated karena hanya dipanggil trigger.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "Buat `supabase/tests/profiles_trigger.sql`: insert baris ke `auth.users` dengan tiga variasi metadata dan periksa role hasilnya.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

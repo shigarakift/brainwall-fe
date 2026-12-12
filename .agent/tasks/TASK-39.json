@@ -14,25 +14,25 @@
       "step": 1,
       "description": "Tulis app_internal.new_session_code",
       "details": "Ambil byte acak, buang byte >= 248 (31 x 8) agar tidak bias, petakan `byte % 31` ke alfabet 31 karakter, ulang sampai 6 karakter.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Lengkapi INSERT sesi",
       "details": "INSERT ke sessions dengan snapshot `jsonb_build_object('jenis_konten', a.jenis_konten, 'konten', a.konten)`, pengaturan akhir, `content_schema_version`, retry 5 kali pada pelanggaran unique.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Catat event dan respons",
       "details": "INSERT analytics_events `session_opened` (tanpa data pribadi) dan kembalikan envelope ok.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Tulis tes pgTAP",
       "details": "Lengkapi `rpc_session.sql` dan `snapshot.sql`: 1.000 kode (FR-SES-02), snapshot tetap utuh setelah UPDATE dan soft delete aktivitas (FR-ACT-02, FR-SES-01), isolasi dua sesi paralel (FR-SES-07).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

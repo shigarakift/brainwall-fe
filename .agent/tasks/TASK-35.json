@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Buat migrasi fn_api_wave1",
       "details": "`supabase migration new fn_api_wave1`; tulis `public.health_ping()` mengembalikan envelope ok dengan `to_char(clock_timestamp() at time zone 'utc', ...)`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/rpc_health.sql`: bentuk envelope dan format waktu UTC.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

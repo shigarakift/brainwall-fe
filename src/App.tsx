@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AppDataProvider } from '@/context/AppDataContext'
 import { PreviewProvider } from '@/context/PreviewContext'
@@ -42,6 +42,10 @@ import { ClassDetailPage } from '@/pages/ClassDetailPage'
 import { MaterialPage } from '@/pages/MaterialPage'
 import { QuizDetailPage } from '@/pages/QuizDetailPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+
+const LazyPlayPage = lazy(() =>
+  import('@/features/play/PlayPage').then((mod) => ({ default: mod.PlayPage })),
+)
 
 function ScrollRevealWatcher() {
   const { pathname } = useLocation()
@@ -149,6 +153,20 @@ export function App() {
           <Route path="/play/word-order" element={<GameBoardHostPage variant="word-order" />} />
           <Route path="/play/short-answer" element={<GameBoardHostPage variant="short-answer" />} />
           <Route path="/play/preview" element={<GamePreviewPage />} />
+          <Route
+            path="/play/:sessionId"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex min-h-dvh items-center justify-center bg-surface-landing p-6 text-sm font-semibold text-ink-secondary">
+                    Memuat arena permainan...
+                  </div>
+                }
+              >
+                <LazyPlayPage />
+              </Suspense>
+            }
+          />
           <Route path="/404" element={<NotFoundPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

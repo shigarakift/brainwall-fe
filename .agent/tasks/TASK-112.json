@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis parseCsvText",
       "details": "`src/features/import/parser.ts` memakai Papa Parse dengan kandidat delimiter `[';', ',', '\\t']`; hapus BOM; normalisasi `normalize('NFC')`; trim sel.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis pemeriksaan batas",
       "details": "Periksa ukuran (256 KB) dan jumlah baris sebelum memetakan.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "`parser.test.ts`: tiga pemisah, BOM, aksen, 125 baris ditolak, paste vs file identik.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

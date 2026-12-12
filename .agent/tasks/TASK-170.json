@@ -1,33 +1,33 @@
 {
-  "id": "TASK-170",
-  "title": "Kerangka QA_PILOT_REPORT.md dengan pemetaan AC ke tes",
-  "category": "documentation",
-  "description": "Wadah bukti QA: pemetaan AC Must ke tes, hasil perangkat fisik, hasil beban 40 peserta, dan KPI pilot (PRD §17 Bundel 4).",
-  "acceptanceCriteria": [
-    "Tabel pemetaan FR Must ke jenis tes, lokasi, dan status disalin dari TECH_SPEC §9.2 dan statusnya diperbarui seiring tes lulus",
-    "Bagian untuk checklist perangkat fisik (Android RAM <= 4 GB, iPhone Safari, WhatsApp IAB), hasil `join40`, hasil Excel, dan tabel KPI-01 sampai KPI-12 dengan query dari kpi.sql",
-    "Catatan bahwa ringkasan agregat telemetri harus diekspor sebelum purge 90 hari"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis QA_PILOT_REPORT.md",
-      "details": "Buat bagian dan tabel kosong; masukkan pemetaan §9.2.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tautkan sumber data",
-      "details": "Rujuk `supabase/analytics/kpi.sql` dan `scripts/load/join40.mjs` untuk pengisian.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-67",
-    "TASK-163"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "Dimiliki seluruh tim (TECH_SPEC §10.1)."
-  ]
+    "id":  "TASK-170",
+    "title":  "Kerangka QA_PILOT_REPORT.md dengan pemetaan AC ke tes",
+    "category":  "documentation",
+    "description":  "Wadah bukti QA: pemetaan AC Must ke tes, hasil perangkat fisik, hasil beban 40 peserta, dan KPI pilot (PRD §17 Bundel 4).",
+    "acceptanceCriteria":  [
+                               "Tabel pemetaan FR Must ke jenis tes, lokasi, dan status disalin dari TECH_SPEC §9.2 dan statusnya diperbarui seiring tes lulus",
+                               "Bagian untuk checklist perangkat fisik (Android RAM \u003c= 4 GB, iPhone Safari, WhatsApp IAB), hasil `join40`, hasil Excel, dan tabel KPI-01 sampai KPI-12 dengan query dari kpi.sql",
+                               "Catatan bahwa ringkasan agregat telemetri harus diekspor sebelum purge 90 hari"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis QA_PILOT_REPORT.md",
+                      "details":  "Buat bagian dan tabel kosong; masukkan pemetaan §9.2.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tautkan sumber data",
+                      "details":  "Rujuk `supabase/analytics/kpi.sql` dan `scripts/load/join40.mjs` untuk pengisian.",
+                      "pass":  true
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-67",
+                         "TASK-163"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "Dimiliki seluruh tim (TECH_SPEC §10.1)."
+                       ]
 }

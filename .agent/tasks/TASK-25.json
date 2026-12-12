@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis app_internal.effective_status",
       "details": "Fungsi menerima baris sessions dan mengembalikan (status_efektif, closed_at_efektif, submit_allowed) memakai `clock_timestamp()`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes pgTAP state machine",
       "details": "`supabase/tests/state_machine.sql` bagian pertama: skenario FR-SES-06 (expires_at 10:00, now 10:01 → join ditolak, peserta mulai 09:55 boleh submit sampai 10:10) dengan waktu disimulasikan lewat argumen/override.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

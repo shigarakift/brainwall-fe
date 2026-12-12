@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis detector",
       "details": "`src/lib/integrity/detector.ts` dengan fungsi `startDetector(emit)` dan pembersihan listener.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes Vitest",
       "details": "`detector.test.ts` memakai fake timers: tersembunyi 4 detik vs 1,5 detik, offline < 2 menit, fullscreen exit.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Dokumentasikan batas jujur",
       "details": "Komentar kode: flag adalah bukti pendukung, bukan vonis (FR-INT-05).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

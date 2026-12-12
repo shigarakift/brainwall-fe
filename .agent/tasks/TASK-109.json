@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis compressImage",
       "details": "`src/lib/storage/compress.ts`: opsi `fileType: 'image/webp'`, `maxSizeMB: 0.08`, `maxWidthOrHeight: 900`, `useWebWorker: true`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tambah fallback kualitas",
       "details": "Bila hasil > 80 KB turunkan `initialQuality` bertahap; tolak bila tetap > 200 KB.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Uji penolakan SVG dan penghitungan batas dengan stub library.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

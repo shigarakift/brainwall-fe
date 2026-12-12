@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis env.ts",
       "details": "Parse `import.meta.env` dengan skema Zod; ekspor objek `env` bertipe; `VITE_USE_MOCK` menjadi boolean.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis klien supabase",
       "details": "`createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } })`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Uji env valid, env tidak lengkap, dan mode mock tanpa URL.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

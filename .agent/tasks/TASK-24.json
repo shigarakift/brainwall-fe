@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Buat migrasi fn_internal dan envelope",
       "details": "`supabase migration new fn_internal`; tulis `ok` dan `err` plus tabel/ekspresi pemetaan error_code ke message_id (nada ramah siswa sesuai DESIGN §1.3).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis hash_token dan new_token",
       "details": "`extensions.digest(token, 'sha256')` dikodekan hex; `extensions.gen_random_bytes(32)` dikodekan base64url tanpa padding. Semua fungsi `SET search_path = ''`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/helpers.sql`: panjang token 43, dua token berbeda, hash stabil, bentuk envelope benar.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

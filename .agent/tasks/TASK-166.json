@@ -1,32 +1,32 @@
 {
-  "id": "TASK-166",
-  "title": "README: setup lokal dan perintah standar",
-  "category": "documentation",
-  "description": "Dokumentasikan setup lokal sesuai TECH_SPEC Lampiran B tanpa rahasia.",
-  "acceptanceCriteria": [
-    "README memuat prasyarat (Node 24 LTS, Corepack/pnpm, Docker), langkah `pnpm install`, `supabase start`, `db reset`, seed akun demo, `pnpm dev`, serta perintah test (Vitest, pgTAP, Playwright)",
-    "README menjelaskan `VITE_USE_MOCK=true` untuk mengerjakan UI tanpa Supabase dan melarang commit `.env.local`, dump, atau kunci",
-    "Perintah dalam README dapat diikuti anggota baru hingga aplikasi berjalan"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis README.md",
-      "details": "Salin struktur Lampiran B TECH_SPEC; tambah struktur folder ringkas dan tautan ke PRD/DESIGN/TECH_SPEC.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Uji di mesin bersih",
-      "details": "Ikuti README dari clone baru dan koreksi langkah yang kurang.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-165"
-  ],
-  "estimatedComplexity": "low",
-  "technicalNotes": [
-    "README setup mutakhir adalah bagian checklist kesiapan demo."
-  ]
+    "id":  "TASK-166",
+    "title":  "README: setup lokal dan perintah standar",
+    "category":  "documentation",
+    "description":  "Dokumentasikan setup lokal sesuai TECH_SPEC Lampiran B tanpa rahasia.",
+    "acceptanceCriteria":  [
+                               "README memuat prasyarat (Node 24 LTS, Corepack/pnpm, Docker), langkah `pnpm install`, `supabase start`, `db reset`, seed akun demo, `pnpm dev`, serta perintah test (Vitest, pgTAP, Playwright)",
+                               "README menjelaskan `VITE_USE_MOCK=true` untuk mengerjakan UI tanpa Supabase dan melarang commit `.env.local`, dump, atau kunci",
+                               "Perintah dalam README dapat diikuti anggota baru hingga aplikasi berjalan"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis README.md",
+                      "details":  "Salin struktur Lampiran B TECH_SPEC; tambah struktur folder ringkas dan tautan ke PRD/DESIGN/TECH_SPEC.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Uji di mesin bersih",
+                      "details":  "Ikuti README dari clone baru dan koreksi langkah yang kurang.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-165"
+                     ],
+    "estimatedComplexity":  "low",
+    "technicalNotes":  [
+                           "README setup mutakhir adalah bagian checklist kesiapan demo."
+                       ]
 }

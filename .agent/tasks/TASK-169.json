@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Salin dan rapikan Lampiran C",
       "details": "Pindahkan isi dari TECH_SPEC Lampiran C ke `docs/`; pastikan panjang target 1 halaman.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Sesuaikan dengan keputusan OQ-10",
       "details": "Isi lokasi server sesuai region Supabase yang terpilih; minta guru/sekolah meninjau.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [
