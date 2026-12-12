@@ -19,7 +19,7 @@
                       "step":  2,
                       "description":  "Sisipkan ke alur arena",
                       "details":  "Tampil setelah identitas dan sebelum layar aturan bila level != off.",
-                      "pass":  false
+                      "pass":  true
                   },
                   {
                       "step":  3,

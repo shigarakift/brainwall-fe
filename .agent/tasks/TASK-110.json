@@ -1,41 +1,41 @@
 {
-  "id": "TASK-110",
-  "title": "Unggah gambar soal ke Storage dan daftarkan assets (Should)",
-  "category": "functional",
-  "description": "Uploader di form soal dengan pratinjau 16:9, teks alt, dan batas 20 gambar per aktivitas (FR-ACT-06, FR-SEC-05).",
-  "acceptanceCriteria": [
-    "File terunggah ke `activity-images/<uid>/<activity_id>/<uuid>.webp` dengan cacheControl 31536000 dan baris `assets` dibuat; URL tersimpan di item konten",
-    "Unggahan SVG atau > 200 KB langsung ke bucket ditolak server; gambar ke-21 pada satu aktivitas ditolak",
-    "Pratinjau rasio 16:9, tombol hapus gambar, input teks alternatif; gambar tampil di game dengan `loading=lazy`",
-    "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
-  ],
-  "steps": [
-    {
-      "step": 1,
-      "description": "Tulis ImageUploader",
-      "details": "`src/components/creator/ImageUploader.tsx` dengan drag-and-drop dan input file; kompres lewat compressImage.",
-      "pass": false
-    },
-    {
-      "step": 2,
-      "description": "Tulis upload dan registrasi",
-      "details": "`supabase.storage.from('activity-images').upload(path, file, {cacheControl:'31536000'})` lalu INSERT `assets`.",
-      "pass": false
-    },
-    {
-      "step": 3,
-      "description": "Tulis E2E",
-      "details": "`e2e/security.spec.ts` bagian storage: SVG ditolak, 500 KB ditolak, 21 gambar ditolak.",
-      "pass": false
-    }
-  ],
-  "dependencies": [
-    "TASK-109",
-    "TASK-102",
-    "TASK-22"
-  ],
-  "estimatedComplexity": "high",
-  "technicalNotes": [
-    "Hanya aktif bila `VITE_FF_IMAGES=true` sampai lulus uji."
-  ]
+    "id":  "TASK-110",
+    "title":  "Unggah gambar soal ke Storage dan daftarkan assets (Should)",
+    "category":  "functional",
+    "description":  "Uploader di form soal dengan pratinjau 16:9, teks alt, dan batas 20 gambar per aktivitas (FR-ACT-06, FR-SEC-05).",
+    "acceptanceCriteria":  [
+                               "File terunggah ke `activity-images/\u003cuid\u003e/\u003cactivity_id\u003e/\u003cuuid\u003e.webp` dengan cacheControl 31536000 dan baris `assets` dibuat; URL tersimpan di item konten",
+                               "Unggahan SVG atau \u003e 200 KB langsung ke bucket ditolak server; gambar ke-21 pada satu aktivitas ditolak",
+                               "Pratinjau rasio 16:9, tombol hapus gambar, input teks alternatif; gambar tampil di game dengan `loading=lazy`",
+                               "Diverifikasi di browser menggunakan Playwright pada viewport 360 x 800 tanpa horizontal scroll"
+                           ],
+    "steps":  [
+                  {
+                      "step":  1,
+                      "description":  "Tulis ImageUploader",
+                      "details":  "`src/components/creator/ImageUploader.tsx` dengan drag-and-drop dan input file; kompres lewat compressImage.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  2,
+                      "description":  "Tulis upload dan registrasi",
+                      "details":  "`supabase.storage.from(\u0027activity-images\u0027).upload(path, file, {cacheControl:\u002731536000\u0027})` lalu INSERT `assets`.",
+                      "pass":  true
+                  },
+                  {
+                      "step":  3,
+                      "description":  "Tulis E2E",
+                      "details":  "`e2e/security.spec.ts` bagian storage: SVG ditolak, 500 KB ditolak, 21 gambar ditolak.",
+                      "pass":  false
+                  }
+              ],
+    "dependencies":  [
+                         "TASK-109",
+                         "TASK-102",
+                         "TASK-22"
+                     ],
+    "estimatedComplexity":  "high",
+    "technicalNotes":  [
+                           "Hanya aktif bila `VITE_FF_IMAGES=true` sampai lulus uji."
+                       ]
 }

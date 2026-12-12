@@ -42,11 +42,14 @@ export function WhackStage({
 
   useEffect(() => {
     onControllerReady?.(controller)
+  }, [controller, onControllerReady])
+
+  useEffect(() => {
     controller.start()
     return () => {
       controller.stop()
     }
-  }, [controller, onControllerReady])
+  }, [controller])
 
   useEffect(() => {
     if (state.status === 'finished') {
@@ -110,7 +113,6 @@ export function WhackStage({
           >
             <button
               type="button"
-              disabled
               ref={(button) => {
                 const label = button?.querySelector('span') ?? null
                 controller.bindHole(holeIndex, button ? { button, label } : null)

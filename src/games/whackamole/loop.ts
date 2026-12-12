@@ -1,4 +1,8 @@
 import type { FrameSample, WhackItem, WhackOption } from '@/lib/rpc/contract'
+import {
+  computeFrameSampleFromDeltas,
+  FrameSampler,
+} from '@/games/whackamole/frameSampler'
 
 export interface ActiveMoleSlot {
   holeIndex: number
@@ -35,16 +39,7 @@ export function truncateMoleText(text: string): string {
 }
 
 export function computeFrameSample(deltas: readonly number[]): FrameSample {
-  if (deltas.length === 0) {
-    return { p95_ms: 0, frames: 0 }
-  }
-  const sorted = [...deltas].sort((a, b) => a - b)
-  const p95Index = Math.min(sorted.length - 1, Math.floor(0.95 * (sorted.length - 1)))
-  const p95 = Number((sorted[p95Index] ?? 0).toFixed(2))
-  return {
-    p95_ms: p95,
-    frames: sorted.length,
-  }
+  return computeFrameSampleFromDeltas(deltas)
 }
 
 export function applyMoleTransform(el: HTMLElement | null, visible: boolean): void {
@@ -58,11 +53,10 @@ export class WhackLoopController {
   private readonly config: WhackLoopConfig
   private readonly bindings: Array<MoleElementBinding | null>
   private readonly activeSlots: Array<ActiveMoleSlot | null>
-  private readonly frameDeltas: number[] = []
+  private readonly frameSampler = new FrameSampler()
 
   private rafId: number | null = null
   private startedAt = 0
-  private lastFrameTs: number | null = null
   private lastSpawnRelMs = -Infinity
   private lastReportedSecond = -1
   private spawnCounter = 0
@@ -83,7 +77,9 @@ export class WhackLoopController {
     if (holeIndex < 0 || holeIndex >= this.config.holeCount) return
     this.bindings[holeIndex] = binding
     if (binding?.button) {
-      applyMoleTransform(binding.button, this.activeSlots[holeIndex] !== null)
+      const visible = this.activeSlots[holeIndex] !== null
+      binding.button.disabled = !visible
+      applyMoleTransform(binding.button, visible)
     }
   }
 
@@ -110,7 +106,7 @@ export class WhackLoopController {
   }
 
   getFrameSample(): FrameSample {
-    return computeFrameSample(this.frameDeltas)
+    return this.frameSampler.getSample()
   }
 
   start(): void {
@@ -119,7 +115,8 @@ export class WhackLoopController {
 
     this.stopped = false
     this.startedAt = nowFn()
-    this.lastFrameTs = this.startedAt
+    this.frameSampler.reset()
+    this.frameSampler.recordTimestamp(this.startedAt)
     this.lastSpawnRelMs = -this.config.spawnMs
 
     const tick = (frameTs: number) => {
@@ -137,13 +134,7 @@ export class WhackLoopController {
   step(nowTs: number): void {
     if (this.stopped) return
 
-    if (this.lastFrameTs !== null) {
-      const delta = Math.max(0, nowTs - this.lastFrameTs)
-      if (delta > 0 && delta < 500) {
-        this.frameDeltas.push(delta)
-      }
-    }
-    this.lastFrameTs = nowTs
+    this.frameSampler.recordTimestamp(nowTs)
 
     const relMs = Math.max(0, nowTs - this.startedAt)
     const rondeMs = this.config.rondeDetik * 1000
