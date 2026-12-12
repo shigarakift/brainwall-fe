@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis app_internal.score_groupsort",
       "details": "Argumen (snapshot, pengaturan, payload) → skor dan hitungan; gunakan penempatan terakhir per item.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Validasi payload",
       "details": "Semua item snapshot harus punya minimal satu penempatan; id harus ada di snapshot.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/score_groupsort.sql`: tanpa cek instan, dengan cek instan dan koreksi, payload tidak lengkap.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

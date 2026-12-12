@@ -14,25 +14,25 @@
       "step": 1,
       "description": "Tulis kerangka create_session",
       "details": "Fungsi `public.create_session(p_activity_id uuid, p_game_type text, p_pengaturan jsonb DEFAULT '{}', p_integrity_level text DEFAULT 'standar', p_expires_at timestamptz DEFAULT NULL)` dengan pemeriksaan auth.uid() dan role guru dari profiles.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tambah pemeriksaan aktivitas dan kompatibilitas",
       "details": "Ambil aktivitas, periksa pemilik, `deleted_at IS NULL`, `status = 'siap'`, `validate_content`; petakan jenis_konten ke game_type yang diizinkan.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Gabungkan dan validasi pengaturan",
       "details": "`v_pengaturan := a.pengaturan || p_pengaturan`; panggil `validate_settings`; kembalikan `details.fields` bila gagal. Jangan ubah baris activities.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Tulis tes pgTAP awal",
       "details": "`supabase/tests/rpc_session.sql`: matriks error, kompatibilitas game (FR-ACT-03), presedensi pengaturan (FR-GAME-05).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

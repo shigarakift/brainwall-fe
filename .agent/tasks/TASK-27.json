@@ -13,25 +13,25 @@
       "step": 1,
       "description": "Tulis validate_content",
       "details": "Fungsi `app_internal.validate_content(jenis text, konten jsonb)` mengembalikan daftar error per field atau boolean; periksa struktur `item_id`, `pertanyaan`, `opsi[].choice_id/teks/is_correct`, `pair_id/kiri_teks/kanan_teks`, `group_id/nama_grup/items`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis validate_settings",
       "details": "Terapkan default dan rentang dari tabel TECH_SPEC §3.2; kunci tak dikenal ditolak.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Pasang trigger",
       "details": "`BEFORE INSERT OR UPDATE OF status ON public.activities` memanggil validate_content bila NEW.status = 'siap'; raise exception dengan pesan `ACTIVITY_NOT_READY`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/settings.sql`: kasus valid dan invalid per jenis; aktivitas draft 0 item tidak bisa menjadi siap (FR-ACT-05).",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

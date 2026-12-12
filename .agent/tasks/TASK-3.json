@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Pasang ESLint flat config",
       "details": "`pnpm add -D eslint typescript-eslint eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-jsx-a11y`. Buat `eslint.config.js` dengan preset recommended TypeScript, react-hooks, jsx-a11y, dan rule `react/no-danger: 'error'`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Pasang Prettier",
       "details": "`pnpm add -D prettier eslint-config-prettier`; buat `.prettierrc` (semi, singleQuote, printWidth 100) dan `.prettierignore` (dist, supabase/migrations).",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tambah skrip package.json",
       "details": "Tambahkan `lint`, `typecheck` (`tsc --noEmit`), `format`, `test` (vitest run), `e2e` (playwright test). Buktikan dengan sengaja menulis `dangerouslySetInnerHTML` sementara dan pastikan lint gagal, lalu hapus.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

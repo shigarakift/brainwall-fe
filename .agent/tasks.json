@@ -11,14 +11,14 @@
     "title": "Inisialisasi proyek Vite + React + TypeScript dengan pnpm dan Node 24",
     "category": "setup",
     "specFilePath": ".agent/tasks/TASK-2.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-3",
     "title": "Konfigurasi ESLint, Prettier, dan skrip pnpm standar",
     "category": "setup",
     "specFilePath": ".agent/tasks/TASK-3.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-4",
@@ -32,7 +32,7 @@
     "title": "Konfigurasi Vitest dan Playwright (Android 360x800, WebKit iPhone, axe-core)",
     "category": "setup",
     "specFilePath": ".agent/tasks/TASK-5.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-6",
@@ -81,77 +81,77 @@
     "title": "Migrasi 1: ekstensi pgcrypto dan skema app_internal",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-12.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-13",
     "title": "Tabel profiles dan trigger handle_new_user",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-13.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-14",
     "title": "Tabel activities dengan soft delete dan trigger updated_at",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-14.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-15",
     "title": "Tabel assets untuk metadata gambar",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-15.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-16",
     "title": "Tabel sessions dengan kode unik aktif dan content_snapshot",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-16.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-17",
     "title": "Migrasi 2: participants dan participant_identities",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-17.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-18",
     "title": "Migrasi 3: attempts, attempt_answers, integrity_events",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-18.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-19",
     "title": "Migrasi 4: audit_logs, idempotency_keys, analytics_events, rate_limits",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-19.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-20",
     "title": "Migrasi 5a: RLS dan grants untuk profiles, activities, assets, sessions",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-20.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-21",
     "title": "Migrasi 5b: RLS tabel privat peserta, identitas, dan hak EXECUTE fungsi",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-21.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-22",
     "title": "Bucket activity-images dan kebijakan Storage",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-22.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-23",
@@ -165,119 +165,119 @@
     "title": "app_internal: envelope ok/err, hash token, dan generator token",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-24.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-25",
     "title": "app_internal.effective_status dan aturan grace 10 menit",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-25.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-26",
     "title": "app_internal.hit_rate_limit berbasis jendela per menit",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-26.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-27",
     "title": "app_internal.validate_content, validate_settings, dan trigger validate_activity_ready",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-27.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-28",
     "title": "Daftar kata tidak pantas dan fungsi contains_profanity",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-28.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-29",
     "title": "app_internal.integrity_weights dan process_integrity_events",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-29.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-30",
     "title": "Fungsi skor Kuis dan max_score semua game",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-30.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-31",
     "title": "app_internal.finalize_attempt (skor_mentah, score_percent, accuracy, durasi server)",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-31.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-32",
     "title": "Fungsi skor Matching Pairs dari log flips",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-32.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-33",
     "title": "Fungsi skor Group Sort dari log placements",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-33.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-34",
     "title": "Fungsi skor Whack-a-Mole dari log taps dengan sanity check 250 ms",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-34.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-35",
     "title": "RPC-12 health_ping untuk keep-alive",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-35.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-36",
     "title": "RPC-11 log_event dengan allowlist dan batas ukuran",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-36.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-37",
     "title": "RPC-04 get_session_public",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-37.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-38",
     "title": "RPC-01 create_session: validasi aktivitas, kompatibilitas game, dan pengaturan",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-38.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-39",
     "title": "RPC-01 create_session: kode 6 karakter dan snapshot imutabel",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-39.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-40",
     "title": "RPC-02 set_session_status dan transisi state machine",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-40.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-41",
@@ -480,21 +480,21 @@
     "title": "Validasi environment (Zod) dan klien supabase-js",
     "category": "setup",
     "specFilePath": ".agent/tasks/TASK-69.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-70",
     "title": "Skema Zod konten (qa, pairs, groups) dan SessionSettings",
     "category": "data-model",
     "specFilePath": ".agent/tasks/TASK-70.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-71",
     "title": "contract.ts: envelope, kode error, dan skema RPC guru serta join",
     "category": "api-endpoint",
     "specFilePath": ".agent/tasks/TASK-71.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-72",

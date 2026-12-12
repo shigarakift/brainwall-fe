@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Pasang dan konfigurasikan Vitest",
       "details": "`pnpm add -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom`. Atur `test.environment = 'jsdom'` dan `setupFiles` di vite.config.ts; tambah tes contoh `src/lib/smoke.test.ts`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Pasang dan konfigurasikan Playwright",
       "details": "`pnpm add -D @playwright/test @axe-core/playwright` lalu `pnpm exec playwright install chromium webkit`. Di `playwright.config.ts` definisikan project `android-360` (Chromium, viewport 360 x 800, hasTouch, isMobile) dan `iphone` (WebKit, device iPhone), `webServer` menjalankan `pnpm dev`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tambah helper axe dan smoke test",
       "details": "Buat `e2e/helpers/a11y.ts` yang menjalankan AxeBuilder dengan tag wcag2a, wcag2aa, wcag22aa. Buat `e2e/smoke.spec.ts` yang membuka `/` dan memeriksa judul `Brainwall`.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

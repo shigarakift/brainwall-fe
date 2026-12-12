@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Tulis app_internal.score_whack",
       "details": "Argumen (snapshot, pengaturan, payload, state urutan soal) → (skor, flags, soal_benar). Validasi urutan item dan choice_id terhadap snapshot.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Terapkan aturan berhenti",
       "details": "Abaikan ketukan setelah game seharusnya berakhir (nyawa 0, selesai, atau waktu habis) agar log palsu tidak menambah skor.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "`supabase/tests/score_whackamole.sql`: skor normal, kehabisan nyawa, 3 reaksi < 250 ms memicu flag, ketukan setelah game selesai diabaikan.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

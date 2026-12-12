@@ -14,19 +14,19 @@
       "step": 1,
       "description": "Definisikan bucket",
       "details": "Tambah di `supabase/config.toml` bagian `[storage.buckets.activity-images]` (public true, file_size_limit 204800, allowed_mime_types) dan `INSERT ... ON CONFLICT` ke `storage.buckets` pada migrasi rls_grants agar staging/production sama.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis policy storage.objects",
       "details": "SELECT untuk anon pada bucket; INSERT/UPDATE/DELETE untuk authenticated dengan `(storage.foldername(name))[1] = auth.uid()::text`; INSERT `WITH CHECK` jumlah objek pada prefix `<uid>/<activity_id>/` < 20.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes pgTAP",
       "details": "Buat `supabase/tests/storage.sql`: user A tidak dapat menulis ke prefix user B; objek ke-21 pada satu aktivitas ditolak. Batas MIME/ukuran diverifikasi E2E pada task unggah gambar.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

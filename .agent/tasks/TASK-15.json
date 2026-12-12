@@ -12,13 +12,13 @@
       "step": 1,
       "description": "Tambah DDL assets",
       "details": "Salin DDL M0001 `public.assets` dari TECH_SPEC §3.2.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Verifikasi constraint",
       "details": "Tulis tes pgTAP kecil `supabase/tests/assets_check.sql` yang memastikan insert SVG dan insert 200 KB + 1 byte gagal, sedangkan WebP 80 KB berhasil.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

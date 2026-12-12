@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis fungsi get_session_public",
       "details": "Cari sesi dari `upper(trim(p_code))` yang belum ended; gunakan `app_internal.effective_status`. Kembalikan hanya kolom publik.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes pgTAP",
       "details": "Tambah ke `rpc_join.sql`: kode benar, kode salah, sesi closed, tidak ada kebocoran snapshot.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

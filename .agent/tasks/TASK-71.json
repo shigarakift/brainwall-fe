@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis envelope dan enum error",
       "details": "Buat `ErrorCode` enum Zod dan `envelope(dataSchema)` generik.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis skema RPC",
       "details": "Buat skema request/response per RPC; `join_session` memuat participant_id, participant_token, nickname, session{id,kode,game_type,integrity_level,pengaturan_publik}.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "Validasi fixture contoh dari TECH_SPEC lolos dan fixture rusak gagal.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [
