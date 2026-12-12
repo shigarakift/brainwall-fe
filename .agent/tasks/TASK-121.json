@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis modul storage",
       "details": "`src/lib/storage/session.ts` dengan fungsi get/set/clear tertipe dan helper `safeStorage()`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes Vitest",
       "details": "Uji fallback saat localStorage melempar error dan kunci sesuai spesifikasi.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

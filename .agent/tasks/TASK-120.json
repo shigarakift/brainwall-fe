@@ -13,13 +13,13 @@
       "step": 1,
       "description": "Tulis detectEnvironment",
       "details": "Heuristik: UA berisi `WhatsApp`; UA Android berisi `; wv)`; iOS dengan `AppleWebKit` tetapi tanpa token `Safari/`. Cek ketersediaan localStorage dalam try/catch.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis tes Vitest",
       "details": "`src/lib/integrity/iab.test.ts` dengan UA contoh dan stub `requestFullscreen`.",
-      "pass": false
+      "pass": true
     }
   ],
   "dependencies": [

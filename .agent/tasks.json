@@ -781,14 +781,14 @@
     "title": "Parser impor: deteksi pemisah, BOM, NFC, dan batas 100 baris",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-112.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-113",
     "title": "Pemeta baris CSV ke item konten dengan error dan peringatan",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-113.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-114",
@@ -837,14 +837,14 @@
     "title": "Deteksi WhatsApp In-App Browser dan flag kapabilitas",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-120.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-121",
     "title": "Penyimpanan aman: device_id, token peserta, dan meta sesi",
     "category": "functional",
     "specFilePath": ".agent/tasks/TASK-121.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-122",
@@ -1012,7 +1012,7 @@
     "title": "Detektor integritas: tab tersembunyi, fokus, fullscreen, koneksi",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-145.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-146",
@@ -1082,7 +1082,7 @@
     "title": "Pustaka ekspor CSV: BOM, titik koma, koma desimal, anti formula injection",
     "category": "security",
     "specFilePath": ".agent/tasks/TASK-155.json",
-    "passes": false
+    "passes": true
   },
   {
     "id": "TASK-156",

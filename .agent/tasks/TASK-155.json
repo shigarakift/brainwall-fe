@@ -13,19 +13,19 @@
       "step": 1,
       "description": "Tulis sanitizeCell dan formatter",
       "details": "`src/lib/csv/export.ts` dengan `sanitizeCell`, `formatNumberId`, `formatWib`.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 2,
       "description": "Tulis buildCsv",
       "details": "Gabungkan header dan baris dengan aturan kutip, `;`, CRLF, BOM.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 3,
       "description": "Tulis tes Vitest",
       "details": "`export.test.ts`: BOM, pemisah, koma desimal, `=1+1`, `@SUM(A1:A2)`, `=cmd|'/C calc'!A0`, tab/CR, angka tak berawalan.",
-      "pass": false
+      "pass": true
     },
     {
       "step": 4,
